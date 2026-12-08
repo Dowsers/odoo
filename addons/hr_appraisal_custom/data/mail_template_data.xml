@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        noupdate: the wording of an e-mail template is edited in the database, an upgrade must not
+        put the text of this file back.
+
+        These templates used to exist only in the database and are declared with the XML ids and
+        the content they have there.
+    -->
+    <record id="email_template_appraisal_start" model="mail.template">
+        <field name="name">Appraisal: Started</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="subject">Your Performance Appraisal Has Started</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.employee_id.work_email }}</field>
+        <field name="lang">{{ object.employee_id.user_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.employee_id.name"/>,
+        <br/><br/>
+        Your performance appraisal has been initiated.
+        <br/><br/>
+        <strong>Details:</strong>
+        <ul>
+            <li>Start Date: <t t-out="object.date_open"/></li>
+            <li>Manager: <t t-out="object.manager_id.name or 'Not assigned'"/></li>
+            <t t-if="object.date_close">
+                <li>Target Completion: <t t-out="object.date_close"/></li>
+            </t>
+        </ul>
+        <br/>
+        Please complete your self-assessment at your earliest convenience.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="object.company_id.name"/>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="email_template_appraisal_manager_review" model="mail.template">
+        <field name="name">Appraisal: Manager Review Required</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="subject">Appraisal Review Required: {{ object.employee_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.manager_id.work_email }}</field>
+        <field name="lang">{{ object.manager_id.user_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.manager_id.name"/>,
+        <br/><br/>
+        <t t-out="object.employee_id.name"/> has completed their self-assessment and is awaiting your review.
+        <br/><br/>
+        <strong>Employee:</strong> <t t-out="object.employee_id.name"/>
+        <br/>
+        <strong>Department:</strong> <t t-out="object.department_id.name or 'N/A'"/>
+        <br/><br/>
+        Please complete the manager assessment at your earliest convenience.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="object.company_id.name"/>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="email_template_appraisal_complete" model="mail.template">
+        <field name="name">Appraisal: Completed</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="subject">Your Performance Appraisal Has Been Completed</field>
+        <field name="email_from">{{ (object.company_id.email or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.employee_id.work_email }}</field>
+        <field name="lang">{{ object.employee_id.user_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.employee_id.name"/>,
+        <br/><br/>
+        Your performance appraisal has been completed.
+        <br/><br/>
+        <strong>Summary:</strong>
+        <ul>
+            <li>Completion Date: <t t-out="object.date_close"/></li>
+            <li>Overall Rating: <t t-out="dict(object._fields['overall_rating'].selection).get(object.overall_rating, 'Not Rated')"/></li>
+            <li>Overall Score: <t t-out="'%.2f' % object.overall_score"/></li>
+        </ul>
+        <br/>
+        Please contact your manager if you have any questions about your appraisal results.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="object.company_id.name"/>
+    </p>
+</div>
+        </field>
+    </record>
+</odoo>

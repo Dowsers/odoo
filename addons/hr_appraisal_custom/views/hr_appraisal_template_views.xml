@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- List View: used to exist only in the database; it is the list the template menu displays
+         (default views are picked by priority then by name) -->
+    <record id="hr_appraisal_template_view_list" model="ir.ui.view">
+        <field name="name">hr.appraisal.template.list</field>
+        <field name="model">hr.appraisal.template</field>
+        <field name="arch" type="xml">
+            <list string="Appraisal Templates">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
     <!-- Tree View -->
     <record id="hr_appraisal_template_view_tree" model="ir.ui.view">
         <field name="name">hr.appraisal.template.tree</field>
