@@ -1,2 +1,2 @@
 # -*- coding: utf-8 -*-
-from . import test_form_view
+from . import test_kanban_view
