@@ -18,4 +18,23 @@
             </form>
         </field>
     </record>
+
+    <!-- Actions that open the wizard. They used to exist only in the database and are declared
+         with the XML ids and the values they have there. -->
+    <record id="hr_appraisal_request_wizard_action" model="ir.actions.act_window">
+        <field name="name">Request Appraisal</field>
+        <field name="res_model">hr.appraisal.request.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- "Request Appraisal" entry of the action menu of the employees -->
+    <record id="hr_employee_request_appraisal_action" model="ir.actions.act_window">
+        <field name="name">Request Appraisal</field>
+        <field name="res_model">hr.appraisal.request.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">form,list</field>
+    </record>
 </odoo>

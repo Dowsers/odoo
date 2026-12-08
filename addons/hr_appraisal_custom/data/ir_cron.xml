@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!--
+        noupdate: once the scheduled action exists, an upgrade recognizes it and leaves it as it is.
+        Whether it is active and when it runs next are settings of the database (a neutralized test
+        copy keeps it disabled, for instance).
+
+        It used to exist only in the database and is declared with the XML id it has there.
+    -->
     <data noupdate="1">
-        <!-- This cron job already exists in the database (ID 57)
-             We don't create it here to avoid duplicates
-             The existing cron job will now work with the _cron_schedule_appraisals method -->
+        <record id="ir_cron_schedule_appraisals" model="ir.cron">
+            <field name="name">Schedule Periodic Appraisals</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_schedule_appraisals()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
     </data>
 </odoo>

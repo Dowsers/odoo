@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Default appraisal template and its criteria.
+
+        noupdate: templates and criteria are edited in the database, an upgrade must not put the
+        values of this file back. forcecreate="0": a template or a criterion that was deleted on
+        purpose is not created again by an upgrade. A fresh install creates all of them.
+
+        These records used to exist only in the database and are declared with the XML ids and the
+        values they have there.
+    -->
+    <data noupdate="1">
+        <record id="appraisal_template_default" model="hr.appraisal.template" forcecreate="0">
+            <field name="name">Standard Performance Review</field>
+            <field name="description">A comprehensive performance review template covering key areas of employee evaluation.</field>
+        </record>
+
+        <record id="appraisal_criteria_job_knowledge" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">10</field>
+            <field name="name">Job Knowledge</field>
+            <field name="category">performance</field>
+            <field name="description">Understanding of job duties, responsibilities, and required skills</field>
+        </record>
+
+        <record id="appraisal_criteria_quality_work" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">20</field>
+            <field name="name">Quality of Work</field>
+            <field name="category">performance</field>
+            <field name="description">Accuracy, thoroughness, and reliability of work output</field>
+        </record>
+
+        <record id="appraisal_criteria_productivity" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">30</field>
+            <field name="name">Productivity</field>
+            <field name="category">performance</field>
+            <field name="description">Volume of work accomplished and efficiency</field>
+        </record>
+
+        <record id="appraisal_criteria_communication" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">40</field>
+            <field name="name">Communication Skills</field>
+            <field name="category">skills</field>
+            <field name="description">Ability to express ideas clearly, listen effectively, and share information</field>
+        </record>
+
+        <record id="appraisal_criteria_problem_solving" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">50</field>
+            <field name="name">Problem Solving</field>
+            <field name="category">skills</field>
+            <field name="description">Ability to identify issues, analyze situations, and find effective solutions</field>
+        </record>
+
+        <record id="appraisal_criteria_teamwork" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">60</field>
+            <field name="name">Teamwork</field>
+            <field name="category">behavior</field>
+            <field name="description">Collaboration with colleagues and contribution to team goals</field>
+        </record>
+
+        <record id="appraisal_criteria_initiative" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">70</field>
+            <field name="name">Initiative</field>
+            <field name="category">behavior</field>
+            <field name="description">Self-motivation and proactive approach to work</field>
+        </record>
+
+        <record id="appraisal_criteria_attendance" model="hr.appraisal.template.criteria" forcecreate="0">
+            <field name="template_id" ref="appraisal_template_default"/>
+            <field name="sequence">80</field>
+            <field name="name">Attendance &amp; Punctuality</field>
+            <field name="category">behavior</field>
+            <field name="description">Reliability in attendance and meeting schedules</field>
+        </record>
+    </data>
+</odoo>
