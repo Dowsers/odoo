@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Views that used to exist only in the database, declared with the XML ids, the names and the
+        content they have there.
+
+        "hr.appraisal.custom.list" is the list the appraisal menus display: default views are picked
+        by priority then by name, and it sorts before "hr.appraisal.custom.tree".
+    -->
+
+    <!-- List View -->
+    <record id="hr_appraisal_custom_view_list" model="ir.ui.view">
+        <field name="name">hr.appraisal.custom.list</field>
+        <field name="model">hr.appraisal.custom</field>
+        <field name="arch" type="xml">
+            <list string="Entretiens" multi_edit="1">
+                <field name="appraisal_year"/>
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="manager_id"/>
+                <field name="evaluator_id"/>
+                <field name="interview_date"/>
+                <field name="global_performance"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state in ('in_progress', 'manager_assessment', 'pending_signature')" decoration-info="state == 'draft'" decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Objective Form View -->
+    <record id="hr_appraisal_objective_view_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.objective.form</field>
+        <field name="model">hr.appraisal.objective</field>
+        <field name="arch" type="xml">
+            <form string="Objectif">
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="objective_type"/>
+                        <field name="is_main_objective"/>
+                        <field name="deadline"/>
+                    </group>
+                    <group>
+                        <field name="achievement"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="success_conditions"/>
+                    <field name="manager_comment"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Competency Form View -->
+    <record id="hr_appraisal_competency_view_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.competency.form</field>
+        <field name="model">hr.appraisal.competency</field>
+        <field name="arch" type="xml">
+            <form string="Compétence">
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="competency_type"/>
+                        <field name="mastery_level"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="comment"/>
+                </group>
+            </form>
+        </field>
+    </record>
+</odoo>

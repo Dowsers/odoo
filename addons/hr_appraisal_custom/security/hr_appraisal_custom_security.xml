@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Groups and record rules of the appraisals.
+
+        These records used to exist only in the database. They are declared here with the XML ids
+        they have there, so that a module upgrade recognizes them instead of deleting them, and so
+        that a fresh install gets the same access control.
+
+        They are not in a noupdate block on purpose: this file is the reference for who may read an
+        appraisal, and an upgrade puts the database back in line with it.
+
+        Global rules (no group) apply to everybody, the members of the manager groups included.
+    -->
+
+    <!-- Groups -->
+    <record id="group_hr_appraisal_user" model="res.groups">
+        <field name="name">Appraisal User</field>
+        <field name="comment">The user will be able to view and manage their own appraisals.</field>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_hr_appraisal_manager" model="res.groups">
+        <field name="name">Appraisal Manager</field>
+        <field name="comment">The user will have access to manage all appraisals.</field>
+        <field name="implied_ids" eval="[Command.link(ref('group_hr_appraisal_user'))]"/>
+    </record>
+
+    <!-- Appraisals: the employee, the manager, the evaluator and the employee's manager -->
+    <record id="hr_appraisal_rule_global" model="ir.rule">
+        <field name="name">Appraisal: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('employee_id.user_id', '=', user.id),
+            ('manager_id.user_id', '=', user.id),
+            ('evaluator_id.user_id', '=', user.id),
+            ('employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_rule_hr_manager" model="ir.rule">
+        <field name="name">HR Manager: All Appraisals</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_rule_appraisal_manager" model="ir.rule">
+        <field name="name">Appraisal Manager: All Appraisals</field>
+        <field name="model_id" ref="model_hr_appraisal_custom"/>
+        <field name="groups" eval="[Command.set([ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Lines of an appraisal: same audience as the appraisal they belong to -->
+    <record id="hr_appraisal_objective_rule_global" model="ir.rule">
+        <field name="name">Objective: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_objective"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('appraisal_id.employee_id.user_id', '=', user.id),
+            ('appraisal_id.manager_id.user_id', '=', user.id),
+            ('appraisal_id.evaluator_id.user_id', '=', user.id),
+            ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_objective_rule_hr_manager" model="ir.rule">
+        <field name="name">Objective: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_objective"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_competency_rule_global" model="ir.rule">
+        <field name="name">Competency: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_competency"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('appraisal_id.employee_id.user_id', '=', user.id),
+            ('appraisal_id.manager_id.user_id', '=', user.id),
+            ('appraisal_id.evaluator_id.user_id', '=', user.id),
+            ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_competency_rule_hr_manager" model="ir.rule">
+        <field name="name">Competency: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_competency"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_criteria_line_rule_global" model="ir.rule">
+        <field name="name">Criteria Line: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_criteria_line"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('appraisal_id.employee_id.user_id', '=', user.id),
+            ('appraisal_id.manager_id.user_id', '=', user.id),
+            ('appraisal_id.evaluator_id.user_id', '=', user.id),
+            ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_criteria_line_rule_hr_manager" model="ir.rule">
+        <field name="name">Criteria Line: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_criteria_line"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_goal_rule_global" model="ir.rule">
+        <field name="name">Goal: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_goal"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('appraisal_id.employee_id.user_id', '=', user.id),
+            ('appraisal_id.manager_id.user_id', '=', user.id),
+            ('appraisal_id.evaluator_id.user_id', '=', user.id),
+            ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_goal_rule_hr_manager" model="ir.rule">
+        <field name="name">Goal: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_goal"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Templates and their criteria: read by everybody, managed by the manager groups -->
+    <record id="hr_appraisal_template_rule_read" model="ir.rule">
+        <field name="name">Appraisal Templates: Read by All</field>
+        <field name="model_id" ref="model_hr_appraisal_template"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_appraisal_template_rule_manager" model="ir.rule">
+        <field name="name">Appraisal Templates: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_template"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_template_criteria_rule_read" model="ir.rule">
+        <field name="name">Template Criteria: Read by All</field>
+        <field name="model_id" ref="model_hr_appraisal_template_criteria"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_appraisal_template_criteria_rule_manager" model="ir.rule">
+        <field name="name">Template Criteria: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_template_criteria"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

@@ -91,11 +91,7 @@
                         </page>
                     </notebook>
                 </sheet>
-                <div class="oe_chatter">
-                    <field name="message_follower_ids"/>
-                    <field name="activity_ids"/>
-                    <field name="message_ids"/>
-                </div>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -134,15 +130,11 @@
                 <field name="date_open"/>
                 <field name="overall_rating"/>
                 <templates>
-                    <t t-name="kanban-box">
-                        <div class="oe_kanban_card">
-                            <div class="oe_kanban_content">
-                                <strong><field name="employee_id"/></strong>
-                                <div>Date: <field name="date_open"/></div>
-                                <div>Status: <field name="state"/></div>
-                                <div t-if="record.overall_rating.raw_value">Rating: <field name="overall_rating"/></div>
-                            </div>
-                        </div>
+                    <t t-name="card">
+                        <strong><field name="employee_id"/></strong>
+                        <div>Date: <field name="date_open"/></div>
+                        <div>Status: <field name="state"/></div>
+                        <div t-if="record.overall_rating.raw_value">Rating: <field name="overall_rating"/></div>
                     </t>
                 </templates>
             </kanban>

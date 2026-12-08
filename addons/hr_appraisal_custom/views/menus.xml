@@ -33,13 +33,71 @@
         <field name="name">Appraisal Templates</field>
         <field name="res_model">hr.appraisal.template</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_appraisal_template_view_search"/>
         <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first appraisal template
+            </p>
+            <p>
+                Templates define the criteria used to evaluate employees during appraisals.
+            </p>
+        </field>
     </record>
 
-    <!-- Top Menu (already exists in database as ID 603) -->
-    <!-- We don't create it here to avoid duplicates -->
+    <!-- Action of the "Team Appraisals" menu. It used to exist only in the database and is declared
+         with the XML id and the values it has there. -->
+    <record id="hr_appraisal_custom_team_action" model="ir.actions.act_window">
+        <field name="name">Entretiens de mon équipe</field>
+        <field name="res_model">hr.appraisal.custom</field>
+        <field name="view_mode">list,kanban,form,calendar</field>
+        <field name="context">{'search_default_my_team': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucun entretien d'équipe à examiner
+            </p>
+        </field>
+    </record>
 
-    <!-- Sub Menus (already exist in database) -->
-    <!-- We don't create them here to avoid duplicates -->
+    <!--
+        Menus. They used to exist only in the database: they are declared with the XML ids, the
+        names, the order, the actions and the groups they have there, so that a module upgrade
+        recognizes them instead of deleting them.
+    -->
+    <menuitem id="menu_hr_appraisal_root"
+              name="Appraisals"
+              web_icon="hr_appraisal_custom,static/description/icon.png"
+              sequence="25"/>
 
+    <menuitem id="menu_hr_appraisal_my"
+              name="My Appraisals"
+              parent="menu_hr_appraisal_root"
+              action="hr_appraisal_custom_action"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_appraisal_team"
+              name="Team Appraisals"
+              parent="menu_hr_appraisal_root"
+              action="hr_appraisal_custom_team_action"
+              groups="hr.group_hr_user"
+              sequence="20"/>
+
+    <menuitem id="menu_hr_appraisal_all"
+              name="All Appraisals"
+              parent="menu_hr_appraisal_root"
+              action="hr_appraisal_custom_action"
+              groups="hr.group_hr_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_hr_appraisal_configuration"
+              name="Configuration"
+              parent="menu_hr_appraisal_root"
+              groups="hr.group_hr_manager"
+              sequence="100"/>
+
+    <menuitem id="menu_hr_appraisal_templates"
+              name="Appraisal Templates"
+              parent="menu_hr_appraisal_configuration"
+              action="hr_appraisal_template_action"
+              sequence="10"/>
 </odoo>

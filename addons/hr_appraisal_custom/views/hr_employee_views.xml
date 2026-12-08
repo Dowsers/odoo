@@ -7,6 +7,46 @@
         <field name="view_mode">list,form,calendar</field>
     </record>
 
+    <!-- Employee form and list extensions that used to exist only in the database. The form one
+         comes first, as in the database: extensions of a view apply by priority then by id. -->
+    <record id="hr_employee_view_form_inherit_appraisal" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.appraisal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_appraisals" type="object" class="oe_stat_button" icon="fa-star">
+                    <field name="appraisal_count" widget="statinfo" string="Appraisals"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                <group string="Appraisals" name="appraisal_settings">
+                    <group>
+                        <field name="appraisal_enabled"/>
+                        <field name="appraisal_frequency" invisible="not appraisal_enabled"/>
+                        <field name="appraisal_date" invisible="not appraisal_enabled"/>
+                    </group>
+                    <group>
+                        <field name="last_appraisal_date"/>
+                        <field name="last_appraisal_rating"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_list_inherit_appraisal" model="ir.ui.view">
+        <field name="name">hr.employee.list.inherit.appraisal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="last_appraisal_date" optional="hide"/>
+                <field name="last_appraisal_rating" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Inherit Employee Form View -->
     <record id="hr_employee_view_form_inherit" model="ir.ui.view">
         <field name="name">hr.employee.form.inherit.appraisal</field>

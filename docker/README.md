@@ -151,8 +151,31 @@ docker compose exec odoo odoo module upgrade <module>     # si un module a chang
 scripts/run_prod.sh restart
 ```
 
-- Ne jamais mettre à jour `hr_appraisal_custom` sans vérification : sa mise à jour supprimerait des enregistrements
-  créés directement en base (menus, règles, droits d'accès, action planifiée).
+- À la fin d'une mise à jour, Odoo supprime les enregistrements qui portent un identifiant XML du module et que ses
+  fichiers ne déclarent plus. Un enregistrement créé directement en base sous un identifiant du module disparaît donc
+  à la première mise à jour : le déclarer d'abord dans les fichiers de données du module, avec le même identifiant.
+- Avant de mettre à jour un module en production, répéter la mise à jour sur une copie neutralisée d'une sauvegarde
+  récente (voir « Restaurer une sauvegarde »), avec l'image construite à partir du code à déployer :
+  ```
+  export COMPOSE_PROJECT_NAME=odoo-test COMPOSE_ENV_FILES=.env.test
+  docker compose build
+  docker/restore.sh -n /chemin/sauvegarde.zip
+  docker compose run --rm odoo odoo module upgrade <module> 2>&1 | grep -E 'Deleting | ERROR | CRITICAL '
+  docker compose down -v
+  ```
+  La commande `grep` ne doit rien afficher : chaque ligne « Deleting … » est un enregistrement que la mise à jour
+  supprimerait en production.
+- `hr_appraisal_custom` : jusqu'à la version 19.0.1.0.0, ses groupes, ses règles et droits d'accès, ses menus, son
+  action planifiée, ses modèles d'e-mail, son modèle d'entretien et plusieurs vues et actions n'existaient qu'en base.
+  Sa mise à jour les supprimait : 91 enregistrements sur une copie neutralisée de la sauvegarde du 06/12/2026. Depuis
+  la version 19.0.1.1.0, le module les déclare avec les identifiants qu'ils ont en base. Vérifié sur la même copie,
+  en comparant avant et après la mise à jour les identifiants XML, les menus, les règles, les droits d'accès, les
+  groupes et leurs membres, les actions, les vues, les actions planifiées, les modèles d'e-mail et le nombre de lignes
+  de chaque table : rien n'est supprimé ni dupliqué. Seules différences relevées : la version du module ; le
+  marqueur `noupdate` posé sur les identifiants de 3 champs et de 29 valeurs de sélection que le code ne déclare plus
+  (`migrations/19.0.1.1.0/pre-keep-legacy-fields.py`) ; et ce que laisse toute mise à jour (une demande de nettoyage
+  automatique, un signal de rechargement). Le marqueur empêche Odoo de supprimer ces champs et ces valeurs ; les
+  supprimer ou non reste à décider.
 - Si PostgreSQL est redémarré seul, relancer Odoo (`scripts/run_prod.sh restart`) : les actions planifiées d'Odoo ne
   survivent pas à une coupure de la base. `docker compose` le fait de lui-même quand c'est lui qui relance `db`.
 - Les journaux des conteneurs sont limités à 5 fichiers de 20 Mo.
