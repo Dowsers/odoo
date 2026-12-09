@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.3.1',
+    'version': '19.0.1.4.0',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -32,6 +32,11 @@ A professional interview can start from the answers of the previous one: the
 same button fills the answers that are still empty and lists the training
 needs again. It only does so on request, for a user who can read the previous
 interview.
+
+Once an interview is completed, the people who can read it download it as a
+PDF document ("Download PDF" button): a cover page, then every section of the
+form with the acknowledgments and the signatures. The layout is drawn with
+ReportLab (report/appraisal_pdf.py); the logo is the one of the company.
 
 French translation: i18n/fr.po.
 

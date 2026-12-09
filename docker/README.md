@@ -235,6 +235,20 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   le même chemin que la production : la commande `grep` n'affiche rien ; en comparant toutes les lignes de la base
   avant et après, aucune n'est supprimée, et seuls changent la traduction de ces six choix et la version du module,
   avec ce que laisse toute mise à jour ; chaque choix des 29 listes du module s'affiche avec la traduction du fichier.
+- `hr_appraisal_custom` 19.0.1.4.0 : un entretien terminé se télécharge en PDF (bouton « Télécharger le PDF », affiché
+  au statut « Terminé »). Le document suit la présentation des documents de la société : couverture bleu nuit avec le
+  titre et le logo, puis les rubriques du formulaire avec leurs libellés, les accusés de réception et les signatures,
+  sous un en-tête, un pied de page de confidentialité et la pagination. Seuls ceux qui peuvent lire l'entretien
+  l'obtiennent (`/hr_appraisal_custom/document/<id>`) ; rien n'est enregistré, le document est produit à chaque
+  demande. Il est dessiné avec ReportLab (`report/appraisal_pdf.py`), pas avec wkhtmltopdf : celui de l'image ne
+  répète ni en-tête ni pied de page et ne numérote pas les pages. Police DejaVu Sans de l'image, Helvetica à défaut.
+  Le logo est celui de la société dans Odoo : rendu en blanc quand son fond est transparent, posé sur un cartouche
+  blanc sinon. Pas de migration. Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.3.0
+  par le même chemin que la production (la mise à jour apporte aussi la 19.0.1.3.1) : la commande `grep` n'affiche
+  rien ; en comparant toutes les lignes de la base avant et après, aucune n'est supprimée, et seuls changent la vue
+  du formulaire, la traduction des six choix de la 19.0.1.3.1, la version et la description du module, avec ce que
+  laisse toute mise à jour ; le document des entretiens de la copie a été produit, y compris par le salarié
+  concerné, et refusé à ce même salarié pour l'entretien d'un autre.
 - Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
   à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
   marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,
@@ -252,6 +266,10 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   la traduction de `mail` ne connaît que pour les modèles standard) et les libellés qui n'ont qu'un caractère
   alphanumérique (« 0% »). Ces entrées se tiennent à la main dans `fr.po`, avec l'identifiant XML du choix. Un second
   test échoue dès qu'un choix d'une liste du module s'affiche sans la traduction que le fichier donne à son libellé.
+- Un libellé que le code Python traduit avec `_()` doit porter, dans `fr.po`, la mention `odoo-python` et une
+  occurrence `code:` : sans elles, la traduction n'est pas chargée pour le code, même si le même libellé est traduit
+  pour une vue. Ne pas appeler `_()` dans une liste en compréhension : avec le Python de l'image, la traduction n'y
+  retrouve pas la langue de l'utilisateur et rend le texte anglais.
 - Reformuler le libellé ou l'aide d'un champ demande une migration. Une mise à jour remplace le texte anglais en
   base, mais garde la traduction que la base possède déjà : elle ne charge du fichier de traduction que celles qui
   manquent, et l'ancienne phrase française resterait affichée. La migration retire les traductions du texte
