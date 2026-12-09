@@ -13,6 +13,7 @@ ACHIEVEMENTS = [
 class HrAppraisalObjective(models.Model):
     _name = 'hr.appraisal.objective'
     _description = 'Appraisal Objective'
+    _inherit = ['hr.appraisal.line.lock']
     _order = 'sequence, id'
 
     appraisal_id = fields.Many2one('hr.appraisal.custom', string='Appraisal', required=True, ondelete='cascade')

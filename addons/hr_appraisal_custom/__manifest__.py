@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.5.0',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -32,6 +32,19 @@ A professional interview can start from the answers of the previous one: the
 same button fills the answers that are still empty and lists the training
 needs again. It only does so on request, for a user who can read the previous
 interview.
+
+Once an interview is completed, the people who can read it download it as a
+PDF document ("Download PDF" button): a cover page, then every section of the
+form with the acknowledgments and the signatures. The layout is drawn with
+ReportLab (report/appraisal_pdf.py); the logo is the one of the company.
+
+Each acknowledgment box is signed by the person it belongs to, from their own
+account: the employee signs the employee box, the manager or the evaluator the
+other one. The interview records who signed and when. A signature covers the
+content: once a box is signed, the content and that box can no longer be
+changed until the people who signed remove their signature. A completed
+interview is closed; its manager or its evaluator can return it to the
+signature step (models/hr_appraisal_signature.py).
 
 French translation: i18n/fr.po.
 

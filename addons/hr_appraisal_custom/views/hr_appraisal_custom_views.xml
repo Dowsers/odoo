@@ -37,13 +37,24 @@
                     <button name="action_manager_assessment" string="Manager Assessment" type="object" invisible="state != 'self_assessment'"/>
                     <button name="action_pending_signature" string="Request Signature" type="object" invisible="state != 'manager_assessment'"/>
                     <button name="action_done" string="Complete" type="object" invisible="state != 'pending_signature'" class="oe_highlight"/>
+                    <button name="action_download_document" string="Download PDF" type="object" icon="fa-download"
+                            invisible="state != 'done'" class="oe_highlight"
+                            help="Download the completed interview as a PDF document: every section of the form, with the acknowledgments and the signatures."/>
                     <button name="action_prefill" string="Carry Over" type="object"
                             invisible="state not in ['draft', 'in_progress'] or (appraisal_type == 'professional' and not previous_appraisal_id)"
                             help="Add what is missing. Annual appraisal: the criteria of the template, the objectives set by the previous appraisal and its competencies. Professional interview: the answers and the training needs of the previous interview. Nothing already typed is replaced."/>
                     <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'in_progress', 'self_assessment', 'manager_assessment']"/>
                     <button name="action_reset_to_draft" string="Reset to Draft" type="object" invisible="state != 'cancel'"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state != 'done' or not can_sign_as_evaluator"
+                            help="Return a completed interview to the signature step, for instance when it was completed before everyone had signed. The signatures stay: the content cannot be changed until the people who signed remove their signature."/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,self_assessment,manager_assessment,done"/>
                 </header>
+                <!-- The rules are those of models/hr_appraisal_signature.py, which also makes the
+                     content read-only in this form once the interview is signed or completed. -->
+                <div class="alert alert-info mb-0" role="alert"
+                     invisible="state == 'done' or not (employee_signed_on or evaluator_signed_on)">
+                    This interview is signed: its content can no longer be modified. To correct it, each person who signed first removes their signature.
+                </div>
                 <sheet>
                     <group>
                         <group>
@@ -243,16 +254,28 @@
                         <page string="Acknowledgment" name="acknowledgment">
                             <group>
                                 <group string="Manager / Evaluator">
-                                    <field name="evaluator_acknowledgment"/>
-                                    <field name="evaluator_comment"/>
-                                    <field name="evaluator_date"/>
-                                    <field name="evaluator_signature" widget="signature"/>
+                                    <field name="can_sign_as_evaluator" invisible="1"/>
+                                    <field name="evaluator_acknowledgment" readonly="state == 'done' or evaluator_signed_on"/>
+                                    <field name="evaluator_comment" readonly="state == 'done' or evaluator_signed_on"/>
+                                    <field name="evaluator_date" readonly="state == 'done' or evaluator_signed_on"/>
+                                    <field name="evaluator_signature" widget="signature" readonly="state == 'done' or not can_sign_as_evaluator"/>
+                                    <field name="evaluator_signed_by" string="Signed By" options="{'no_open': True}" invisible="not evaluator_signed_on"/>
+                                    <field name="evaluator_signed_on" string="Signed On" invisible="not evaluator_signed_on"/>
+                                    <button name="action_remove_evaluator_signature" string="Remove My Signature" type="object" icon="fa-eraser" colspan="2"
+                                            invisible="state == 'done' or not evaluator_signed_on or not can_sign_as_evaluator"
+                                            help="Remove your signature to correct the interview or your acknowledgment, then sign again."/>
                                 </group>
                                 <group string="Employee">
-                                    <field name="employee_acknowledgment"/>
-                                    <field name="employee_comment"/>
-                                    <field name="employee_date"/>
-                                    <field name="employee_signature" widget="signature"/>
+                                    <field name="can_sign_as_employee" invisible="1"/>
+                                    <field name="employee_acknowledgment" readonly="state == 'done' or employee_signed_on"/>
+                                    <field name="employee_comment" readonly="state == 'done' or employee_signed_on"/>
+                                    <field name="employee_date" readonly="state == 'done' or employee_signed_on"/>
+                                    <field name="employee_signature" widget="signature" readonly="state == 'done' or not can_sign_as_employee"/>
+                                    <field name="employee_signed_by" string="Signed By" options="{'no_open': True}" invisible="not employee_signed_on"/>
+                                    <field name="employee_signed_on" string="Signed On" invisible="not employee_signed_on"/>
+                                    <button name="action_remove_employee_signature" string="Remove My Signature" type="object" icon="fa-eraser" colspan="2"
+                                            invisible="state == 'done' or not employee_signed_on or not can_sign_as_employee"
+                                            help="Remove your signature to correct the interview or your acknowledgment, then sign again."/>
                                 </group>
                             </group>
                         </page>

@@ -226,6 +226,58 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   commande `grep` n'affiche rien ; en comparant toutes les lignes de la base avant et après, aucune n'est
   supprimée, et seuls changent l'aide de ce champ, la vue du formulaire et la version du module ; l'aide s'affiche
   dans sa nouvelle traduction ; les 29 listes du module proposent en français les choix du code.
+- `hr_appraisal_custom` 19.0.1.3.1 : six choix de liste s'affichaient sans traduction. Cinq viennent des deux listes
+  que l'entretien hérite des activités d'Odoo : l'état de l'activité (« En retard », « Aujourd'hui », « Planifié ») et
+  son type d'exception (« Alerte », « Erreur »), visibles quand on regroupe, filtre ou exporte les entretiens par
+  état d'activité. Le sixième est le « 0 % » de l'avancement d'un but, resté « 0% » à côté de « 25 % ». Pas de
+  migration : la base n'a aucune traduction pour ces choix, la mise à jour charge celles du fichier (voir la règle
+  sur l'export ci-dessous). Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.3.0 par
+  le même chemin que la production : la commande `grep` n'affiche rien ; en comparant toutes les lignes de la base
+  avant et après, aucune n'est supprimée, et seuls changent la traduction de ces six choix et la version du module,
+  avec ce que laisse toute mise à jour ; chaque choix des 29 listes du module s'affiche avec la traduction du fichier.
+- `hr_appraisal_custom` 19.0.1.4.0 : un entretien terminé se télécharge en PDF (bouton « Télécharger le PDF », affiché
+  au statut « Terminé »). Le document suit la présentation des documents de la société : couverture bleu nuit avec le
+  titre et le logo, puis les rubriques du formulaire avec leurs libellés, les accusés de réception et les signatures,
+  sous un en-tête, un pied de page de confidentialité et la pagination. Seuls ceux qui peuvent lire l'entretien
+  l'obtiennent (`/hr_appraisal_custom/document/<id>`) ; rien n'est enregistré, le document est produit à chaque
+  demande. Il est dessiné avec ReportLab (`report/appraisal_pdf.py`), pas avec wkhtmltopdf : celui de l'image ne
+  répète ni en-tête ni pied de page et ne numérote pas les pages. Police DejaVu Sans de l'image, Helvetica à défaut.
+  Le logo est celui de la société dans Odoo : rendu en blanc quand son fond est transparent, posé sur un cartouche
+  blanc sinon. Pas de migration. Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.3.0
+  par le même chemin que la production (la mise à jour apporte aussi la 19.0.1.3.1) : la commande `grep` n'affiche
+  rien ; en comparant toutes les lignes de la base avant et après, aucune n'est supprimée, et seuls changent la vue
+  du formulaire, la traduction des six choix de la 19.0.1.3.1, la version et la description du module, avec ce que
+  laisse toute mise à jour ; le document des entretiens de la copie a été produit, y compris par le salarié
+  concerné, et refusé à ce même salarié pour l'entretien d'un autre.
+- `hr_appraisal_custom` 19.0.1.5.0 : la signature dit qui a accepté quoi (`models/hr_appraisal_signature.py`).
+  - Chaque case de l'accusé de réception se signe depuis le compte de la personne concernée : le salarié pour la
+    sienne, le responsable ou l'évaluateur de l'entretien pour l'autre. Personne ne signe pour un autre, pas même
+    celui qui peut modifier l'entretien, et seul l'auteur retire sa signature (bouton « Retirer ma signature »).
+    Un salarié sans compte Odoo ne peut donc pas signer dans Odoo.
+  - L'entretien enregistre qui a signé et quand (« Signé par », « Signé le », repris sous la signature dans le PDF) ;
+    chaque signature et chaque retrait laissent une note dans le fil de discussion.
+  - Une signature couvre le contenu : dès qu'une case est signée, le contenu de l'entretien, ses lignes et cette
+    case ne se modifient plus. Pour corriger, les signataires retirent leur signature. L'autre case et les boutons
+    d'étape restent utilisables.
+  - Un entretien clôturé ne se modifie plus du tout. Son responsable ou son évaluateur peut le ramener à l'étape
+    de signature (bouton « Rouvrir », par exemple s'il a été clôturé avant que chacun ait signé) ; les signatures
+    restent, donc le contenu reste figé tant qu'elles ne sont pas retirées par leurs auteurs.
+  - La clôture n'exige pas les signatures : un entretien peut être clôturé sans elles, le PDF indique alors
+    « Non signé ».
+  - Ces règles sont appliquées par le serveur (`create`, `write`, lignes de l'entretien, fichier de la signature
+    dans `ir.attachment`), quel que soit le client ; le formulaire ne fait que les refléter (champs en lecture
+    seule, bandeau). Le superutilisateur n'y est pas soumis : imports et migrations continuent de fonctionner.
+  - Une copie d'entretien repart en brouillon, sans accusé de réception ni signature.
+  - Une signature posée avant cette version n'a pas de trace (ni « Signé par » ni « Signé le ») : elle fige quand
+    même le contenu côté serveur. Pas de migration : quatre colonnes ajoutées.
+  - Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.3.0 par le même chemin que la
+    production (la mise à jour apporte aussi les 19.0.1.3.1 et 19.0.1.4.0) : la commande `grep` n'affiche rien ; en
+    comparant toutes les lignes de la base avant et après, aucune n'est supprimée ; s'ajoutent les champs de trace,
+    les deux champs calculés du formulaire et le modèle qui verrouille les lignes ; changent la vue du formulaire,
+    l'indicateur de copie des champs de l'accusé de réception et du statut, la version et la description du module,
+    la traduction des six choix de la 19.0.1.3.1, avec ce que laisse toute mise à jour. Aucun entretien de la copie
+    ne portait de signature. Les règles ont été rejouées sur un entretien de la copie sous les comptes des personnes
+    qu'il nomme, puis dans le client web avec un compte d'essai (signer, retirer sa signature, rouvrir).
 - Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
   à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
   marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,
@@ -238,6 +290,22 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   `docker compose exec odoo odoo i18n export -d database -o /tmp/hr_appraisal_custom.pot hr_appraisal_custom`.
   Odoo ne garde qu'une traduction par libellé anglais : deux notions qui se traduisent différemment doivent porter
   deux libellés anglais différents.
+- Cet export ne liste pas tout ce que l'écran affiche. Il laisse de côté les choix des listes qu'un modèle du module
+  hérite d'un autre module (ceux des activités d'Odoo, rangés sous des identifiants `mail.selection__<modèle>__…` que
+  la traduction de `mail` ne connaît que pour les modèles standard) et les libellés qui n'ont qu'un caractère
+  alphanumérique (« 0% »). Ces entrées se tiennent à la main dans `fr.po`, avec l'identifiant XML du choix. Un second
+  test échoue dès qu'un choix d'une liste du module s'affiche sans la traduction que le fichier donne à son libellé.
+- Un libellé que le code Python traduit avec `_()` doit porter, dans `fr.po`, la mention `odoo-python` et une
+  occurrence `code:` : sans elles, la traduction n'est pas chargée pour le code, même si le même libellé est traduit
+  pour une vue. Ne pas appeler `_()` dans une liste en compréhension : avec le Python de l'image, la traduction n'y
+  retrouve pas la langue de l'utilisateur et rend le texte anglais.
+  De même, ne pas nommer `user` une variable locale qui n'est pas un utilisateur dans une fonction qui appelle
+  `_()` : la traduction la lit pour trouver la langue.
+- Le client web n'enregistre pas la valeur d'un champ en lecture seule au moment de la sauvegarde. Une condition
+  `readonly` ne doit donc pas dépendre d'une valeur que l'utilisateur vient de saisir dans le même formulaire (une
+  signature en cours de dessin, par exemple) : les champs remplis juste avant seraient perdus sans message.
+- Ne pas donner de docstring à une classe qui étend un modèle existant (`_inherit`) : Odoo l'enregistre comme
+  description du modèle (`ir_model.info`).
 - Reformuler le libellé ou l'aide d'un champ demande une migration. Une mise à jour remplace le texte anglais en
   base, mais garde la traduction que la base possède déjà : elle ne charge du fichier de traduction que celles qui
   manquent, et l'ancienne phrase française resterait affichée. La migration retire les traductions du texte
