@@ -30,7 +30,12 @@ services:
       retries: 12
 
   odoo:
-    build: .
+    build:
+      context: .
+      # Empreinte des sources de l'image : scripts/run_prod.sh reconstruit l'image quand elle ne
+      # correspond plus aux sources présentes.
+      labels:
+        org.opencontainers.image.revision: ${SOURCE_REVISION:-}
     image: odoowsers/odoo:19.0
     restart: unless-stopped
     logging: *logging
