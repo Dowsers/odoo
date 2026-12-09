@@ -11,6 +11,9 @@ deletes.
 Removing them is a decision of its own, to be taken on purpose: some records still hold these
 selection values. Until then, this script flags these XML ids ``noupdate``, and the upgrade deletes
 nothing. To let Odoo remove them later, set ``noupdate`` back to false on these XML ids.
+
+Version 19.0.1.2.1 removes the selection values: kept in the database, they were still offered in
+the selection lists (``migrations/19.0.1.2.1/pre-remove-obsolete-choices.py``).
 """
 
 LEGACY_FIELDS = (

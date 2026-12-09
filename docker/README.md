@@ -204,6 +204,23 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   pas touché. Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, d'abord portée en 19.0.1.1.0 : la
   commande `grep` n'affiche rien, aucune ligne de la base n'est supprimée, les entretiens existants reçoivent le
   type « entretien d'appréciation » et chaque utilisateur voit les mêmes entretiens qu'avant.
+- `hr_appraisal_custom` 19.0.1.2.1 : les choix de liste que le code ne déclare plus sont retirés de la base
+  (`migrations/19.0.1.2.1/pre-remove-obsolete-choices.py`). Les versions 19.0.1.1.0 et 19.0.1.2.0 les y avaient
+  conservés, et trois listes les proposaient encore : le niveau de maîtrise d'une compétence (9 choix au lieu de 4),
+  l'état d'un but (7 au lieu de 4) et la fréquence des entretiens d'un salarié (6 au lieu de 4). Les enregistrements
+  qui portent un ancien choix reçoivent d'abord celui qui le remplace : les salariés dont la fréquence était l'ancien
+  « Yearly » passent à « Annuelle », ce que l'action planifiée appliquait déjà. Répété sur la copie neutralisée de la
+  sauvegarde du 06/12/2026, portée en 19.0.1.2.0 par le même chemin que la production : la commande `grep` n'affiche
+  rien ; en comparant toutes les lignes de la base avant et après, seuls les 20 anciens choix et leurs identifiants
+  XML sont supprimés ; les 27 listes du module proposent en français les choix du code, et eux seuls ; chaque
+  utilisateur voit les mêmes entretiens qu'avant. Le marqueur `noupdate` ne reste que sur les 3 anciens champs.
+- Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
+  à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
+  marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,
+  sa migration reporte d'abord les enregistrements concernés sur le choix qui le remplace ; Odoo supprime ensuite sa
+  description, et la ligne « Deleting ir.model.fields.selection… » du journal est alors attendue. Contrôle à faire
+  pendant la répétition : pour chaque liste du module, `fields_get` avec `lang='fr_FR'` rend les mêmes choix que sans
+  langue.
 - Traduction française de `hr_appraisal_custom` : `addons/hr_appraisal_custom/i18n/fr.po`. Un test échoue si un
   libellé du module n'y est pas traduit. Liste des libellés à traduire :
   `docker compose exec odoo odoo i18n export -d database -o /tmp/hr_appraisal_custom.pot hr_appraisal_custom`.
