@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -13,6 +13,22 @@ This module allows you to:
 * Schedule periodic appraisals for employees
 * Track appraisal history
 * Generate appraisal reports
+
+Two kinds of interviews share the same form:
+
+* the annual appraisal: objectives to review, criteria, technical and key
+  competencies, working conditions, objectives of the coming year, overall
+  performance;
+* the professional interview: career development, training needs, values
+  and corporate social responsibility.
+
+From one year to the next, an annual appraisal starts with the objectives
+that the previous appraisal of the employee set for the coming year, and
+with its competencies, to be evaluated again ("Carry Over" button, also
+applied when the appraisal is created). A first appraisal takes its criteria
+and competencies from its template.
+
+French translation: i18n/fr.po.
 
 Features:
 ---------

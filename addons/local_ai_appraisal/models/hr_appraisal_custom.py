@@ -62,7 +62,7 @@ class HrAppraisalCustom(models.Model):
         objectives = []
         for objective in self.objective_past_ids | self.objective_future_ids:
             kind = self._label_of(objective, 'objective_type')
-            details = [kind, f"atteinte : {objective.achievement}" if objective.achievement else '',
+            details = [kind, f"atteinte : {self._label_of(objective, 'achievement')}" if objective.achievement else '',
                        objective.description or '', f"commentaire du manager : {objective.manager_comment}"
                        if objective.manager_comment else '']
             objectives.append(f"- {objective.name} : " + ' ; '.join(filter(None, details)))
