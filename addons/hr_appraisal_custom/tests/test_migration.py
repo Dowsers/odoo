@@ -239,6 +239,7 @@ class TestTranslateStockCriteria(TransactionCase):
 
 
 OBSOLETE_SCRIPT = 'hr_appraisal_custom/migrations/19.0.1.2.1/pre-remove-obsolete-choices.py'
+REWORDED_SCRIPT = 'hr_appraisal_custom/migrations/19.0.1.3.0/pre-forget-reworded-help.py'
 MIGRATION_LOGGER = 'odoo.addons.hr_appraisal_custom.migrations'
 
 
@@ -393,3 +394,46 @@ class TestRemoveObsoleteChoices(TransactionCase):
                     self.assertNotIn(former, declared)
                     self.assertIn(current, declared)
                     self.assertIn('selection__%s__%s__%s' % (table, column, former), self.script.OBSOLETE_CHOICES)
+
+
+@tagged('post_install', '-at_install')
+class TestForgetRewordedHelp(TransactionCase):
+    """An upgrade keeps the translation that the database already has for the help of a field, even
+    when the module rewords this help: the French text would go on describing the former behaviour.
+    The pre-migration script removes the translations of the help texts that version 19.0.1.3.0
+    rewords, and the upgrade then loads the new ones."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.script = load_script(REWORDED_SCRIPT, 'pre_forget_reworded_help')
+        cls.env['res.lang']._activate_lang('fr_FR')
+        cls.module = cls.env.ref('base.module_hr_appraisal_custom')
+        cls.module._update_translations('fr_FR')
+
+    def help_of(self, model, field_name, lang):
+        field = self.env['ir.model.fields']._get(model, field_name)
+        field.invalidate_recordset(['help'])
+        return field.with_context(lang=lang).help
+
+    def test_reworded_help_gets_its_new_translation(self):
+        self.assertTrue(self.script.REWORDED_HELP)
+        for model, field_name in self.script.REWORDED_HELP:
+            with self.subTest(model=model, field=field_name):
+                shipped = self.help_of(model, field_name, 'fr_FR')
+                self.assertNotEqual(shipped, self.help_of(model, field_name, 'en_US'),
+                                    "the module must ship a French translation of this help")
+                # the state of a database that the previous version translated
+                self.env.cr.execute(
+                    "UPDATE ir_model_fields SET help = help || jsonb_build_object('fr_FR', %s::text) "
+                    "WHERE model = %s AND name = %s",
+                    ['Aide de la version précédente', model, field_name],
+                )
+                self.module._update_translations('fr_FR')
+                self.assertEqual(self.help_of(model, field_name, 'fr_FR'), 'Aide de la version précédente',
+                                 "an upgrade alone keeps the translation of the database")
+
+                self.script.migrate(self.env.cr, '19.0.1.2.1')
+                self.module._update_translations('fr_FR')
+
+                self.assertEqual(self.help_of(model, field_name, 'fr_FR'), shipped)

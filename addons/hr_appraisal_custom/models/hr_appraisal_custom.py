@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import models, fields, api, _
+from odoo.exceptions import AccessError
 from odoo.fields import Command
 from dateutil.relativedelta import relativedelta
 
@@ -17,6 +18,28 @@ ACKNOWLEDGMENTS = [
     ('without_reservation', 'Acknowledged without Reservation'),
     ('with_reservation', 'Acknowledged with Reservation'),
 ]
+# What the employee answers during a professional interview. The next interview can start from
+# these answers; its date, its notes and its acknowledgment are its own.
+PROFESSIONAL_ANSWERS = (
+    'desired_job',
+    'desired_job_notes',
+    'mobility_long',
+    'mobility_short',
+    'mobility_notes',
+    'career_preferences',
+    'career_ambitions',
+    'career_notes',
+    'training_scheme',
+    'training_scheme_notes',
+    'training_progress',
+    'training_usable',
+    'training_relevant',
+    'training_evaluation_notes',
+    'values_awareness',
+    'values_notes',
+    'csr_awareness',
+    'csr_notes',
+)
 
 
 class HrAppraisalCustom(models.Model):
@@ -39,7 +62,8 @@ class HrAppraisalCustom(models.Model):
         'hr.appraisal.custom', string='Previous Interview', compute='_compute_previous_appraisal_id',
         compute_sudo=True,
         help="The last interview of the same type held with this employee before this one. "
-             "The objectives it set for the coming year and its competencies are carried over.")
+             "An annual appraisal takes over the objectives it set for the coming year and its competencies; "
+             "a professional interview can take over its answers.")
 
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -227,12 +251,55 @@ class HrAppraisalCustom(models.Model):
         return appraisals
 
     def action_prefill(self):
-        """Button of the form: bring in what the template and the previous appraisal provide."""
+        """Button of the form: bring in what the template and the previous interview provide."""
         for appraisal in self:
             appraisal.check_access('write')
-            if appraisal._prefill():
+            if appraisal.appraisal_type == 'professional':
+                if appraisal._carry_over_answers():
+                    appraisal.message_post(body=_("Answers carried over from the previous interview."))
+            elif appraisal._prefill():
                 appraisal.message_post(body=_("Objectives and competencies carried over from the previous appraisal."))
         return True
+
+    def _carry_over_answers(self):
+        """Start a professional interview from the answers of the previous one:
+
+        * each answer that is still empty gets the answer given last time;
+        * the training needs that are not listed yet are listed again.
+
+        Nothing is replaced, so it can run again.
+
+        An annual appraisal gets its objectives as soon as it is created, read as superuser. These
+        answers are different: they are what the employee said to the manager of the time. They
+        are only carried over on request (button of the form), and only by a user who can read the
+        previous interview.
+
+        :return: whether something was carried over
+        """
+        self.ensure_one()
+        previous = self.previous_appraisal_id
+        if self.appraisal_type != 'professional' or not previous:
+            return False
+        if not previous.has_access('read'):
+            raise AccessError(_(
+                "The answers of the previous interview can only be carried over by a user who can read it."))
+
+        values = {
+            name: previous[name]
+            for name in PROFESSIONAL_ANSWERS
+            if previous[name] and not self[name]
+        }
+        listed = set(self.training_need_ids.mapped('name'))
+        needs = [
+            Command.create(need._carry_over_values())
+            for need in previous.training_need_ids
+            if need.name not in listed
+        ]
+        if needs:
+            values['training_need_ids'] = needs
+        if values:
+            self.write(values)
+        return bool(values)
 
     def _prefill(self):
         """Fill an annual appraisal with what does not have to be typed again:

@@ -282,12 +282,15 @@ msgstr "Icône du type d'activité"
 #. module: hr_appraisal_custom
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid ""
-"Add what is missing: the criteria of the template, the objectives set by the"
-" previous appraisal and its competencies. Nothing already typed is replaced."
+"Add what is missing. Annual appraisal: the criteria of the template, the "
+"objectives set by the previous appraisal and its competencies. Professional "
+"interview: the answers and the training needs of the previous interview. "
+"Nothing already typed is replaced."
 msgstr ""
-"Ajoute ce qui manque : les critères du modèle, les objectifs fixés par "
-"l'entretien précédent et ses compétences. Rien de ce qui est déjà saisi "
-"n'est remplacé."
+"Ajoute ce qui manque. Entretien d'appréciation : les critères du modèle, les"
+" objectifs fixés par l'entretien précédent et ses compétences. Entretien "
+"professionnel : les réponses et les besoins de formation de l'entretien "
+"précédent. Rien de ce qui est déjà saisi n'est remplacé."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__details
@@ -324,6 +327,12 @@ msgstr "Entretiens d'appréciation"
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__appraisal_frequency__annually
 msgid "Annually"
 msgstr "Annuelle"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_custom.py:0
+msgid "Answers carried over from the previous interview."
+msgstr "Réponses reprises de l'entretien précédent."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__appraisal_id
@@ -1646,6 +1655,16 @@ msgstr ""
 " des entretiens."
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_custom.py:0
+msgid ""
+"The answers of the previous interview can only be carried over by a user who"
+" can read it."
+msgstr ""
+"Seul un utilisateur qui peut lire l'entretien précédent peut en reprendre "
+"les réponses."
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_competency__origin_competency_id
 msgid ""
 "The competency of the previous appraisal that this competency comes from."
@@ -1655,11 +1674,13 @@ msgstr "La compétence de l'entretien précédent dont celle-ci est reprise."
 #: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__previous_appraisal_id
 msgid ""
 "The last interview of the same type held with this employee before this one."
-" The objectives it set for the coming year and its competencies are carried "
-"over."
+" An annual appraisal takes over the objectives it set for the coming year "
+"and its competencies; a professional interview can take over its answers."
 msgstr ""
-"Le dernier entretien du même type tenu avec ce salarié avant celui-ci. Les "
-"objectifs qu'il fixait pour l'année à venir et ses compétences sont repris."
+"Le dernier entretien du même type tenu avec ce salarié avant celui-ci. Un "
+"entretien d'appréciation reprend les objectifs qu'il fixait pour l'année à "
+"venir et ses compétences ; un entretien professionnel peut reprendre ses "
+"réponses."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_objective__origin_objective_id
