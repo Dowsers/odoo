@@ -19,6 +19,7 @@ MASTERY_LEVELS = [
 class HrAppraisalCompetency(models.Model):
     _name = 'hr.appraisal.competency'
     _description = 'Appraisal Competency'
+    _inherit = ['hr.appraisal.line.lock']
     _order = 'sequence, id'
 
     appraisal_id = fields.Many2one('hr.appraisal.custom', string='Appraisal', required=True, ondelete='cascade')

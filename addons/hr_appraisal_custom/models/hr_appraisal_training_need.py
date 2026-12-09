@@ -5,6 +5,7 @@ from odoo import models, fields
 class HrAppraisalTrainingNeed(models.Model):
     _name = 'hr.appraisal.training.need'
     _description = 'Appraisal Training Need'
+    _inherit = ['hr.appraisal.line.lock']
     _order = 'sequence, id'
 
     appraisal_id = fields.Many2one('hr.appraisal.custom', string='Appraisal', required=True, ondelete='cascade')

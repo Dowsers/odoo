@@ -5,6 +5,7 @@ from odoo import models, fields, api
 class HrAppraisalCriteriaLine(models.Model):
     _name = 'hr.appraisal.criteria.line'
     _description = 'Appraisal Criteria Line'
+    _inherit = ['hr.appraisal.line.lock']
     _order = 'sequence, id'
 
     appraisal_id = fields.Many2one('hr.appraisal.custom', string='Appraisal', required=True, ondelete='cascade')

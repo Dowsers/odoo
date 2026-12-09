@@ -73,7 +73,7 @@ class HrAppraisalCustom(models.Model):
         ('pending_signature', 'Pending Signature'),
         ('done', 'Done'),
         ('cancel', 'Cancelled'),
-    ], string='Status', default='draft', required=True, tracking=True)
+    ], string='Status', default='draft', required=True, tracking=True, copy=False)
 
     date_open = fields.Date(string='Start Date', tracking=True)
     date_close = fields.Date(string='End Date', tracking=True)
@@ -153,15 +153,16 @@ class HrAppraisalCustom(models.Model):
     global_performance_comment = fields.Text(string='Global Performance Comment')
     global_performance_notes = fields.Text(string='Global Performance Notes')
 
-    evaluator_acknowledgment = fields.Selection(ACKNOWLEDGMENTS, string='Evaluator Acknowledgment')
-    evaluator_date = fields.Date(string='Evaluator Signature Date')
-    evaluator_signature = fields.Binary(string='Evaluator Signature', attachment=True)
-    evaluator_comment = fields.Text(string='Evaluator Comment')
+    # The acknowledgment of an interview is not that of its copy.
+    evaluator_acknowledgment = fields.Selection(ACKNOWLEDGMENTS, string='Evaluator Acknowledgment', copy=False)
+    evaluator_date = fields.Date(string='Evaluator Signature Date', copy=False)
+    evaluator_signature = fields.Binary(string='Evaluator Signature', attachment=True, copy=False)
+    evaluator_comment = fields.Text(string='Evaluator Comment', copy=False)
 
-    employee_acknowledgment = fields.Selection(ACKNOWLEDGMENTS, string='Employee Acknowledgment')
-    employee_date = fields.Date(string='Employee Signature Date')
-    employee_signature = fields.Binary(string='Employee Signature', attachment=True)
-    employee_comment = fields.Text(string='Employee Comment')
+    employee_acknowledgment = fields.Selection(ACKNOWLEDGMENTS, string='Employee Acknowledgment', copy=False)
+    employee_date = fields.Date(string='Employee Signature Date', copy=False)
+    employee_signature = fields.Binary(string='Employee Signature', attachment=True, copy=False)
+    employee_comment = fields.Text(string='Employee Comment', copy=False)
 
     attachment_ids = fields.Many2many('ir.attachment', string='Attachments')
     attachment_notes = fields.Text(string='Attachment Notes')

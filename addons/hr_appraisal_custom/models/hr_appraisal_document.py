@@ -4,7 +4,7 @@ import re
 
 from odoo import _, models
 from odoo.exceptions import UserError
-from odoo.tools.misc import format_date, formatLang
+from odoo.tools.misc import format_date, format_datetime, formatLang
 
 from ..report.appraisal_pdf import render_document
 
@@ -235,5 +235,22 @@ class HrAppraisalCustom(models.Model):
                 'title': title,
                 'rows': self._document_rows(self, [prefix + '_acknowledgment', prefix + '_comment', prefix + '_date']),
                 'signature': base64.b64decode(signature) if signature else None,
+                'note': self._document_signature_note(prefix),
             }
         return [('signatures', [party(_("Manager / Evaluator"), 'evaluator'), party(_("Employee"), 'employee')])]
+
+    def _document_signature_note(self, prefix):
+        """The line under a signature: who signed and when, as the system recorded it. Nothing for
+        a signature that was imported without this record."""
+        if not self[prefix + '_signature']:
+            return _("Not signed")
+        signed_by, signed_on = self[prefix + '_signed_by'], self[prefix + '_signed_on']
+        if not (signed_by and signed_on):
+            return None
+        timezone = self.env.context.get('tz') or self.env.user.tz or 'UTC'
+        return _(
+            "Signed by %(name)s on %(date)s (%(timezone)s)",
+            name=signed_by.sudo().name,
+            date=format_datetime(self.env, signed_on, tz=timezone, dt_format='medium'),
+            timezone=timezone,
+        )
