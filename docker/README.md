@@ -226,6 +226,15 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   commande `grep` n'affiche rien ; en comparant toutes les lignes de la base avant et après, aucune n'est
   supprimée, et seuls changent l'aide de ce champ, la vue du formulaire et la version du module ; l'aide s'affiche
   dans sa nouvelle traduction ; les 29 listes du module proposent en français les choix du code.
+- `hr_appraisal_custom` 19.0.1.3.1 : six choix de liste s'affichaient sans traduction. Cinq viennent des deux listes
+  que l'entretien hérite des activités d'Odoo : l'état de l'activité (« En retard », « Aujourd'hui », « Planifié ») et
+  son type d'exception (« Alerte », « Erreur »), visibles quand on regroupe, filtre ou exporte les entretiens par
+  état d'activité. Le sixième est le « 0 % » de l'avancement d'un but, resté « 0% » à côté de « 25 % ». Pas de
+  migration : la base n'a aucune traduction pour ces choix, la mise à jour charge celles du fichier (voir la règle
+  sur l'export ci-dessous). Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.3.0 par
+  le même chemin que la production : la commande `grep` n'affiche rien ; en comparant toutes les lignes de la base
+  avant et après, aucune n'est supprimée, et seuls changent la traduction de ces six choix et la version du module,
+  avec ce que laisse toute mise à jour ; chaque choix des 29 listes du module s'affiche avec la traduction du fichier.
 - Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
   à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
   marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,
@@ -238,6 +247,11 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   `docker compose exec odoo odoo i18n export -d database -o /tmp/hr_appraisal_custom.pot hr_appraisal_custom`.
   Odoo ne garde qu'une traduction par libellé anglais : deux notions qui se traduisent différemment doivent porter
   deux libellés anglais différents.
+- Cet export ne liste pas tout ce que l'écran affiche. Il laisse de côté les choix des listes qu'un modèle du module
+  hérite d'un autre module (ceux des activités d'Odoo, rangés sous des identifiants `mail.selection__<modèle>__…` que
+  la traduction de `mail` ne connaît que pour les modèles standard) et les libellés qui n'ont qu'un caractère
+  alphanumérique (« 0% »). Ces entrées se tiennent à la main dans `fr.po`, avec l'identifiant XML du choix. Un second
+  test échoue dès qu'un choix d'une liste du module s'affiche sans la traduction que le fichier donne à son libellé.
 - Reformuler le libellé ou l'aide d'un champ demande une migration. Une mise à jour remplace le texte anglais en
   base, mais garde la traduction que la base possède déjà : elle ne charge du fichier de traduction que celles qui
   manquent, et l'ancienne phrase française resterait affichée. La migration retire les traductions du texte
