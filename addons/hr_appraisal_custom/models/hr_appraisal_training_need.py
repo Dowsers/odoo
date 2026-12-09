@@ -18,3 +18,15 @@ class HrAppraisalTrainingNeed(models.Model):
         ('3', 'Priority 3'),
     ], string='Priority')
     notes = fields.Text(string='Notes')
+
+    def _carry_over_values(self):
+        """Values of the training need that the next professional interview lists again."""
+        self.ensure_one()
+        return {
+            'name': self.name,
+            'details': self.details,
+            'category': self.category,
+            'priority': self.priority,
+            'notes': self.notes,
+            'sequence': self.sequence,
+        }

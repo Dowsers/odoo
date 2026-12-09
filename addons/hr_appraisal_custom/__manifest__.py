@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.2.1',
+    'version': '19.0.1.3.0',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -27,6 +27,11 @@ that the previous appraisal of the employee set for the coming year, and
 with its competencies, to be evaluated again ("Carry Over" button, also
 applied when the appraisal is created). A first appraisal takes its criteria
 and competencies from its template.
+
+A professional interview can start from the answers of the previous one: the
+same button fills the answers that are still empty and lists the training
+needs again. It only does so on request, for a user who can read the previous
+interview.
 
 French translation: i18n/fr.po.
 
