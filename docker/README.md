@@ -5,12 +5,14 @@ ci-dessous construisent l'image, lancent la production et permettent de la réin
 
 | Fichier | Rôle |
 |---|---|
-| `scripts/run_prod.sh` | Lance la production : construction de l'image si besoin, démarrage, publication HTTPS |
+| `scripts/run_prod.sh` | Lance la production et la met au niveau des sources : construction de l'image, mise à jour des modules, démarrage, publication HTTPS |
+| `scripts/tests/test_run_prod.sh` | Tests de `run_prod.sh`, sans Docker ni Odoo |
 | `Dockerfile`, `.dockerignore` | Image Odoo construite à partir de cette branche |
 | `docker-compose.yml` | Odoo, PostgreSQL 18 et la redirection HTTP vers HTTPS |
 | `.env.example` | Modèle du fichier `.env` (mots de passe, adresse HTTPS), jamais commité |
 | `docker/entrypoint.sh`, `docker/odoo.conf.template`, `docker/wait-for-psql.py` | Démarrage du conteneur : configuration écrite à partir de l'environnement, attente de PostgreSQL |
 | `docker/restore.sh`, `docker/restore_db.py` | Chargement d'une sauvegarde dans la pile Docker |
+| `docker/upgrade_exclude.txt` | Modules que `run_prod.sh` ne met pas à jour |
 | `docker/tailscale_https.sh` | Publication en HTTPS par Tailscale |
 | `docker/redirect_https.py` | Redirection des anciennes adresses HTTP vers HTTPS |
 | `docker/host/` | HTTPS pour un Odoo installé sans Docker |
@@ -18,17 +20,18 @@ ci-dessous construisent l'image, lancent la production et permettent de la réin
 ## Lancer la production
 
 ```
-scripts/run_prod.sh             # démarre tout et publie l'adresse HTTPS
+scripts/run_prod.sh             # met la production au niveau des sources, démarre tout et publie l'adresse HTTPS
 scripts/run_prod.sh status      # état des conteneurs et de la publication HTTPS
 scripts/run_prod.sh logs        # journal d'Odoo en continu
 scripts/run_prod.sh restart     # redémarre Odoo
-scripts/run_prod.sh update      # reconstruit l'image à partir des sources puis relance Odoo
+scripts/run_prod.sh update      # la même chose, en reconstruisant toujours l'image
 scripts/run_prod.sh stop        # arrête les conteneurs ; les données restent dans les volumes
 ```
 
-`run_prod.sh` vérifie `docker-compose.yml` et `.env`, construit l'image si elle manque, démarre PostgreSQL, Odoo et
-la redirection, attend qu'Odoo réponde, puis configure Tailscale. Après un redémarrage de la machine, Docker relance
-seul les conteneurs : aucune commande n'est nécessaire.
+`run_prod.sh` vérifie `docker-compose.yml` et `.env`, construit l'image si elle manque ou si les sources ont changé,
+met à jour les modules dont le code a changé de version, démarre PostgreSQL, Odoo et la redirection, attend qu'Odoo
+réponde, puis configure Tailscale. Quand rien n'a changé, il ne touche pas à l'Odoo qui tourne. Après un redémarrage
+de la machine, Docker relance seul les conteneurs : aucune commande n'est nécessaire.
 
 ## Ce que l'image reproduit
 
@@ -145,12 +148,26 @@ docker compose exec db psql -U odoo -d database           # console SQL
 Mettre à jour le code ou un module :
 
 ```
-git pull                                                  # ou modifier les sources de la branche
-scripts/run_prod.sh update                                # reconstruit l'image et relance Odoo
-docker compose exec odoo odoo module upgrade <module>     # si un module a changé
-scripts/run_prod.sh restart
+git pull                  # ou modifier les sources de la branche
+scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relance Odoo
 ```
 
+- **Image.** Elle porte l'empreinte des sources dont elle vient : le commit git, complété d'une empreinte des
+  modifications locales. `run_prod.sh` la reconstruit quand cette empreinte n'est plus celle des sources présentes.
+  Sans dépôt git lisible, seul `scripts/run_prod.sh update` la reconstruit.
+- **Modules.** `run_prod.sh` met à jour les modules installés dont la version du code (`version` du manifeste)
+  dépasse celle de la base, comme `odoo module upgrade all --outdated`. Un changement de module n'atteint donc la base
+  que si la version de son manifeste augmente. Odoo est arrêté le temps de la mise à jour.
+- **Modules laissés de côté.** `docker/upgrade_exclude.txt` liste les modules que `run_prod.sh` ne met pas à jour ; il
+  les rappelle à chaque lancement. Y figurent `account_peppol` et `project_sms`, en retard depuis l'installation
+  d'origine : la mise à jour du premier demande la bibliothèque Python `phonenumbers`, absente de l'image.
+- **Échec.** Si la mise à jour d'un module échoue, `run_prod.sh` relance Odoo, affiche la fin du journal et se termine
+  en erreur : Odoo tourne alors avec le nouveau code sur une base qui n'est pas à jour.
+- **Suppressions.** Après une mise à jour, `run_prod.sh` affiche les lignes « Deleting », « ERROR » et « CRITICAL »
+  du journal. La répétition décrite ci-dessous reste à faire avant de fusionner la release : une fois le code sur la
+  branche, `git pull` puis `run_prod.sh` l'appliquent sans autre garde-fou.
+- Mettre à jour un module à la main : `docker compose exec odoo odoo module upgrade <module>`, puis
+  `scripts/run_prod.sh restart`.
 - À la fin d'une mise à jour, Odoo supprime les enregistrements qui portent un identifiant XML du module et que ses
   fichiers ne déclarent plus. Un enregistrement créé directement en base sous un identifiant du module disparaît donc
   à la première mise à jour : le déclarer d'abord dans les fichiers de données du module, avec le même identifiant.
