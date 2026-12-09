@@ -245,6 +245,8 @@ msgid "Acknowledged without Reservation"
 msgstr "Accusé de réception sans réserve"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Acknowledgment"
 msgstr "Accusé de réception"
@@ -304,6 +306,8 @@ msgid "Additional Information"
 msgstr "Informations supplémentaires"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Additional Information on Skills Development"
 msgstr "Informations complémentaires au développement des compétences"
@@ -488,6 +492,8 @@ msgid "Areas for Improvement"
 msgstr "Axes d'amélioration"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Assessment"
 msgstr "Évaluation"
@@ -503,6 +509,8 @@ msgid "Attachment Notes"
 msgstr "Documents et faits marquants"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__attachment_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Attachments"
@@ -555,12 +563,16 @@ msgid "Cancelled"
 msgstr "Annulé"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__career_ambitions
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Career Ambitions"
 msgstr "Ambitions professionnelles"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Career Development"
 msgstr "Évolution professionnelle"
@@ -609,6 +621,8 @@ msgid "Company"
 msgstr "Société"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__competency_ids
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__competency_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -626,6 +640,12 @@ msgstr "Compétence"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Complete"
 msgstr "Clôturer"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Completed on %(date)s"
+msgstr "Clôturé le %(date)s"
 
 #. module: hr_appraisal_custom
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_competency_view_form
@@ -681,6 +701,8 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__criteria_ids
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__criteria_ids
@@ -724,6 +746,8 @@ msgid "Description"
 msgstr "Description"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__desired_job
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Desired Job"
@@ -748,6 +772,12 @@ msgstr "Notes sur l'emploi souhaité"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Distribution prohibited"
+msgstr "Diffusion interdite"
 
 #. module: hr_appraisal_custom
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -775,12 +805,28 @@ msgid "Done"
 msgstr "Terminé"
 
 #. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Download PDF"
+msgstr "Télécharger le PDF"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Download the completed interview as a PDF document: every section of the "
+"form, with the acknowledgments and the signatures."
+msgstr ""
+"Télécharge l'entretien terminé sous forme de document PDF : toutes les "
+"rubriques du formulaire, avec les accusés de réception et les signatures."
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__draft
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
 msgid "Draft"
 msgstr "Brouillon"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model,name:hr_appraisal_custom.model_hr_employee
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_id
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -846,11 +892,15 @@ msgid "Error"
 msgstr "Erreur"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Ethics, CSR and Compliance"
 msgstr "Éthique, RSE et conformité"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Evaluation of the Training Completed"
 msgstr "Évaluation des formations réalisées"
@@ -940,6 +990,8 @@ msgid "Future"
 msgstr "Année à venir"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__objective_future_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Future Objectives"
@@ -966,6 +1018,8 @@ msgid "Goal"
 msgstr "But"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__goal_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Goals"
@@ -1030,6 +1084,12 @@ msgid "Interview Date"
 msgstr "Date de l'entretien"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Interview Details"
+msgstr "Détails de l'entretien"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__interview_notes
 msgid "Interview Notes"
 msgstr "Notes de l'entretien"
@@ -1045,6 +1105,12 @@ msgstr "Heure de l'entretien"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
 msgid "Interview Type"
 msgstr "Type d'entretien"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Interview of %(date)s"
+msgstr "Entretien du %(date)s"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_is_follower
@@ -1131,6 +1197,8 @@ msgid "Manager"
 msgstr "Responsable"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Manager / Evaluator"
 msgstr "Responsable / Évaluateur"
@@ -1196,6 +1264,8 @@ msgid "Met"
 msgstr "Conforme aux attentes"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Mobility"
 msgstr "Mobilité"
@@ -1305,6 +1375,14 @@ msgid "Not Started"
 msgstr "Non commencé"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Not filled in"
+msgstr "Non renseigné"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__notes
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__notes
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__notes
@@ -1362,6 +1440,8 @@ msgid "Other"
 msgstr "Autre"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Overall Performance"
 msgstr "Performance globale"
@@ -1389,11 +1469,19 @@ msgid "Partially Met"
 msgstr "Partiellement atteint"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Participants"
+msgstr "Participants"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__objective_type__past
 msgid "Past"
 msgstr "Année passée"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__objective_past_ids
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Past Objectives"
@@ -1491,6 +1579,8 @@ msgid "Remote"
 msgstr "Distanciel"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Remuneration"
 msgstr "Rémunération"
@@ -1642,9 +1732,23 @@ msgid "Strengths"
 msgstr "Points forts"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Strengths & Areas for Improvement"
 msgstr "Points forts et axes d'amélioration"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Strictly confidential"
+msgstr "Strictement confidentiel"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Strictly confidential. © %(company)s. Distribution prohibited."
+msgstr "Strictement confidentiel. © %(company)s. Diffusion interdite."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__success_conditions
@@ -1705,6 +1809,12 @@ msgid ""
 msgstr "La compétence de l'entretien précédent dont celle-ci est reprise."
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "The document can be downloaded once the interview is completed."
+msgstr "Le document se télécharge une fois l'entretien terminé."
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__previous_appraisal_id
 msgid ""
 "The last interview of the same type held with this employee before this one."
@@ -1742,6 +1852,8 @@ msgid "Today"
 msgstr "Aujourd'hui"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__name
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Training"
@@ -1793,6 +1905,8 @@ msgid "Unsatisfactory"
 msgstr "Insuffisante"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Values"
 msgstr "Valeurs"
@@ -1803,6 +1917,8 @@ msgid "Values Notes"
 msgstr "Notes sur les valeurs"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Values and CSR"
 msgstr "Valeurs et RSE"
@@ -1824,11 +1940,15 @@ msgid "Weight"
 msgstr "Poids"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Working Conditions"
 msgstr "Conditions de travail"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
 msgid "Workload"
 msgstr "Charge de travail"
@@ -1844,6 +1964,8 @@ msgid "Workload Remarks"
 msgstr "Remarques sur la charge de travail"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__csr_awareness__yes
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_long__yes
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_short__yes
