@@ -7,7 +7,8 @@
             <form string="Request Appraisal">
                 <group>
                     <field name="employee_ids" widget="many2many_tags"/>
-                    <field name="template_id"/>
+                    <field name="appraisal_type"/>
+                    <field name="template_id" invisible="appraisal_type != 'annual'"/>
                     <field name="date_open"/>
                     <field name="manager_id"/>
                 </group>

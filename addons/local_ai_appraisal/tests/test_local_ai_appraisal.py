@@ -46,7 +46,9 @@ class TestLocalAIAppraisal(TransactionCase):
             with fake_ollama([]) as calls, self.assertRaises(AccessError):
                 self.appraisal.with_user(user).action_local_ai_summary()
             self.assertFalse(calls)
-        empty = self.env['hr.appraisal.custom'].create({'employee_id': self.employee.id})
+        # a first appraisal: nothing is carried over from a previous one
+        newcomer = self.env['hr.employee'].create({'name': 'Nouvel Évalué Test'})
+        empty = self.env['hr.appraisal.custom'].create({'employee_id': newcomer.id})
         empty.job_id = False
         with fake_ollama([]) as calls, self.assertRaises(UserError):
             empty.action_local_ai_summary()
