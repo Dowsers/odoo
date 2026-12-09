@@ -6,6 +6,7 @@
         <field name="model">hr.appraisal.custom</field>
         <field name="arch" type="xml">
             <list string="Appraisals">
+                <field name="appraisal_type"/>
                 <field name="employee_id"/>
                 <field name="manager_id"/>
                 <field name="department_id"/>
@@ -18,6 +19,13 @@
     </record>
 
     <!-- Form View -->
+    <!--
+        One form for the two kinds of interviews. The pages follow the interview type:
+        - annual appraisal: objectives to review, criteria, competencies, working conditions,
+          objectives of the coming year, assessment, overall performance;
+        - professional interview: career development, training, values and CSR.
+        Attachments, notes and the acknowledgment are common to both.
+    -->
     <record id="hr_appraisal_custom_view_form" model="ir.ui.view">
         <field name="name">hr.appraisal.custom.form</field>
         <field name="model">hr.appraisal.custom</field>
@@ -29,6 +37,9 @@
                     <button name="action_manager_assessment" string="Manager Assessment" type="object" invisible="state != 'self_assessment'"/>
                     <button name="action_pending_signature" string="Request Signature" type="object" invisible="state != 'manager_assessment'"/>
                     <button name="action_done" string="Complete" type="object" invisible="state != 'pending_signature'" class="oe_highlight"/>
+                    <button name="action_prefill" string="Carry Over" type="object"
+                            invisible="appraisal_type != 'annual' or state not in ['draft', 'in_progress']"
+                            help="Add what is missing: the criteria of the template, the objectives set by the previous appraisal and its competencies. Nothing already typed is replaced."/>
                     <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'in_progress', 'self_assessment', 'manager_assessment']"/>
                     <button name="action_reset_to_draft" string="Reset to Draft" type="object" invisible="state != 'cancel'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,self_assessment,manager_assessment,done"/>
@@ -36,20 +47,74 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="appraisal_type" readonly="state != 'draft'"/>
                             <field name="employee_id"/>
-                            <field name="manager_id"/>
-                            <field name="department_id"/>
                             <field name="job_id"/>
+                            <field name="department_id"/>
+                            <field name="manager_id"/>
+                            <field name="evaluator_id"/>
+                            <field name="evaluator_phone"/>
                         </group>
                         <group>
+                            <field name="appraisal_year"/>
+                            <field name="interview_date"/>
+                            <field name="interview_time"/>
+                            <field name="site"/>
+                            <field name="is_remote"/>
                             <field name="date_open"/>
                             <field name="date_close"/>
-                            <field name="template_id"/>
-                            <field name="overall_rating"/>
+                            <field name="template_id" invisible="appraisal_type != 'annual'"/>
+                            <field name="previous_appraisal_id" invisible="not previous_appraisal_id" options="{'no_open': True}"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Criteria">
+                        <!-- Few pages, so that the tabs stay on one row: the sections of the appraisal form are
+                             the titles inside the pages -->
+                        <page string="Objectives" name="objectives" invisible="appraisal_type != 'annual'">
+                            <separator string="Past Objectives"/>
+                            <field name="objective_past_ids" context="{'default_objective_type': 'past'}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="success_conditions" optional="show"/>
+                                    <field name="deadline"/>
+                                    <field name="achievement"/>
+                                    <field name="manager_comment"/>
+                                </list>
+                            </field>
+                            <separator string="Future Objectives"/>
+                            <field name="objective_future_ids" context="{'default_objective_type': 'future'}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="success_conditions"/>
+                                    <field name="deadline"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Competencies" name="competencies" invisible="appraisal_type != 'annual'">
+                            <separator string="Technical Competencies"/>
+                            <field name="technical_competency_ids" context="{'default_competency_type': 'technical'}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="previous_mastery_level" optional="show"/>
+                                    <field name="mastery_level"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                            <separator string="Key Competencies"/>
+                            <field name="key_competency_ids" context="{'default_competency_type': 'key'}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="previous_mastery_level" optional="show"/>
+                                    <field name="mastery_level"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Criteria" name="criteria" invisible="appraisal_type != 'annual'">
                             <field name="criteria_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
@@ -62,7 +127,22 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Goals">
+                        <page string="Working Conditions" name="working_conditions" invisible="appraisal_type != 'annual'">
+                            <group>
+                                <group string="Workload">
+                                    <div colspan="2" class="text-muted">Does the employee have remarks about their workload, the organisation of their work and the balance between their work and their personal life?</div>
+                                    <field name="workload_remarks" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="workload_notes"/>
+                                </group>
+                                <group string="Remuneration">
+                                    <div colspan="2" class="text-muted">Does the employee have remarks about their remuneration that they wish to bring to the attention of their manager?</div>
+                                    <field name="remuneration_remarks" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="remuneration_notes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <!-- Goals are superseded by the objectives: the page only shows where goals were recorded -->
+                        <page string="Goals" name="goals" invisible="not goal_ids">
                             <field name="goal_ids">
                                 <list editable="bottom">
                                     <field name="name"/>
@@ -72,22 +152,109 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Assessment">
+                        <page string="Overall Performance" name="overall_performance" invisible="appraisal_type != 'annual'">
                             <group>
+                                <group>
+                                    <field name="global_performance"/>
+                                    <field name="overall_rating"/>
+                                    <field name="overall_score"/>
+                                </group>
+                                <group>
+                                    <field name="global_performance_comment"/>
+                                    <field name="global_performance_notes"/>
+                                </group>
+                            </group>
+                            <group string="Strengths &amp; Areas for Improvement">
+                                <field name="strengths"/>
+                                <field name="areas_improvement"/>
+                            </group>
+                            <group string="Assessment">
                                 <field name="self_assessment"/>
                                 <field name="employee_feedback"/>
                                 <field name="manager_assessment"/>
                                 <field name="manager_feedback"/>
                             </group>
                         </page>
-                        <page string="Strengths &amp; Areas for Improvement">
+                        <page string="Career Development" name="career" invisible="appraisal_type != 'professional'">
                             <group>
-                                <field name="strengths"/>
-                                <field name="areas_improvement"/>
+                                <group string="Desired Job">
+                                    <field name="desired_job"/>
+                                    <field name="desired_job_notes"/>
+                                </group>
+                                <group string="Mobility">
+                                    <field name="mobility_long" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="mobility_short" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="mobility_notes"/>
+                                </group>
+                            </group>
+                            <group string="Career Ambitions">
+                                <field name="career_preferences"/>
+                                <field name="career_ambitions"/>
+                                <field name="career_notes"/>
                             </group>
                         </page>
-                        <page string="Notes">
-                            <field name="notes"/>
+                        <page string="Training" name="training" invisible="appraisal_type != 'professional'">
+                            <separator string="Training Needs"/>
+                            <field name="training_need_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="details"/>
+                                    <field name="category"/>
+                                    <field name="priority"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                            <group string="Additional Information on Skills Development">
+                                <field name="training_scheme"/>
+                                <field name="training_scheme_notes"/>
+                            </group>
+                            <group string="Evaluation of the Training Completed">
+                                <field name="training_progress"/>
+                                <field name="training_usable"/>
+                                <field name="training_relevant"/>
+                                <field name="training_evaluation_notes"/>
+                            </group>
+                        </page>
+                        <page string="Values and CSR" name="values_csr" invisible="appraisal_type != 'professional'">
+                            <group>
+                                <group string="Values">
+                                    <field name="values_awareness" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="values_notes"/>
+                                </group>
+                                <group string="Ethics, CSR and Compliance">
+                                    <field name="csr_awareness" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="csr_notes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Attachments" name="attachments">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                            <group>
+                                <field name="attachment_notes"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <group>
+                                <field name="interview_notes"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                        <page string="Acknowledgment" name="acknowledgment">
+                            <group>
+                                <group string="Manager / Evaluator">
+                                    <field name="evaluator_acknowledgment"/>
+                                    <field name="evaluator_comment"/>
+                                    <field name="evaluator_date"/>
+                                    <field name="evaluator_signature" widget="signature"/>
+                                </group>
+                                <group string="Employee">
+                                    <field name="employee_acknowledgment"/>
+                                    <field name="employee_comment"/>
+                                    <field name="employee_date"/>
+                                    <field name="employee_signature" widget="signature"/>
+                                </group>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
@@ -105,11 +272,14 @@
                 <field name="employee_id"/>
                 <field name="manager_id"/>
                 <field name="department_id"/>
+                <filter string="Annual Appraisals" name="annual" domain="[('appraisal_type', '=', 'annual')]"/>
+                <filter string="Professional Interviews" name="professional" domain="[('appraisal_type', '=', 'professional')]"/>
                 <separator/>
                 <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
                 <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
                 <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
                 <group>
+                    <filter string="Interview Type" name="group_type" domain="[]" context="{'group_by': 'appraisal_type'}"/>
                     <filter string="Employee" name="group_employee" domain="[]" context="{'group_by': 'employee_id'}"/>
                     <filter string="Manager" name="group_manager" domain="[]" context="{'group_by': 'manager_id'}"/>
                     <filter string="Department" name="group_department" domain="[]" context="{'group_by': 'department_id'}"/>
@@ -132,6 +302,7 @@
                 <templates>
                     <t t-name="card">
                         <strong><field name="employee_id"/></strong>
+                        <div><field name="appraisal_type"/></div>
                         <div>Date: <field name="date_open"/></div>
                         <div>Status: <field name="state"/></div>
                         <div t-if="record.overall_rating.raw_value">Rating: <field name="overall_rating"/></div>

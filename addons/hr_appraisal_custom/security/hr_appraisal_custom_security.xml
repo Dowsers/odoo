@@ -135,7 +135,27 @@
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
 
-    <!-- Templates and their criteria: read by everybody, managed by the manager groups -->
+    <record id="hr_appraisal_training_need_rule_global" model="ir.rule">
+        <field name="name">Training Need: Global Access Rule</field>
+        <field name="model_id" ref="model_hr_appraisal_training_need"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('appraisal_id.employee_id.user_id', '=', user.id),
+            ('appraisal_id.manager_id.user_id', '=', user.id),
+            ('appraisal_id.evaluator_id.user_id', '=', user.id),
+            ('appraisal_id.employee_id.parent_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <record id="hr_appraisal_training_need_rule_hr_manager" model="ir.rule">
+        <field name="name">Training Need: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_training_need"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Templates, their criteria and their competencies: read by everybody, managed by the manager groups -->
     <record id="hr_appraisal_template_rule_read" model="ir.rule">
         <field name="name">Appraisal Templates: Read by All</field>
         <field name="model_id" ref="model_hr_appraisal_template"/>
@@ -168,6 +188,24 @@
     <record id="hr_appraisal_template_criteria_rule_manager" model="ir.rule">
         <field name="name">Template Criteria: HR Manager Full Access</field>
         <field name="model_id" ref="model_hr_appraisal_template_criteria"/>
+        <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="hr_appraisal_template_competency_rule_read" model="ir.rule">
+        <field name="name">Template Competencies: Read by All</field>
+        <field name="model_id" ref="model_hr_appraisal_template_competency"/>
+        <field name="groups" eval="[Command.clear()]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_appraisal_template_competency_rule_manager" model="ir.rule">
+        <field name="name">Template Competencies: HR Manager Full Access</field>
+        <field name="model_id" ref="model_hr_appraisal_template_competency"/>
         <field name="groups" eval="[Command.set([ref('hr.group_hr_manager'), ref('group_hr_appraisal_manager')])]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>

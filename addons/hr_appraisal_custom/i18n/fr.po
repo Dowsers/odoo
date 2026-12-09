@@ -1,0 +1,1802 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_appraisal_custom
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 06:40+0000\n"
+"PO-Revision-Date: 2026-12-09 06:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__1
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__1
+msgid "1 - Unsatisfactory"
+msgstr "1 - Insuffisante"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__100
+msgid "100%"
+msgstr "100 %"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__2
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__2
+msgid "2 - Needs Improvement"
+msgstr "2 - À améliorer"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__25
+msgid "25%"
+msgstr "25 %"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__3
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__3
+msgid "3 - Meets Expectations"
+msgstr "3 - Conforme aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__4
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__4
+msgid "4 - Exceeds Expectations"
+msgstr "4 - Supérieure aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__5
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__5
+msgid "5 - Exceptional"
+msgstr "5 - Exceptionnelle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__50
+msgid "50%"
+msgstr "50 %"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__75
+msgid "75%"
+msgstr "75 %"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,body_html:hr_appraisal_custom.email_template_appraisal_complete
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear <t t-out=\"object.employee_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        Your performance appraisal has been completed.\n"
+"        <br/><br/>\n"
+"        <strong>Summary:</strong>\n"
+"        </p><ul>\n"
+"            <li>Completion Date: <t t-out=\"object.date_close\"/></li>\n"
+"            <li>Overall Rating: <t t-out=\"dict(object._fields['overall_rating'].selection).get(object.overall_rating, 'Not Rated')\"/></li>\n"
+"            <li>Overall Score: <t t-out=\"'%.2f' % object.overall_score\"/></li>\n"
+"        </ul>\n"
+"        <br/>\n"
+"        Please contact your manager if you have any questions about your appraisal results.\n"
+"        <br/><br/>\n"
+"        Best regards,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    \n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Bonjour <t t-out=\"object.employee_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        Votre entretien est terminé.\n"
+"        <br/><br/>\n"
+"        <strong>Résumé :</strong>\n"
+"        </p><ul>\n"
+"            <li>Date de clôture : <t t-out=\"object.date_close\"/></li>\n"
+"            <li>Note globale : <t t-out=\"dict(object._fields['overall_rating'].selection).get(object.overall_rating, 'Non notée')\"/></li>\n"
+"            <li>Score global : <t t-out=\"'%.2f' % object.overall_score\"/></li>\n"
+"        </ul>\n"
+"        <br/>\n"
+"        Contactez votre responsable pour toute question sur les résultats de votre entretien.\n"
+"        <br/><br/>\n"
+"        Cordialement,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    \n"
+"</div>\n"
+"        "
+
+#. module: hr_appraisal_custom
+#: model:mail.template,body_html:hr_appraisal_custom.email_template_appraisal_start
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear <t t-out=\"object.employee_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        Your performance appraisal has been initiated.\n"
+"        <br/><br/>\n"
+"        <strong>Details:</strong>\n"
+"        </p><ul>\n"
+"            <li>Start Date: <t t-out=\"object.date_open\"/></li>\n"
+"            <li>Manager: <t t-out=\"object.manager_id.name or 'Not assigned'\"/></li>\n"
+"            <t t-if=\"object.date_close\">\n"
+"                <li>Target Completion: <t t-out=\"object.date_close\"/></li>\n"
+"            </t>\n"
+"        </ul>\n"
+"        <br/>\n"
+"        Please complete your self-assessment at your earliest convenience.\n"
+"        <br/><br/>\n"
+"        Best regards,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    \n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Bonjour <t t-out=\"object.employee_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        Votre entretien a démarré.\n"
+"        <br/><br/>\n"
+"        <strong>Détails :</strong>\n"
+"        </p><ul>\n"
+"            <li>Date de début : <t t-out=\"object.date_open\"/></li>\n"
+"            <li>Responsable : <t t-out=\"object.manager_id.name or 'Non désigné'\"/></li>\n"
+"            <t t-if=\"object.date_close\">\n"
+"                <li>Clôture prévue : <t t-out=\"object.date_close\"/></li>\n"
+"            </t>\n"
+"        </ul>\n"
+"        <br/>\n"
+"        Merci de remplir votre auto-évaluation dès que possible.\n"
+"        <br/><br/>\n"
+"        Cordialement,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    \n"
+"</div>\n"
+"        "
+
+#. module: hr_appraisal_custom
+#: model:mail.template,body_html:hr_appraisal_custom.email_template_appraisal_manager_review
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear <t t-out=\"object.manager_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        <t t-out=\"object.employee_id.name\"/> has completed their self-assessment and is awaiting your review.\n"
+"        <br/><br/>\n"
+"        <strong>Employee:</strong> <t t-out=\"object.employee_id.name\"/>\n"
+"        <br/>\n"
+"        <strong>Department:</strong> <t t-out=\"object.department_id.name or 'N/A'\"/>\n"
+"        <br/><br/>\n"
+"        Please complete the manager assessment at your earliest convenience.\n"
+"        <br/><br/>\n"
+"        Best regards,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Bonjour <t t-out=\"object.manager_id.name\"/>,\n"
+"        <br/><br/>\n"
+"        <t t-out=\"object.employee_id.name\"/> a terminé son auto-évaluation et attend votre évaluation.\n"
+"        <br/><br/>\n"
+"        <strong>Salarié :</strong> <t t-out=\"object.employee_id.name\"/>\n"
+"        <br/>\n"
+"        <strong>Département :</strong> <t t-out=\"object.department_id.name or 'Non renseigné'\"/>\n"
+"        <br/><br/>\n"
+"        Merci de remplir l'évaluation du responsable dès que possible.\n"
+"        <br/><br/>\n"
+"        Cordialement,\n"
+"        <br/>\n"
+"        <t t-out=\"object.company_id.name\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__above_expectations
+msgid "Above Expectations"
+msgstr "Supérieure aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__state__achieved
+msgid "Achieved"
+msgstr "Atteint"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__achievement
+msgid "Achievement"
+msgstr "Atteinte de l'objectif"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__employee_acknowledgment__acknowledged
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__evaluator_acknowledgment__acknowledged
+msgid "Acknowledged"
+msgstr "Accusé de réception"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__employee_acknowledgment__with_reservation
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__evaluator_acknowledgment__with_reservation
+msgid "Acknowledged with Reservation"
+msgstr "Accusé de réception avec réserve"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__employee_acknowledgment__without_reservation
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__evaluator_acknowledgment__without_reservation
+msgid "Acknowledged without Reservation"
+msgstr "Accusé de réception sans réserve"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Acknowledgment"
+msgstr "Accusé de réception"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__mastery_level__acquired
+msgid "Acquired"
+msgstr "Acquise"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__active
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_search
+msgid "Active"
+msgstr "Actif"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Décoration de l'activité d'exception"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_state
+msgid "Activity State"
+msgstr "Statut de l'activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône du type d'activité"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Add what is missing: the criteria of the template, the objectives set by the"
+" previous appraisal and its competencies. Nothing already typed is replaced."
+msgstr ""
+"Ajoute ce qui manque : les critères du modèle, les objectifs fixés par "
+"l'entretien précédent et ses compétences. Rien de ce qui est déjà saisi "
+"n'est remplacé."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__details
+msgid "Additional Information"
+msgstr "Informations supplémentaires"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Additional Information on Skills Development"
+msgstr "Informations complémentaires au développement des compétences"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__advanced
+msgid "Advanced"
+msgstr "Avancé"
+
+#. module: hr_appraisal_custom
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_all
+msgid "All Appraisals"
+msgstr "Tous les entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__appraisal_type__annual
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_request_wizard__appraisal_type__annual
+msgid "Annual Appraisal"
+msgstr "Entretien d'appréciation"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Annual Appraisals"
+msgstr "Entretiens d'appréciation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__appraisal_frequency__annually
+msgid "Annually"
+msgstr "Annuelle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__appraisal_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__appraisal_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Appraisal"
+msgstr "Entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_competency
+msgid "Appraisal Competency"
+msgstr "Compétence d'un entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__appraisal_count
+msgid "Appraisal Count"
+msgstr "Nombre d'entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_criteria_line
+msgid "Appraisal Criteria Line"
+msgstr "Critère d'un entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__appraisal_date
+msgid "Appraisal Date"
+msgstr "Date de l'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__appraisal_enabled
+msgid "Appraisal Enabled"
+msgstr "Entretiens activés"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__appraisal_frequency
+msgid "Appraisal Frequency"
+msgstr "Fréquence des entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_goal
+msgid "Appraisal Goal"
+msgstr "But d'un entretien"
+
+#. module: hr_appraisal_custom
+#: model:res.groups,name:hr_appraisal_custom.group_hr_appraisal_manager
+msgid "Appraisal Manager"
+msgstr "Responsable des entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_objective
+msgid "Appraisal Objective"
+msgstr "Objectif d'un entretien"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,subject:hr_appraisal_custom.email_template_appraisal_manager_review
+msgid "Appraisal Review Required: {{ object.employee_id.name }}"
+msgstr "Entretien à évaluer : {{ object.employee_id.name }}"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_template
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__template_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__template_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_form
+msgid "Appraisal Template"
+msgstr "Modèle d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_template_competency
+msgid "Appraisal Template Competency"
+msgstr "Compétence d'un modèle d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_template_criteria
+msgid "Appraisal Template Criteria"
+msgstr "Critère d'un modèle d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_template_action
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_templates
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_list
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_tree
+msgid "Appraisal Templates"
+msgstr "Modèles d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_training_need
+msgid "Appraisal Training Need"
+msgstr "Besoin de formation"
+
+#. module: hr_appraisal_custom
+#: model:res.groups,name:hr_appraisal_custom.group_hr_appraisal_user
+msgid "Appraisal User"
+msgstr "Utilisateur des entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__appraisal_year
+msgid "Appraisal Year"
+msgstr "Année de l'entretien"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,name:hr_appraisal_custom.email_template_appraisal_complete
+msgid "Appraisal: Completed"
+msgstr "Entretien : terminé"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,name:hr_appraisal_custom.email_template_appraisal_manager_review
+msgid "Appraisal: Manager Review Required"
+msgstr "Entretien : évaluation du responsable attendue"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,name:hr_appraisal_custom.email_template_appraisal_start
+msgid "Appraisal: Started"
+msgstr "Entretien : démarré"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.action_hr_appraisal_from_employee
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_custom_action
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__appraisal_ids
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_root
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_calendar
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_tree
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_employee_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_employee_view_form_inherit_appraisal
+msgid "Appraisals"
+msgstr "Entretiens"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__areas_improvement
+msgid "Areas for Improvement"
+msgstr "Axes d'amélioration"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Assessment"
+msgstr "Évaluation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__attachment_notes
+msgid "Attachment Notes"
+msgstr "Documents et faits marquants"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__attachment_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Attachments"
+msgstr "Pièces jointes"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.actions.act_window,help:hr_appraisal_custom.hr_appraisal_custom_team_action
+msgid "Aucun entretien d'équipe à examiner"
+msgstr "Aucun entretien d'équipe à examiner"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__csr_awareness
+msgid "Aware of the CSR Policy"
+msgstr "Le salarié est-il au courant de la RSE ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__values_awareness
+msgid "Aware of the Company Values"
+msgstr "Le salarié est-il au courant des valeurs de l'entreprise ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__beginner
+msgid "Beginner"
+msgstr "Débutant"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__mastery_level__in_progress
+msgid "Being Acquired"
+msgstr "En cours d'acquisition"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__below_expectations
+msgid "Below Expectations"
+msgstr "Inférieure aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__csr_notes
+msgid "CSR Notes"
+msgstr "Notes sur la RSE"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_request_wizard_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__cancel
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__career_ambitions
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Career Ambitions"
+msgstr "Ambitions professionnelles"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Career Development"
+msgstr "Évolution professionnelle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__career_notes
+msgid "Career Notes"
+msgstr "Notes sur les ambitions professionnelles"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__career_preferences
+msgid "Career Preferences"
+msgstr "Préférences professionnelles"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__origin_competency_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__origin_objective_id
+msgid "Carried Over From"
+msgstr "Repris de"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Carry Over"
+msgstr "Reprendre l'entretien précédent"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__category
+msgid "Categories"
+msgstr "Catégories"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__category
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__category
+msgid "Category"
+msgstr "Catégorie"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__comment
+msgid "Comment"
+msgstr "Commentaire"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__company_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__competency_ids
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__competency_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_form
+msgid "Competencies"
+msgstr "Compétences"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__name
+msgid "Competency"
+msgstr "Compétence"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Complete"
+msgstr "Clôturer"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_competency_view_form
+msgid "Compétence"
+msgstr "Compétence"
+
+#. module: hr_appraisal_custom
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_configuration
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_request_wizard_view_form
+msgid "Create Appraisals"
+msgstr "Créer les entretiens"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.actions.act_window,help:hr_appraisal_custom.hr_appraisal_custom_action
+msgid "Create a new appraisal"
+msgstr "Créer un entretien"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.actions.act_window,help:hr_appraisal_custom.hr_appraisal_template_action
+msgid "Create your first appraisal template"
+msgstr "Créer votre premier modèle d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__create_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__create_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__criteria_ids
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__criteria_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_form
+msgid "Criteria"
+msgstr "Critères"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__name
+msgid "Criteria Name"
+msgstr "Critère"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_kanban
+msgid "Date:"
+msgstr "Date :"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__deadline
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__deadline
+msgid "Deadline"
+msgstr "Échéance"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__department_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Department"
+msgstr "Département"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__description
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__description
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_template_view_form
+msgid "Description"
+msgstr "Description"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__desired_job
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Desired Job"
+msgstr "Emploi souhaité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__desired_job_notes
+msgid "Desired Job Notes"
+msgstr "Notes sur l'emploi souhaité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Does the employee have remarks about their remuneration that they wish to "
+"bring to the attention of their manager?"
+msgstr ""
+"Le salarié a-t-il des remarques au sujet de sa rémunération qu'il souhaite "
+"porter à la connaissance de son responsable ?"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Does the employee have remarks about their workload, the organisation of "
+"their work and the balance between their work and their personal life?"
+msgstr ""
+"Le salarié a-t-il des remarques sur sa charge de travail, l'organisation de "
+"son travail et l'articulation entre son activité professionnelle et sa vie "
+"personnelle ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__done
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Done"
+msgstr "Terminé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__draft
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_employee
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Employee"
+msgstr "Salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_acknowledgment
+msgid "Employee Acknowledgment"
+msgstr "Accusé de réception du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_custom
+msgid "Employee Appraisal"
+msgstr "Entretien d'un salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_comment
+msgid "Employee Comment"
+msgstr "Commentaire du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_feedback
+msgid "Employee Feedback"
+msgstr "Retour du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_signature
+msgid "Employee Signature"
+msgstr "Signature du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_date
+msgid "Employee Signature Date"
+msgstr "Date de signature du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__employee_ids
+msgid "Employees"
+msgstr "Salariés"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__date_close
+msgid "End Date"
+msgstr "Date de fin"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_list
+msgid "Entretiens"
+msgstr "Entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_custom_team_action
+msgid "Entretiens de mon équipe"
+msgstr "Entretiens de mon équipe"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Ethics, CSR and Compliance"
+msgstr "Éthique, RSE et conformité"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Evaluation of the Training Completed"
+msgstr "Évaluation des formations réalisées"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_id
+msgid "Evaluator"
+msgstr "Évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_acknowledgment
+msgid "Evaluator Acknowledgment"
+msgstr "Accusé de réception de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_comment
+msgid "Evaluator Comment"
+msgstr "Commentaire de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_function
+msgid "Evaluator Function"
+msgstr "Fonction de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_name
+msgid "Evaluator Name"
+msgstr "Nom de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_phone
+msgid "Evaluator Phone"
+msgstr "Téléphone de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_signature
+msgid "Evaluator Signature"
+msgstr "Signature de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_date
+msgid "Evaluator Signature Date"
+msgstr "Date de signature de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__exceeded
+msgid "Exceeded"
+msgstr "Dépassé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__4
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__4
+msgid "Exceeds Expectations"
+msgstr "Supérieure aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__exceptional
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__5
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__5
+msgid "Exceptional"
+msgstr "Exceptionnelle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__expert
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__mastery_level__expert
+msgid "Expert"
+msgstr "Expert"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome, par exemple fa-tasks"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__objective_type__future
+msgid "Future"
+msgstr "Année à venir"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__objective_future_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Future Objectives"
+msgstr "Objectifs de l'année à venir"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance
+msgid "Global Performance"
+msgstr "Appréciation de la performance globale"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance_comment
+msgid "Global Performance Comment"
+msgstr "Commentaire sur la performance globale"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance_notes
+msgid "Global Performance Notes"
+msgstr "Notes sur la performance globale"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__name
+msgid "Goal"
+msgstr "But"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__goal_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Goals"
+msgstr "Buts"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__id
+msgid "ID"
+msgstr "ID"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__message_has_error
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur d'envoi."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__in_progress
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__state__in_progress
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__intermediate
+msgid "Intermediate"
+msgstr "Intermédiaire"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__interview_date
+msgid "Interview Date"
+msgstr "Date de l'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__interview_notes
+msgid "Interview Notes"
+msgstr "Notes de l'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__interview_time
+msgid "Interview Time"
+msgstr "Heure de l'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__appraisal_type
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__appraisal_type
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Interview Type"
+msgstr "Type d'entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__job_id
+msgid "Job Position"
+msgstr "Poste"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__key
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_template_competency__competency_type__key
+msgid "Key"
+msgstr "Clé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__key_competency_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Key Competencies"
+msgstr "Compétences clés"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__last_appraisal_date
+msgid "Last Appraisal Date"
+msgstr "Date du dernier entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__last_appraisal_rating
+msgid "Last Appraisal Rating"
+msgstr "Note du dernier entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__write_uid
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__write_date
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__leadership_competency_ids
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__leadership
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_template_competency__competency_type__leadership
+msgid "Leadership"
+msgstr "Leadership"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__level
+msgid "Level"
+msgstr "Niveau"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__is_main_objective
+msgid "Main Objective"
+msgstr "Objectif principal"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__manager_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__manager_id
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Manager / Evaluator"
+msgstr "Responsable / Évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__manager_assessment
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__manager_assessment
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Manager Assessment"
+msgstr "Évaluation du responsable"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__manager_comment
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__manager_comment
+msgid "Manager Comment"
+msgstr "Commentaire du responsable"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__manager_feedback
+msgid "Manager Feedback"
+msgstr "Retour du responsable"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__manager_rating
+msgid "Manager Rating"
+msgstr "Note du responsable"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__mastery_level
+msgid "Mastery Level"
+msgstr "Niveau de maîtrise"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__meeting_id
+msgid "Meeting"
+msgstr "Réunion"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__meeting_date
+msgid "Meeting Date"
+msgstr "Date de la réunion"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__meets_expectations
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__3
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__3
+msgid "Meets Expectations"
+msgstr "Conforme aux attentes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__met
+msgid "Met"
+msgstr "Conforme aux attentes"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Mobility"
+msgstr "Mobilité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__mobility_notes
+msgid "Mobility Notes"
+msgstr "Notes sur la mobilité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__mobility_long
+msgid "Mobility for a Long Period"
+msgstr "Pour une longue période ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__mobility_short
+msgid "Mobility for a Short Period"
+msgstr "Pour une courte période ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__appraisal_frequency__monthly
+msgid "Monthly"
+msgstr "Mensuelle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_custom_action_my
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_my
+msgid "My Appraisals"
+msgstr "Mes entretiens"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__2
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__2
+msgid "Needs Improvement"
+msgstr "À améliorer"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_custom.py:0
+msgid "New Appraisal"
+msgstr "Nouvel entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Événement de calendrier de la prochaine activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Échéance de la prochaine activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de la prochaine activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type de la prochaine activité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__next_appraisal_date
+msgid "Next Appraisal Date"
+msgstr "Date du prochain entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__csr_awareness__no
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_long__no
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_short__no
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__remuneration_remarks__no
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__values_awareness__no
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__workload_remarks__no
+msgid "No"
+msgstr "Non"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__state__not_achieved
+msgid "Not Achieved"
+msgstr "Non atteint"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__mastery_level__not_applicable
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__na
+msgid "Not Applicable"
+msgstr "Sans objet"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__not_met
+msgid "Not Met"
+msgstr "Non atteint"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__state__not_started
+msgid "Not Started"
+msgstr "Non commencé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__notes
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__notes
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__notes
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__notes
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__notes
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Notes"
+msgstr "Notes"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec une erreur d'envoi"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_objective_view_form
+msgid "Objectif"
+msgstr "Objectif"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__name
+msgid "Objective"
+msgstr "Objectif"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Objectives"
+msgstr "Objectifs"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_custom.py:0
+msgid "Objectives and competencies carried over from the previous appraisal."
+msgstr "Objectifs et compétences repris de l'entretien précédent."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__other
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_template_competency__competency_type__other
+msgid "Other"
+msgstr "Autre"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Overall Performance"
+msgstr "Performance globale"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__overall_rating
+msgid "Overall Rating"
+msgstr "Note globale"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__overall_score
+msgid "Overall Score"
+msgstr "Score global"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__partially_met
+msgid "Partially Met"
+msgstr "Partiellement atteint"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__objective_type__past
+msgid "Past"
+msgstr "Année passée"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__objective_past_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Past Objectives"
+msgstr "Objectifs de l'année passée"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__employee_acknowledgment__pending
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__evaluator_acknowledgment__pending
+msgid "Pending"
+msgstr "En attente"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__pending_signature
+msgid "Pending Signature"
+msgstr "En attente de signature"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__previous_appraisal_id
+msgid "Previous Interview"
+msgstr "Entretien précédent"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__previous_mastery_level
+msgid "Previous Level"
+msgstr "Niveau de l'an passé"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__priority
+msgid "Priority"
+msgstr "Priorité"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_training_need__priority__1
+msgid "Priority 1"
+msgstr "Priorité 1"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_training_need__priority__2
+msgid "Priority 2"
+msgstr "Priorité 2"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_training_need__priority__3
+msgid "Priority 3"
+msgstr "Priorité 3"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__appraisal_type__professional
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_request_wizard__appraisal_type__professional
+msgid "Professional Interview"
+msgstr "Entretien professionnel"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Professional Interviews"
+msgstr "Entretiens professionnels"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__progress
+msgid "Progress"
+msgstr "Avancement"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_progress
+msgid "Progress Brought by the Training"
+msgstr ""
+"L'ensemble des formations réalisées a-t-il permis de progresser dans la "
+"maîtrise des compétences ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__appraisal_frequency__quarterly
+msgid "Quarterly"
+msgstr "Trimestrielle"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_kanban
+msgid "Rating:"
+msgstr "Note :"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__rating_ids
+msgid "Ratings"
+msgstr "Évaluations"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__is_remote
+msgid "Remote"
+msgstr "Distanciel"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Remuneration"
+msgstr "Rémunération"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__remuneration_notes
+msgid "Remuneration Notes"
+msgstr "Notes sur la rémunération"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__remuneration_remarks
+msgid "Remuneration Remarks"
+msgstr "Remarques sur la rémunération"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_request_wizard_action
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_employee_request_appraisal_action
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_request_wizard_view_form
+msgid "Request Appraisal"
+msgstr "Demander un entretien"
+
+#. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_request_wizard
+msgid "Request Appraisal Wizard"
+msgstr "Assistant de demande d'entretien"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Request Signature"
+msgstr "Demander la signature"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Reset to Draft"
+msgstr "Remettre en brouillon"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi du SMS"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.server,name:hr_appraisal_custom.ir_cron_schedule_appraisals_ir_actions_server
+msgid "Schedule Periodic Appraisals"
+msgstr "Planifier les entretiens périodiques"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__score
+msgid "Score"
+msgstr "Score"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__self_assessment
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__self_assessment
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Self Assessment"
+msgstr "Auto-évaluation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__self_comment
+msgid "Self Comment"
+msgstr "Commentaire du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__self_rating
+msgid "Self Rating"
+msgstr "Note du salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__appraisal_frequency__semi_annually
+msgid "Semi-Annually"
+msgstr "Semestrielle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__sequence
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__sequence
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__sequence
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__sequence
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__sequence
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__site
+msgid "Site"
+msgstr "Site"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_usable
+msgid "Skills Usable Immediately"
+msgstr "Les acquis ont-ils été immédiatement utilisables ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__soft_skill
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_template_competency__competency_type__soft_skill
+msgid "Soft Skill"
+msgstr "Savoir-être"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__soft_skill_competency_ids
+msgid "Soft Skills"
+msgstr "Savoir-être"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Start"
+msgstr "Démarrer"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__date_open
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__date_open
+msgid "Start Date"
+msgstr "Date de début"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__state
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__state
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut fondé sur les activités\n"
+"En retard : l'échéance est dépassée\n"
+"Aujourd'hui : l'activité est prévue aujourd'hui\n"
+"Planifiée : activités à venir."
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_kanban
+msgid "Status:"
+msgstr "Statut :"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__strengths
+msgid "Strengths"
+msgstr "Points forts"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Strengths & Areas for Improvement"
+msgstr "Points forts et axes d'amélioration"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__success_conditions
+msgid "Success Conditions"
+msgstr "Conditions de réussite et indicateurs de mesure"
+
+#. module: hr_appraisal_custom
+#: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_custom_action_team
+#: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_team
+msgid "Team Appraisals"
+msgstr "Entretiens de mon équipe"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__technical
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_template_competency__competency_type__technical
+msgid "Technical"
+msgstr "Technique"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__technical_competency_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Technical Competencies"
+msgstr "Compétences techniques"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__template_id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__template_id
+msgid "Template"
+msgstr "Modèle"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__name
+msgid "Template Name"
+msgstr "Nom du modèle"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.actions.act_window,help:hr_appraisal_custom.hr_appraisal_template_action
+msgid ""
+"Templates define the criteria used to evaluate employees during appraisals."
+msgstr ""
+"Les modèles définissent les critères utilisés pour évaluer les salariés lors"
+" des entretiens."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_competency__origin_competency_id
+msgid ""
+"The competency of the previous appraisal that this competency comes from."
+msgstr "La compétence de l'entretien précédent dont celle-ci est reprise."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__previous_appraisal_id
+msgid ""
+"The last interview of the same type held with this employee before this one."
+" The objectives it set for the coming year and its competencies are carried "
+"over."
+msgstr ""
+"Le dernier entretien du même type tenu avec ce salarié avant celui-ci. Les "
+"objectifs qu'il fixait pour l'année à venir et ses compétences sont repris."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_objective__origin_objective_id
+msgid ""
+"The objective of the previous appraisal that this objective to review comes "
+"from."
+msgstr ""
+"L'objectif de l'entretien précédent dont cet objectif à évaluer est repris."
+
+#. module: hr_appraisal_custom
+#: model:res.groups,comment:hr_appraisal_custom.group_hr_appraisal_user
+msgid "The user will be able to view and manage their own appraisals."
+msgstr "L'utilisateur peut consulter et gérer ses propres entretiens."
+
+#. module: hr_appraisal_custom
+#: model:res.groups,comment:hr_appraisal_custom.group_hr_appraisal_manager
+msgid "The user will have access to manage all appraisals."
+msgstr "L'utilisateur peut gérer tous les entretiens."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__name
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Training"
+msgstr "Formation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_evaluation_notes
+msgid "Training Evaluation Notes"
+msgstr "Notes sur l'évaluation des formations"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_need_ids
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Training Needs"
+msgstr "Besoins de formation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_scheme
+msgid "Training Scheme"
+msgstr "Dispositif de formation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_scheme_notes
+msgid "Training Scheme Notes"
+msgstr "Notes sur le dispositif de formation"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__training_relevant
+msgid "Training Suited to the Career Path"
+msgstr "Sont-elles adaptées au parcours professionnel envisagé ?"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__competency_type
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__objective_type
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_competency__competency_type
+msgid "Type"
+msgstr "Type"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type de l'activité d'exception enregistrée."
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__unsatisfactory
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__1
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__1
+msgid "Unsatisfactory"
+msgstr "Insuffisante"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Values"
+msgstr "Valeurs"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__values_notes
+msgid "Values Notes"
+msgstr "Notes sur les valeurs"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Values and CSR"
+msgstr "Valeurs et RSE"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__website_message_ids
+msgid "Website communication history"
+msgstr "Historique des échanges du site web"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__weight
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__weight
+msgid "Weight"
+msgstr "Poids"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Working Conditions"
+msgstr "Conditions de travail"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Workload"
+msgstr "Charge de travail"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__workload_notes
+msgid "Workload Notes"
+msgstr "Notes sur la charge de travail"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__workload_remarks
+msgid "Workload Remarks"
+msgstr "Remarques sur la charge de travail"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__csr_awareness__yes
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_long__yes
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__mobility_short__yes
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__remuneration_remarks__yes
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__values_awareness__yes
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__workload_remarks__yes
+msgid "Yes"
+msgstr "Oui"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,subject:hr_appraisal_custom.email_template_appraisal_complete
+msgid "Your Performance Appraisal Has Been Completed"
+msgstr "Votre entretien est terminé"
+
+#. module: hr_appraisal_custom
+#: model:mail.template,subject:hr_appraisal_custom.email_template_appraisal_start
+msgid "Your Performance Appraisal Has Started"
+msgstr "Votre entretien a démarré"

@@ -176,6 +176,22 @@ scripts/run_prod.sh restart
   (`migrations/19.0.1.1.0/pre-keep-legacy-fields.py`) ; et ce que laisse toute mise à jour (une demande de nettoyage
   automatique, un signal de rechargement). Le marqueur empêche Odoo de supprimer ces champs et ces valeurs ; les
   supprimer ou non reste à décider.
+- `hr_appraisal_custom` 19.0.1.2.0 : deux types d'entretien (entretien d'appréciation, entretien professionnel),
+  reprise des objectifs et des compétences de l'entretien précédent, traduction française. Le code déclare de nouveau
+  13 des valeurs de sélection conservées ci-dessus, dont le marqueur `noupdate` est retiré
+  (`migrations/19.0.1.2.0/pre-follow-redeclared-values.py`), et remplace les quatre niveaux de maîtrise « 1 » à
+  « 4 » par ceux du formulaire d'entretien : la description des anciens niveaux est conservée par le même marqueur
+  (`pre-keep-replaced-levels.py`), qui reporte aussi les compétences déjà évaluées sur le niveau le plus proche. Là
+  où le français est installé, le modèle d'entretien par défaut et ses critères, créés en anglais, sont renommés, y
+  compris sur les entretiens existants (`post-translate-stock-criteria.py`) ; ce qui a été renommé à la main n'est
+  pas touché. Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, d'abord portée en 19.0.1.1.0 : la
+  commande `grep` n'affiche rien, aucune ligne de la base n'est supprimée, les entretiens existants reçoivent le
+  type « entretien d'appréciation » et chaque utilisateur voit les mêmes entretiens qu'avant.
+- Traduction française de `hr_appraisal_custom` : `addons/hr_appraisal_custom/i18n/fr.po`. Un test échoue si un
+  libellé du module n'y est pas traduit. Liste des libellés à traduire :
+  `docker compose exec odoo odoo i18n export -d database -o /tmp/hr_appraisal_custom.pot hr_appraisal_custom`.
+  Odoo ne garde qu'une traduction par libellé anglais : deux notions qui se traduisent différemment doivent porter
+  deux libellés anglais différents.
 - Si PostgreSQL est redémarré seul, relancer Odoo (`scripts/run_prod.sh restart`) : les actions planifiées d'Odoo ne
   survivent pas à une coupure de la base. `docker compose` le fait de lui-même quand c'est lui qui relance `db`.
 - Les journaux des conteneurs sont limités à 5 fichiers de 20 Mo.

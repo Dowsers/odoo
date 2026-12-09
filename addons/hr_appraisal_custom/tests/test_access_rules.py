@@ -31,12 +31,14 @@ class TestAppraisalAccessRules(TransactionCase):
             'goal_ids': [(0, 0, {'name': 'Finish the migration'})],
             'objective_future_ids': [(0, 0, {'name': 'Lead a project', 'objective_type': 'future'})],
             'key_competency_ids': [(0, 0, {'name': 'Teamwork'})],
+            'training_need_ids': [(0, 0, {'name': 'Formal methods'})],
         })
         cls.lines = [
             cls.appraisal.criteria_ids,
             cls.appraisal.goal_ids,
             cls.appraisal.objective_future_ids,
             cls.appraisal.key_competency_ids,
+            cls.appraisal.training_need_ids,
         ]
 
     def test_colleague_cannot_read_appraisal(self):
@@ -91,9 +93,13 @@ class TestAppraisalAccessRules(TransactionCase):
         self.assertEqual(visible, self.appraisal)
 
     def test_templates_are_read_only_for_employees(self):
-        template = self.env.ref('hr_appraisal_custom.appraisal_template_default').with_user(self.employee.user_id)
+        template = self.env.ref('hr_appraisal_custom.appraisal_template_default')
+        template.competency_ids = [(0, 0, {'name': 'Teamwork', 'competency_type': 'key'})]
+        template = template.with_user(self.employee.user_id)
 
         self.assertTrue(template.has_access('read'))
         self.assertTrue(template.criteria_ids.has_access('read'))
+        self.assertTrue(template.competency_ids.has_access('read'))
         self.assertFalse(template.has_access('write'))
         self.assertFalse(template.criteria_ids.has_access('write'))
+        self.assertFalse(template.competency_ids.has_access('write'))
