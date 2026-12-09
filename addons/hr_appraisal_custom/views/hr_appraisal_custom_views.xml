@@ -38,8 +38,8 @@
                     <button name="action_pending_signature" string="Request Signature" type="object" invisible="state != 'manager_assessment'"/>
                     <button name="action_done" string="Complete" type="object" invisible="state != 'pending_signature'" class="oe_highlight"/>
                     <button name="action_prefill" string="Carry Over" type="object"
-                            invisible="appraisal_type != 'annual' or state not in ['draft', 'in_progress']"
-                            help="Add what is missing: the criteria of the template, the objectives set by the previous appraisal and its competencies. Nothing already typed is replaced."/>
+                            invisible="state not in ['draft', 'in_progress'] or (appraisal_type == 'professional' and not previous_appraisal_id)"
+                            help="Add what is missing. Annual appraisal: the criteria of the template, the objectives set by the previous appraisal and its competencies. Professional interview: the answers and the training needs of the previous interview. Nothing already typed is replaced."/>
                     <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'in_progress', 'self_assessment', 'manager_assessment']"/>
                     <button name="action_reset_to_draft" string="Reset to Draft" type="object" invisible="state != 'cancel'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,self_assessment,manager_assessment,done"/>

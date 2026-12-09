@@ -214,6 +214,18 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   rien ; en comparant toutes les lignes de la base avant et après, seuls les 20 anciens choix et leurs identifiants
   XML sont supprimés ; les 27 listes du module proposent en français les choix du code, et eux seuls ; chaque
   utilisateur voit les mêmes entretiens qu'avant. Le marqueur `noupdate` ne reste que sur les 3 anciens champs.
+- `hr_appraisal_custom` 19.0.1.3.0 : le bouton « Reprendre l'entretien précédent » sert aussi à l'entretien
+  professionnel. Il remplit les réponses encore vides avec celles de l'entretien professionnel précédent du salarié
+  (évolution professionnelle, formation, valeurs et RSE) et reprend ses besoins de formation ; rien de ce qui est
+  déjà saisi n'est remplacé, et les dates, les notes et l'accusé de réception ne sont pas repris. À la différence de
+  l'entretien d'appréciation, rien n'est repris à la création : ces réponses sont celles que le salarié a données
+  au responsable de l'époque, et seul un utilisateur qui peut lire l'entretien précédent peut les reprendre, à sa
+  demande. L'aide du champ « Entretien précédent » est reformulée
+  (`migrations/19.0.1.3.0/pre-forget-reworded-help.py`, voir la règle sur les traductions ci-dessous). Répété sur la
+  copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.2.1 par le même chemin que la production : la
+  commande `grep` n'affiche rien ; en comparant toutes les lignes de la base avant et après, aucune n'est
+  supprimée, et seuls changent l'aide de ce champ, la vue du formulaire et la version du module ; l'aide s'affiche
+  dans sa nouvelle traduction ; les 29 listes du module proposent en français les choix du code.
 - Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
   à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
   marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,
@@ -226,6 +238,13 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   `docker compose exec odoo odoo i18n export -d database -o /tmp/hr_appraisal_custom.pot hr_appraisal_custom`.
   Odoo ne garde qu'une traduction par libellé anglais : deux notions qui se traduisent différemment doivent porter
   deux libellés anglais différents.
+- Reformuler le libellé ou l'aide d'un champ demande une migration. Une mise à jour remplace le texte anglais en
+  base, mais garde la traduction que la base possède déjà : elle ne charge du fichier de traduction que celles qui
+  manquent, et l'ancienne phrase française resterait affichée. La migration retire les traductions du texte
+  reformulé, et la mise à jour charge alors les nouvelles (exemple :
+  `migrations/19.0.1.3.0/pre-forget-reworded-help.py`). Les textes des vues et les messages du code n'en ont pas
+  besoin : ils suivent le fichier de traduction. Contrôle à faire pendant la répétition : lire le texte reformulé
+  avec `lang='fr_FR'` après la mise à jour.
 - Si PostgreSQL est redémarré seul, relancer Odoo (`scripts/run_prod.sh restart`) : les actions planifiées d'Odoo ne
   survivent pas à une coupure de la base. `docker compose` le fait de lui-même quand c'est lui qui relance `db`.
 - Les journaux des conteneurs sont limités à 5 fichiers de 20 Mo.

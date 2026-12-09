@@ -66,6 +66,19 @@ class TestAppraisalTypes(TransactionCase):
                 self.assertIn(name, pages)
                 self.assertFalse(pages[name], "this page is shown for both kinds of interviews")
 
+    def test_carry_over_button_follows_the_type(self):
+        """An annual appraisal always has something to bring in (criteria of its template,
+        objectives and competencies of the previous appraisal); a professional interview only has
+        the answers of a previous interview."""
+        arch = etree.fromstring(self.Appraisal.get_view(view_type='form')['arch'])
+        button, = arch.xpath("//header/button[@name='action_prefill']")
+
+        self.assertEqual(
+            button.get('invisible'),
+            "state not in ['draft', 'in_progress'] or (appraisal_type == 'professional' and not previous_appraisal_id)",
+        )
+        self.assertTrue(arch.xpath("//field[@name='previous_appraisal_id']"), "the button depends on this field")
+
     def test_form_shows_the_lines_of_an_annual_appraisal(self):
         arch = etree.fromstring(self.Appraisal.get_view(view_type='form')['arch'])
         for page, field in (
