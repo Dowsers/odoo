@@ -1,0 +1,8 @@
+# Modules installés que scripts/run_prod.sh ne met pas à jour, bien que la version de leur code
+# dépasse celle de la base. Un nom par ligne ; « # » ouvre un commentaire. Retirer une ligne : le
+# module est mis à jour au lancement suivant.
+#
+# En retard depuis l'installation d'origine, constaté le 09/12/2026 sur une copie de la base. Les
+# mettre à jour est une décision à part, à répéter d'abord sur une copie neutralisée.
+account_peppol   # code 1.2, base 1.1 ; sa mise à jour demande la bibliothèque Python phonenumbers, absente de l'image
+project_sms      # code 1.1, base 1.0
