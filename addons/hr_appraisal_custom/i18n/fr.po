@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: hr_appraisal_custom
+# The export skips this label, too short for it: the entry is kept by hand.
+#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__0
+msgid "0%"
+msgstr "0 %"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__manager_rating__1
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_criteria_line__self_rating__1
 msgid "1 - Unsatisfactory"
@@ -306,6 +312,13 @@ msgstr "Informations complémentaires au développement des compétences"
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__advanced
 msgid "Advanced"
 msgstr "Avancé"
+
+#. module: mail
+# Choice of a list inherited from mail.activity.mixin: the export of this
+# module does not list it.
+#: model:ir.model.fields.selection,name:mail.selection__hr_appraisal_custom__activity_exception_decoration__warning
+msgid "Alert"
+msgstr "Alerte"
 
 #. module: hr_appraisal_custom
 #: model:ir.ui.menu,name:hr_appraisal_custom.menu_hr_appraisal_all
@@ -824,6 +837,13 @@ msgstr "Entretiens"
 #: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_custom_team_action
 msgid "Entretiens de mon équipe"
 msgstr "Entretiens de mon équipe"
+
+#. module: mail
+# Choice of a list inherited from mail.activity.mixin: the export of this
+# module does not list it.
+#: model:ir.model.fields.selection,name:mail.selection__hr_appraisal_custom__activity_exception_decoration__danger
+msgid "Error"
+msgstr "Erreur"
 
 #. module: hr_appraisal_custom
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -1356,6 +1376,13 @@ msgstr "Note globale"
 msgid "Overall Score"
 msgstr "Score global"
 
+#. module: mail
+# Choice of a list inherited from mail.activity.mixin: the export of this
+# module does not list it.
+#: model:ir.model.fields.selection,name:mail.selection__hr_appraisal_custom__activity_state__overdue
+msgid "Overdue"
+msgstr "En retard"
+
 #. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__partially_met
 msgid "Partially Met"
@@ -1382,6 +1409,13 @@ msgstr "En attente"
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__state__pending_signature
 msgid "Pending Signature"
 msgstr "En attente de signature"
+
+#. module: mail
+# Choice of a list inherited from mail.activity.mixin: the export of this
+# module does not list it.
+#: model:ir.model.fields.selection,name:mail.selection__hr_appraisal_custom__activity_state__planned
+msgid "Planned"
+msgstr "Planifié"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__previous_appraisal_id
@@ -1699,6 +1733,13 @@ msgstr "L'utilisateur peut consulter et gérer ses propres entretiens."
 #: model:res.groups,comment:hr_appraisal_custom.group_hr_appraisal_manager
 msgid "The user will have access to manage all appraisals."
 msgstr "L'utilisateur peut gérer tous les entretiens."
+
+#. module: mail
+# Choice of a list inherited from mail.activity.mixin: the export of this
+# module does not list it.
+#: model:ir.model.fields.selection,name:mail.selection__hr_appraisal_custom__activity_state__today
+msgid "Today"
+msgstr "Aujourd'hui"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__name
