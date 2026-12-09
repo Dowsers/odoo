@@ -17,6 +17,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "%(author)s removed the signature of the employee."
+msgstr "%(author)s a retiré la signature du salarié."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "%(author)s removed the signature of the manager or the evaluator."
+msgstr "%(author)s a retiré la signature du responsable ou de l'évaluateur."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "%(author)s signed as the employee."
+msgstr "%(author)s a signé en tant que salarié."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "%(author)s signed as the manager or the evaluator."
+msgstr "%(author)s a signé en tant que responsable ou évaluateur."
+
+#. module: hr_appraisal_custom
 # The export skips this label, too short for it: the entry is kept by hand.
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_goal__progress__0
 msgid "0%"
@@ -397,6 +421,11 @@ msgid "Appraisal Goal"
 msgstr "But d'un entretien"
 
 #. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_hr_appraisal_line_lock
+msgid "Appraisal Line Covered by the Signatures"
+msgstr "Ligne d'entretien couverte par les signatures"
+
+#. module: hr_appraisal_custom
 #: model:res.groups,name:hr_appraisal_custom.group_hr_appraisal_manager
 msgid "Appraisal Manager"
 msgstr "Responsable des entretiens"
@@ -499,6 +528,11 @@ msgid "Assessment"
 msgstr "Évaluation"
 
 #. module: hr_appraisal_custom
+#: model:ir.model,name:hr_appraisal_custom.model_ir_attachment
+msgid "Attachment"
+msgstr "Pièce jointe"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_attachment_count
 msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
@@ -550,6 +584,16 @@ msgstr "Inférieure aux attentes"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__csr_notes
 msgid "CSR Notes"
 msgstr "Notes sur la RSE"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__can_sign_as_employee
+msgid "Can Sign as Employee"
+msgstr "Peut signer en tant que salarié"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__can_sign_as_evaluator
+msgid "Can Sign as Manager or Evaluator"
+msgstr "Peut signer en tant que responsable ou évaluateur"
 
 #. module: hr_appraisal_custom
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -865,6 +909,16 @@ msgid "Employee Signature Date"
 msgstr "Date de signature du salarié"
 
 #. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_signed_by
+msgid "Employee Signature Recorded By"
+msgstr "Signature du salarié enregistrée par"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__employee_signed_on
+msgid "Employee Signature Recorded On"
+msgstr "Signature du salarié enregistrée le"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__employee_ids
 msgid "Employees"
 msgstr "Salariés"
@@ -944,6 +998,16 @@ msgstr "Signature de l'évaluateur"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_date
 msgid "Evaluator Signature Date"
 msgstr "Date de signature de l'évaluateur"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_signed_by
+msgid "Evaluator Signature Recorded By"
+msgstr "Signature de l'évaluateur enregistrée par"
+
+#. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__evaluator_signed_on
+msgid "Evaluator Signature Recorded On"
+msgstr "Signature de l'évaluateur enregistrée le"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_objective__achievement__exceeded
@@ -1383,6 +1447,12 @@ msgstr "Non renseigné"
 #. module: hr_appraisal_custom
 #. odoo-python
 #: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Not signed"
+msgstr "Non signé"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_competency__notes
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__notes
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__notes
@@ -1432,6 +1502,21 @@ msgstr "Objectifs"
 #: code:addons/hr_appraisal_custom/models/hr_appraisal_custom.py:0
 msgid "Objectives and competencies carried over from the previous appraisal."
 msgstr "Objectifs et compétences repris de l'entretien précédent."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "Only %(people)s can sign this box or remove its signature."
+msgstr ""
+"Cette case ne peut être signée, ou sa signature retirée, que par %(people)s."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid ""
+"Only the manager or the evaluator of a completed interview can reopen it."
+msgstr ""
+"Seul le responsable ou l'évaluateur d'un entretien terminé peut le rouvrir."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__competency_type__other
@@ -1579,6 +1664,20 @@ msgid "Remote"
 msgstr "Distanciel"
 
 #. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Remove My Signature"
+msgstr "Retirer ma signature"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Remove your signature to correct the interview or your acknowledgment, then "
+"sign again."
+msgstr ""
+"Retirez votre signature pour corriger l'entretien ou votre accusé de "
+"réception, puis signez de nouveau."
+
+#. module: hr_appraisal_custom
 #. odoo-python
 #: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
 #: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
@@ -1594,6 +1693,11 @@ msgstr "Notes sur la rémunération"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__remuneration_remarks
 msgid "Remuneration Remarks"
 msgstr "Remarques sur la rémunération"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Reopen"
+msgstr "Rouvrir"
 
 #. module: hr_appraisal_custom
 #: model:ir.actions.act_window,name:hr_appraisal_custom.hr_appraisal_request_wizard_action
@@ -1621,6 +1725,18 @@ msgstr "Remettre en brouillon"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__activity_user_id
 msgid "Responsible User"
 msgstr "Utilisateur responsable"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"Return a completed interview to the signature step, for instance when it was"
+" completed before everyone had signed. The signatures stay: the content "
+"cannot be changed until the people who signed remove their signature."
+msgstr ""
+"Ramène un entretien terminé à l'étape de signature, par exemple s'il a été "
+"terminé avant que chacun ait signé. Les signatures restent : le contenu ne "
+"peut pas être modifié tant que les signataires n'ont pas retiré leur "
+"signature."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__message_has_sms_error
@@ -1668,6 +1784,22 @@ msgstr "Semestrielle"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__sequence
 msgid "Sequence"
 msgstr "Séquence"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Signed By"
+msgstr "Signé par"
+
+#. module: hr_appraisal_custom
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid "Signed On"
+msgstr "Signé le"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_document.py:0
+msgid "Signed by %(name)s on %(date)s (%(timezone)s)"
+msgstr "Signé par %(name)s le %(date)s (%(timezone)s)"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__site
@@ -1835,6 +1967,12 @@ msgstr ""
 "L'objectif de l'entretien précédent dont cet objectif à évaluer est repris."
 
 #. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/ir_attachment.py:0
+msgid "The signature of an interview is changed from the interview only."
+msgstr "La signature d'un entretien ne se modifie que depuis l'entretien."
+
+#. module: hr_appraisal_custom
 #: model:res.groups,comment:hr_appraisal_custom.group_hr_appraisal_user
 msgid "The user will be able to view and manage their own appraisals."
 msgstr "L'utilisateur peut consulter et gérer ses propres entretiens."
@@ -1843,6 +1981,43 @@ msgstr "L'utilisateur peut consulter et gérer ses propres entretiens."
 #: model:res.groups,comment:hr_appraisal_custom.group_hr_appraisal_manager
 msgid "The user will have access to manage all appraisals."
 msgstr "L'utilisateur peut gérer tous les entretiens."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid ""
+"This acknowledgment is signed: its author removes their signature before it "
+"is changed."
+msgstr ""
+"Cet accusé de réception est signé : son auteur retire sa signature avant "
+"toute modification."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid ""
+"This box cannot be signed here: the person it belongs to has no user "
+"account."
+msgstr ""
+"Cette case ne peut pas être signée ici : la personne concernée n'a pas de "
+"compte utilisateur."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "This interview is completed: it can no longer be modified."
+msgstr "Cet entretien est terminé : il n'est plus modifiable."
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+#: model_terms:ir.ui.view,arch_db:hr_appraisal_custom.hr_appraisal_custom_view_form
+msgid ""
+"This interview is signed: its content can no longer be modified. To correct "
+"it, each person who signed first removes their signature."
+msgstr ""
+"Cet entretien est signé : son contenu n'est plus modifiable. Pour le "
+"corriger, chaque signataire retire d'abord sa signature."
 
 #. module: mail
 # Choice of a list inherited from mail.activity.mixin: the export of this
@@ -1938,6 +2113,13 @@ msgstr "Historique des échanges du site web"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__weight
 msgid "Weight"
 msgstr "Poids"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/models/hr_appraisal_signature.py:0
+msgid "Who signed, and when, is recorded by the system."
+msgstr ""
+"Le signataire et la date de la signature sont enregistrés par le système."
 
 #. module: hr_appraisal_custom
 #. odoo-python

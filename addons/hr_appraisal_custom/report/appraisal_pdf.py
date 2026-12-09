@@ -25,7 +25,8 @@ A block is one of::
 
     ('fields', title or None, [(label, value), ...])        labelled values
     ('table', title or None, [heading, ...], [[cell, ...]]) lines of a list
-    ('signatures', [{'title': ..., 'rows': [(label, value)], 'signature': b'...' or None}, ...])
+    ('signatures', [{'title': ..., 'rows': [(label, value)], 'signature': b'...' or None,
+                     'note': line under the signature, or in its place, or None}, ...])
     ('empty', message)                                      section without content
 """
 import io
@@ -250,14 +251,15 @@ def _signatures_block(parties, styles):
                 cell += [Paragraph(_markup(label), styles['label']), Paragraph(_markup(value), styles['text']),
                          Spacer(1, 4)]
         image = _open_image(party.get('signature'))
+        note = [Paragraph(_markup(party['note']), styles['muted'])] if party.get('note') else []
         if image:
             image_width, image_height = _fit(image, width - 12 * mm, 22 * mm)
             buffer = io.BytesIO()
             image.save(buffer, 'PNG')
             buffer.seek(0)
-            cell.append(Image(buffer, width=image_width, height=image_height, hAlign='LEFT'))
+            cell += [Image(buffer, width=image_width, height=image_height, hAlign='LEFT'), Spacer(1, 3)] + note
         else:
-            cell.append(Spacer(1, 22 * mm))
+            cell += note + [Spacer(1, 18 * mm if note else 22 * mm)]
         cells.append(cell)
     table = Table(
         [[Paragraph(_markup(party['title']), styles['heading']) for party in parties], cells],

@@ -3,6 +3,7 @@ from . import test_access_rules
 from . import test_appraisal_types
 from . import test_carry_over
 from . import test_document
+from . import test_signature
 from . import test_form_view
 from . import test_kanban_view
 from . import test_migration
