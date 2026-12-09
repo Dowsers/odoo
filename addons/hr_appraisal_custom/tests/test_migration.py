@@ -236,3 +236,160 @@ class TestTranslateStockCriteria(TransactionCase):
                          ['Job Knowledge', 'Attendance & Punctuality', 'Job Knowledge of the team'])
         self.assertEqual(self.template.name, 'Standard Performance Review')
         self.assertEqual(self.appraisal.criteria_ids.mapped('category'), ['performance', 'behavior', 'Team'])
+
+
+OBSOLETE_SCRIPT = 'hr_appraisal_custom/migrations/19.0.1.2.1/pre-remove-obsolete-choices.py'
+MIGRATION_LOGGER = 'odoo.addons.hr_appraisal_custom.migrations'
+
+
+@tagged('post_install', '-at_install')
+class TestRemoveObsoleteChoices(TransactionCase):
+    """For a user with a language, Odoo builds a selection list from the choices described in the
+    database, not from the code: a choice that the code no longer declares is still offered as long
+    as the database describes it, and it is refused when the record is saved. The script removes
+    the choices that the earlier versions kept, once no record holds them."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.script = load_script(OBSOLETE_SCRIPT, 'pre_remove_obsolete_choices')
+        cls.env['res.lang']._activate_lang('fr_FR')
+
+    def describe(self, xmlid):
+        """Describe a choice the way the earlier versions left it: a choice that the code does not
+        declare, under an XML id of the module flagged noupdate."""
+        model, field_name, value = xmlid.removeprefix('selection__').split('__')
+        field = self.env['ir.model.fields']._get(model.replace('_', '.'), field_name)
+        self.env.cr.execute(
+            """
+            INSERT INTO ir_model_fields_selection (field_id, value, name, sequence)
+                 VALUES (%s, %s, jsonb_build_object('en_US', %s::text), 100)
+              RETURNING id
+            """,
+            [field.id, value, 'Former choice %s' % value],
+        )
+        choice = self.env['ir.model.fields.selection'].browse(self.env.cr.fetchone()[0])
+        self.env['ir.model.data'].create({
+            'module': 'hr_appraisal_custom',
+            'name': xmlid,
+            'model': choice._name,
+            'res_id': choice.id,
+            'noupdate': True,
+        })
+        return choice
+
+    def migrate(self):
+        self.env.flush_all()
+        self.script.migrate(self.env.cr, '19.0.1.2.0')
+        self.env.invalidate_all()
+        self.forget_described_choices()
+
+    def forget_described_choices(self):
+        # Odoo caches the choices it reads from the database; an upgrade ends with a new registry
+        self.registry.clear_cache('stable')
+
+    def offered(self, model, field_name):
+        """The choices that a French-speaking user gets in the list of the field."""
+        description = self.env[model].with_context(lang='fr_FR').fields_get([field_name])[field_name]
+        return [value for value, _label in description['selection']]
+
+    def declared(self, model, field_name):
+        return [value for value, _label in self.env[model]._fields[field_name].selection]
+
+    def test_lists_offer_the_declared_choices_only(self):
+        lists = (
+            ('hr.appraisal.competency', 'mastery_level'),
+            ('hr.appraisal.goal', 'state'),
+            ('hr.employee', 'appraisal_frequency'),
+        )
+        choices = self.env['ir.model.fields.selection']
+        for xmlid in self.script.OBSOLETE_CHOICES:
+            choices |= self.describe(xmlid)
+        self.forget_described_choices()
+        for model, field_name in lists:
+            with self.subTest(before=True, model=model, field=field_name):
+                self.assertGreater(len(self.offered(model, field_name)), len(self.declared(model, field_name)),
+                                   "the former choices must be offered before the script runs")
+
+        self.migrate()
+
+        for model, field_name in lists:
+            with self.subTest(model=model, field=field_name):
+                self.assertEqual(self.offered(model, field_name), self.declared(model, field_name))
+        self.assertFalse(choices.exists(), "the database must no longer describe the former choices")
+        self.assertFalse(self.env['ir.model.data'].search([
+            ('module', '=', 'hr_appraisal_custom'),
+            ('name', 'in', self.script.OBSOLETE_CHOICES),
+        ]))
+
+    def test_records_get_the_choice_that_replaced_theirs(self):
+        employees = self.env['hr.employee'].create([{'name': 'Yearly Employee'}, {'name': 'Twice A Year Employee'}])
+        appraisal = self.env['hr.appraisal.custom'].create({
+            'employee_id': employees[0].id,
+            'key_competency_ids': [(0, 0, {'name': 'Competency'})],
+            'goal_ids': [(0, 0, {'name': 'Goal %s' % index}) for index in range(2)],
+        })
+        competency = appraisal.key_competency_ids
+        goals = appraisal.goal_ids.sorted('id')
+        self.env.flush_all()
+        # the former choices are no longer accepted by the fields: written the way the earlier versions left them
+        former = (
+            ('hr_employee', 'appraisal_frequency', 'annual', employees[0]),
+            ('hr_employee', 'appraisal_frequency', 'biannual', employees[1]),
+            ('hr_appraisal_competency', 'mastery_level', 'not_relevant', competency),
+            ('hr_appraisal_goal', 'state', 'draft', goals[0]),
+            ('hr_appraisal_goal', 'state', 'done', goals[1]),
+        )
+        for table, column, value, record in former:
+            self.env.cr.execute('UPDATE "%s" SET "%s" = %%s WHERE id = %%s' % (table, column), [value, record.id])
+
+        self.migrate()
+
+        self.assertEqual(employees.mapped('appraisal_frequency'), ['annually', 'semi_annually'])
+        self.assertEqual(competency.mastery_level, 'not_applicable')
+        self.assertEqual(goals.mapped('state'), ['not_started', 'achieved'])
+
+    def test_choice_that_a_record_still_holds_is_kept(self):
+        """A cancelled goal has no equivalent among the current states: its former state stays
+        described, or the record would hold a value that nothing describes."""
+        xmlid = 'selection__hr_appraisal_goal__state__cancelled'
+        employee = self.env['hr.employee'].create({'name': 'Cancelled Goal Employee'})
+        goal = self.env['hr.appraisal.custom'].create({
+            'employee_id': employee.id,
+            'goal_ids': [(0, 0, {'name': 'Cancelled goal'})],
+        }).goal_ids
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE hr_appraisal_goal SET state = 'cancelled' WHERE id = %s", [goal.id])
+        kept = self.describe(xmlid)
+        removed = self.describe('selection__hr_appraisal_goal__state__draft')
+
+        with self.assertLogs(MIGRATION_LOGGER, 'WARNING') as logs:
+            self.migrate()
+
+        self.assertTrue(kept.exists())
+        self.assertTrue(self.env['ir.model.data'].search([
+            ('module', '=', 'hr_appraisal_custom'), ('name', '=', xmlid),
+        ]).noupdate, "a choice that is kept must stay protected from the upgrade")
+        self.assertFalse(removed.exists())
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn(xmlid, logs.output[0])
+
+    def test_listed_choices_are_not_declared(self):
+        """A choice that the code declares must not be listed: the script would remove it."""
+        self.assertEqual(len(set(self.script.OBSOLETE_CHOICES)), len(self.script.OBSOLETE_CHOICES))
+        for xmlid in self.script.OBSOLETE_CHOICES:
+            model, field_name, value = xmlid.removeprefix('selection__').split('__')
+            field = self.env[model.replace('_', '.')]._fields[field_name]
+            declared = [key for key, _label in field.selection] if field.type == 'selection' else []
+            with self.subTest(xmlid=xmlid):
+                self.assertNotIn(value, declared)
+
+    def test_replacing_choices_are_declared(self):
+        for (table, column), replacements in self.script.REPLACED_BY.items():
+            model = next(model for model in self.env.values() if model._table == table and not model._abstract)
+            declared = self.declared(model._name, column)
+            for former, current in replacements.items():
+                with self.subTest(table=table, column=column, former=former):
+                    self.assertNotIn(former, declared)
+                    self.assertIn(current, declared)
+                    self.assertIn('selection__%s__%s__%s' % (table, column, former), self.script.OBSOLETE_CHOICES)

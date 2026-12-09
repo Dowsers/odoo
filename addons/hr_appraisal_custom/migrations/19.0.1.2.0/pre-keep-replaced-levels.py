@@ -12,6 +12,9 @@ script flags their XML ids ``noupdate``: the upgrade deletes nothing, and removi
 decision of its own. To let Odoo remove them later, set ``noupdate`` back to false on these XML ids.
 
 The competencies evaluated on the former scale get the closest level of the new one.
+
+Version 19.0.1.2.1 removes the four former levels: kept in the database, they were still offered in
+the list of mastery levels (``migrations/19.0.1.2.1/pre-remove-obsolete-choices.py``).
 """
 
 REPLACED_SELECTION_VALUES = (
