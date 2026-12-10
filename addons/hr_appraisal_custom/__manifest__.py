@@ -46,6 +46,12 @@ changed until the people who signed remove their signature. A completed
 interview is closed; its manager or its evaluator can return it to the
 signature step (models/hr_appraisal_signature.py).
 
+An interview is read by the employee, the manager and the evaluator named on
+it, and by the manager of the employee ("My Appraisals" menu). The members of
+the HR manager group (Employees: Administrator) and of the Appraisal Manager
+group read and change every interview ("All Appraisals" menu). Record rules:
+security/hr_appraisal_custom_security.xml.
+
 The "Overall Performance" tab of the annual appraisal has one overall rating
 and one comment, next to the average of the criteria: the ratings of the
 criteria weighted by their weight, a criterion without a rating not being
