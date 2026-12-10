@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -45,6 +45,11 @@ content: once a box is signed, the content and that box can no longer be
 changed until the people who signed remove their signature. A completed
 interview is closed; its manager or its evaluator can return it to the
 signature step (models/hr_appraisal_signature.py).
+
+The "Overall Performance" tab of the annual appraisal has one overall rating
+and one comment, next to the average of the criteria: the ratings of the
+criteria weighted by their weight, a criterion without a rating not being
+counted.
 
 French translation: i18n/fr.po.
 

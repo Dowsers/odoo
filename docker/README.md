@@ -278,6 +278,27 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
     la traduction des six choix de la 19.0.1.3.1, avec ce que laisse toute mise à jour. Aucun entretien de la copie
     ne portait de signature. Les règles ont été rejouées sur un entretien de la copie sous les comptes des personnes
     qu'il nomme, puis dans le client web avec un compte d'essai (signer, retirer sa signature, rouvrir).
+- `hr_appraisal_custom` 19.0.1.6.0 : l'onglet « Performance globale » de l'entretien d'appréciation disait deux fois
+  la même chose. Il garde une note (« Note globale », champ `overall_rating`) et un commentaire (« Commentaire sur la
+  performance globale ») ; « Appréciation de la performance globale » (`global_performance`) et « Notes sur la
+  performance globale » (`global_performance_notes`) disparaissent. « Score global » devient « Moyenne des
+  critères » : la moyenne des notes de l'onglet « Critères » (la note du responsable, à défaut celle du salarié),
+  pondérée par leur poids ; un critère sans note n'est plus compté comme un zéro.
+  - La migration (`migrations/19.0.1.6.0/post-merge-overall-performance.py`) reporte avant la suppression des
+    colonnes : un entretien sans note globale reçoit le niveau de son ancienne appréciation ; si les deux étaient
+    remplies et diffèrent, la note globale garde sa valeur et une note du fil de discussion de l'entretien cite
+    l'autre, dans la langue du responsable (à défaut du salarié, puis de la société) ; les notes s'ajoutent au
+    commentaire après une ligne vide, sauf s'il dit déjà la même chose. Elle recalcule ensuite la moyenne des
+    critères de chaque entretien et la dernière note d'entretien des salariés. Le journal cite les entretiens
+    concernés.
+  - Lignes « Deleting » attendues : les deux champs retirés (`ir.model.fields`) et les cinq choix de l'ancienne
+    appréciation (`ir.model.fields.selection`) ; Odoo supprime alors les deux colonnes.
+  - Le libellé reformulé suit la règle des traductions ci-dessous (`migrations/19.0.1.6.0/pre-forget-reworded-label.py`).
+  - Répété sur la copie neutralisée de la sauvegarde du 06/12/2026, portée en 19.0.1.5.0 par le même chemin que la
+    production, après y avoir ajouté avec des valeurs inventées les cas qu'elle ne contenait pas (deux notes qui
+    diffèrent, des notes à côté d'un commentaire) : seules les sept lignes attendues sont supprimées ; chaque valeur
+    se retrouve dans le champ gardé ou dans la note du fil, en français ; pour chaque liste du module, `fields_get`
+    avec `lang='fr_FR'` rend les mêmes choix que sans langue.
 - Un choix retiré d'une liste doit aussi quitter la base. Dès que l'utilisateur a une langue, Odoo construit la liste
   à partir des choix décrits en base (`ir.model.fields.selection`), pas à partir du code : un choix conservé par le
   marqueur `noupdate` reste proposé, et Odoo refuse l'enregistrement qui le porte. Quand une version retire un choix,

@@ -31,14 +31,14 @@ class TestFrenchTranslation(TransactionCase):
         self.env.ref('base.module_hr_appraisal_custom')._update_translations('fr_FR', overwrite=True)
         Appraisal = self.env['hr.appraisal.custom'].with_context(lang='fr_FR')
 
-        fields = Appraisal.fields_get(['employee_id', 'appraisal_type', 'state', 'global_performance'])
+        fields = Appraisal.fields_get(['employee_id', 'appraisal_type', 'state', 'overall_rating'])
         self.assertEqual(fields['employee_id']['string'], 'Salarié')
         self.assertEqual(dict(fields['appraisal_type']['selection']), {
             'annual': "Entretien d'appréciation",
             'professional': 'Entretien professionnel',
         })
         self.assertEqual(dict(fields['state']['selection'])['draft'], 'Brouillon')
-        self.assertEqual(dict(fields['global_performance']['selection'])['meets_expectations'], 'Conforme aux attentes')
+        self.assertEqual(dict(fields['overall_rating']['selection'])['3'], 'Conforme aux attentes')
 
         arch = Appraisal.get_view(view_type='form')['arch']
         for label in ('Compétences clés', 'Conditions de travail', 'Évolution professionnelle', 'Accusé de réception'):

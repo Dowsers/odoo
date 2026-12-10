@@ -18,6 +18,7 @@ class TestLocalAIAppraisal(TransactionCase):
             'strengths': 'Rigueur dans les preuves formelles',
             'areas_improvement': 'Documentation du code',
             'remuneration_notes': 'Augmentation demandée de 10 %',
+            'overall_rating': '4',
             'criteria_ids': [(0, 0, {'name': 'Qualité du travail', 'category': 'Technique',
                                      'manager_comment': 'Très bon niveau'})],
             'objective_future_ids': [(0, 0, {'name': 'Publier un article', 'objective_type': 'future'})],
@@ -29,6 +30,7 @@ class TestLocalAIAppraisal(TransactionCase):
         self.assertIn('Qualité du travail (Technique)', content)
         self.assertIn('Très bon niveau', content)
         self.assertIn('Publier un article', content)
+        self.assertIn('Note globale : Exceeds Expectations', content)
         self.assertNotIn('Augmentation', content, 'remuneration notes are not sent to the AI')
         self.assertNotIn('Évalué Test', content, 'no names')
         answer = ("Synthèse : Bon entretien.\nPoints forts :\n- Rigueur\nAxes de progrès :\n- Documentation\n"
