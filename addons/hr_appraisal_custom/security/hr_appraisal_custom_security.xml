@@ -10,7 +10,13 @@
         They are not in a noupdate block on purpose: this file is the reference for who may read an
         appraisal, and an upgrade puts the database back in line with it.
 
-        Global rules (no group) apply to everybody, the members of the manager groups included.
+        Who reads an appraisal and its lines: every employee reads the appraisals they are named on
+        (employee, manager, evaluator) and those of the employees they manage; the members of the
+        manager groups (HR managers, appraisal managers) read all of them. Odoo applies a global rule
+        (no group) to every user, the members of the manager groups included, and adds the rules of
+        the user's groups to it with OR, which cannot widen what a global rule allows. So the rules
+        that restrict are attached to the employees' group, not global. Their XML ids still end in
+        "_rule_global", the ids they have in the database: an upgrade updates them in place.
     -->
 
     <!-- Groups -->
@@ -28,9 +34,9 @@
 
     <!-- Appraisals: the employee, the manager, the evaluator and the employee's manager -->
     <record id="hr_appraisal_rule_global" model="ir.rule">
-        <field name="name">Appraisal: Global Access Rule</field>
+        <field name="name">Appraisal: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_custom"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('employee_id.user_id', '=', user.id),
@@ -56,9 +62,9 @@
 
     <!-- Lines of an appraisal: same audience as the appraisal they belong to -->
     <record id="hr_appraisal_objective_rule_global" model="ir.rule">
-        <field name="name">Objective: Global Access Rule</field>
+        <field name="name">Objective: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_objective"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('appraisal_id.employee_id.user_id', '=', user.id),
@@ -76,9 +82,9 @@
     </record>
 
     <record id="hr_appraisal_competency_rule_global" model="ir.rule">
-        <field name="name">Competency: Global Access Rule</field>
+        <field name="name">Competency: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_competency"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('appraisal_id.employee_id.user_id', '=', user.id),
@@ -96,9 +102,9 @@
     </record>
 
     <record id="hr_appraisal_criteria_line_rule_global" model="ir.rule">
-        <field name="name">Criteria Line: Global Access Rule</field>
+        <field name="name">Criteria Line: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_criteria_line"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('appraisal_id.employee_id.user_id', '=', user.id),
@@ -116,9 +122,9 @@
     </record>
 
     <record id="hr_appraisal_goal_rule_global" model="ir.rule">
-        <field name="name">Goal: Global Access Rule</field>
+        <field name="name">Goal: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_goal"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('appraisal_id.employee_id.user_id', '=', user.id),
@@ -136,9 +142,9 @@
     </record>
 
     <record id="hr_appraisal_training_need_rule_global" model="ir.rule">
-        <field name="name">Training Need: Global Access Rule</field>
+        <field name="name">Training Need: Employee, Manager, Evaluator and Line Manager</field>
         <field name="model_id" ref="model_hr_appraisal_training_need"/>
-        <field name="groups" eval="[Command.clear()]"/>
+        <field name="groups" eval="[Command.set([ref('base.group_user')])]"/>
         <field name="domain_force">[
             '|', '|', '|',
             ('appraisal_id.employee_id.user_id', '=', user.id),
