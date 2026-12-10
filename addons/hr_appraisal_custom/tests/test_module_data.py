@@ -136,15 +136,17 @@ class TestAppraisalModuleData(TransactionCase):
         root = self.ref('menu_hr_appraisal_root')
         configuration = self.ref('menu_hr_appraisal_configuration')
         appraisals = self.ref('hr_appraisal_custom_action')
+        my_appraisals = self.ref('hr_appraisal_custom_action_my')
         hr_user = self.env.ref('hr.group_hr_user')
         hr_manager = self.env.ref('hr.group_hr_manager')
+        appraisal_manager = self.ref('group_hr_appraisal_manager')
         no_group = self.env['res.groups']
 
         self.assertFalse(root.parent_id, "the appraisals have their own application menu")
         for name, parent, action, groups in (
-            ('menu_hr_appraisal_my', root, appraisals, no_group),
+            ('menu_hr_appraisal_my', root, my_appraisals, no_group),
             ('menu_hr_appraisal_team', root, self.ref('hr_appraisal_custom_team_action'), hr_user),
-            ('menu_hr_appraisal_all', root, appraisals, hr_manager),
+            ('menu_hr_appraisal_all', root, appraisals, hr_manager | appraisal_manager),
             ('menu_hr_appraisal_configuration', root, None, hr_manager),
             ('menu_hr_appraisal_templates', configuration, self.ref('hr_appraisal_template_action'), no_group),
         ):
@@ -178,22 +180,57 @@ class TestAppraisalModuleData(TransactionCase):
         self.assertGreater(due.next_appraisal_date, today)
         self.assertFalse(self.env['hr.appraisal.custom'].search([('employee_id', '=', not_due.id)]))
 
-    def test_rules_restricting_appraisals_apply_to_everybody(self):
-        """The rule that limits an appraisal to the people named on it, and the ones that do the
-        same for its lines, are global: a rule attached to a group would only add rights."""
+    def test_rules_of_appraisals(self):
+        """Every employee reads the appraisals they are named on; the members of the two manager
+        groups read all of them. The rules that restrict an appraisal and its lines are attached to
+        the employees' group, not global: Odoo applies a global rule to every user, the members of
+        the manager groups included, and adds the rules of the user's groups to it with OR, which
+        cannot widen what a global rule allows."""
+        employees = self.env.ref('base.group_user')
+        hr_managers = self.env.ref('hr.group_hr_manager')
+        appraisal_managers = self.ref('group_hr_appraisal_manager')
+        models = (
+            'hr.appraisal.custom',
+            'hr.appraisal.criteria.line',
+            'hr.appraisal.goal',
+            'hr.appraisal.objective',
+            'hr.appraisal.competency',
+            'hr.appraisal.training.need',
+        )
+
+        self.assertFalse(
+            self.env['ir.rule'].search([('model_id.model', 'in', models), ('global', '=', True)]),
+            "a global rule on an appraisal or its lines would also restrict the manager groups",
+        )
         for name in (
             'hr_appraisal_rule_global',
             'hr_appraisal_criteria_line_rule_global',
             'hr_appraisal_goal_rule_global',
             'hr_appraisal_objective_rule_global',
             'hr_appraisal_competency_rule_global',
+            'hr_appraisal_training_need_rule_global',
         ):
             rule = self.ref(name)
             with self.subTest(rule=name):
                 self.assertTrue(rule.active)
-                self.assertFalse(rule.groups, "a global rule has no group")
+                self.assertEqual(rule.groups, employees)
                 self.assertTrue(rule.perm_read and rule.perm_write and rule.perm_create and rule.perm_unlink)
                 self.assertIn('user.id', rule.domain_force)
+        for name, groups in (
+            ('hr_appraisal_rule_hr_manager', hr_managers),
+            ('hr_appraisal_rule_appraisal_manager', appraisal_managers),
+            ('hr_appraisal_criteria_line_rule_hr_manager', hr_managers | appraisal_managers),
+            ('hr_appraisal_goal_rule_hr_manager', hr_managers | appraisal_managers),
+            ('hr_appraisal_objective_rule_hr_manager', hr_managers | appraisal_managers),
+            ('hr_appraisal_competency_rule_hr_manager', hr_managers | appraisal_managers),
+            ('hr_appraisal_training_need_rule_hr_manager', hr_managers | appraisal_managers),
+        ):
+            rule = self.ref(name)
+            with self.subTest(rule=name):
+                self.assertTrue(rule.active)
+                self.assertEqual(rule.groups, groups)
+                self.assertTrue(rule.perm_read and rule.perm_write and rule.perm_create and rule.perm_unlink)
+                self.assertEqual(rule.domain_force, "[(1, '=', 1)]")
 
     def test_groups(self):
         user = self.ref('group_hr_appraisal_user')
