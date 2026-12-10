@@ -98,7 +98,10 @@ class HrAppraisalCustom(models.Model):
         ('5', 'Exceptional'),
     ], string='Overall Rating', tracking=True)
 
-    overall_score = fields.Float(string='Overall Score', compute='_compute_overall_score', store=True)
+    overall_score = fields.Float(
+        string='Criteria Average', compute='_compute_overall_score', store=True,
+        help="Average of the ratings of the criteria (the manager's rating, otherwise the employee's), "
+             "weighted by their weight. A criterion without a rating is not counted.")
 
     # Criteria and goals
     criteria_ids = fields.One2many('hr.appraisal.criteria.line', 'appraisal_id', string='Criteria')
@@ -143,15 +146,10 @@ class HrAppraisalCustom(models.Model):
     remuneration_remarks = fields.Selection(YES_NO, string='Remuneration Remarks')
     remuneration_notes = fields.Text(string='Remuneration Notes')
 
-    global_performance = fields.Selection([
-        ('unsatisfactory', 'Unsatisfactory'),
-        ('below_expectations', 'Below Expectations'),
-        ('meets_expectations', 'Meets Expectations'),
-        ('above_expectations', 'Above Expectations'),
-        ('exceptional', 'Exceptional'),
-    ], string='Global Performance')
+    # The overall rating of the interview is overall_rating: version 19.0.1.6.0 merged into it a second
+    # rating on the same scale, and into the comment a second free text
+    # (migrations/19.0.1.6.0/post-merge-overall-performance.py).
     global_performance_comment = fields.Text(string='Global Performance Comment')
-    global_performance_notes = fields.Text(string='Global Performance Notes')
 
     # The acknowledgment of an interview is not that of its copy.
     evaluator_acknowledgment = fields.Selection(ACKNOWLEDGMENTS, string='Evaluator Acknowledgment', copy=False)
@@ -210,12 +208,11 @@ class HrAppraisalCustom(models.Model):
     @api.depends('criteria_ids.score', 'criteria_ids.weight')
     def _compute_overall_score(self):
         for record in self:
-            total_weight = sum(record.criteria_ids.mapped('weight'))
-            if total_weight > 0:
-                weighted_scores = sum(c.score * c.weight for c in record.criteria_ids if c.score and c.weight)
-                record.overall_score = weighted_scores / total_weight
-            else:
-                record.overall_score = 0.0
+            rated = record.criteria_ids.filtered(lambda line: line.score and line.weight > 0)
+            total_weight = sum(rated.mapped('weight'))
+            record.overall_score = (
+                sum(line.score * line.weight for line in rated) / total_weight if total_weight else 0.0
+            )
 
     @api.depends('employee_id', 'appraisal_type', 'interview_date', 'date_open', 'state')
     def _compute_previous_appraisal_id(self):

@@ -72,7 +72,7 @@ def annual_values(employee, manager):
         'workload_remarks': 'no',
         'remuneration_remarks': 'yes',
         'remuneration_notes': 'Raise asked for next year',
-        'global_performance': 'above_expectations',
+        'overall_rating': '4',
         'global_performance_comment': 'A very good year',
         'strengths': 'Rigour',
         'manager_assessment': 'Reliable and autonomous',
@@ -202,13 +202,14 @@ class TestAppraisalDocument(TransactionCase):
             'Key Competencies', 'Team work', 'Expert',
             'Quality of the work', 'Results', '4 - Exceeds Expectations', '5 - Exceptional',
             'Workload', 'Remuneration', 'Raise asked for next year',
-            'Above Expectations', 'A very good year', 'Rigour', 'Reliable and autonomous',
+            'Exceeds Expectations', '5.00', 'A very good year', 'Rigour', 'Reliable and autonomous',
             'Held in two sessions',
             'Manager / Evaluator', 'Acknowledged', 'Employee', 'Acknowledged without Reservation', 'Nothing to add',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, found)
-        for label in ('Success Conditions', 'Deadline', 'Achievement', 'Mastery Level', 'Manager Rating', 'Strengths'):
+        for label in ('Success Conditions', 'Deadline', 'Achievement', 'Mastery Level', 'Manager Rating', 'Strengths',
+                      'Overall Rating', 'Criteria Average', 'Global Performance Comment'):
             with self.subTest(label=label):
                 self.assertIn(label, found)
 

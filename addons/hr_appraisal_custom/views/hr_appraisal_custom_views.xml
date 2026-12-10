@@ -166,13 +166,11 @@
                         <page string="Overall Performance" name="overall_performance" invisible="appraisal_type != 'annual'">
                             <group>
                                 <group>
-                                    <field name="global_performance"/>
                                     <field name="overall_rating"/>
                                     <field name="overall_score"/>
                                 </group>
                                 <group>
                                     <field name="global_performance_comment"/>
-                                    <field name="global_performance_notes"/>
                                 </group>
                             </group>
                             <group string="Strengths &amp; Areas for Improvement">

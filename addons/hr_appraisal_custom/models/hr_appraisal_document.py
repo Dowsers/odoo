@@ -184,8 +184,7 @@ class HrAppraisalCustom(models.Model):
     def _document_performance(self):
         return (
             self._document_fields(None, [
-                'global_performance', 'overall_rating', 'overall_score', 'global_performance_comment',
-                'global_performance_notes',
+                'overall_rating', 'overall_score', 'global_performance_comment',
             ])
             + self._document_fields(_("Strengths & Areas for Improvement"), ['strengths', 'areas_improvement'])
             + self._document_fields(_("Assessment"), [

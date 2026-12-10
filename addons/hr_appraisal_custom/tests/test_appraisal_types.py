@@ -87,7 +87,7 @@ class TestAppraisalTypes(TransactionCase):
             ('competencies', 'technical_competency_ids'),
             ('competencies', 'key_competency_ids'),
             ('criteria', 'criteria_ids'),
-            ('overall_performance', 'global_performance'),
+            ('overall_performance', 'overall_rating'),
             ('overall_performance', 'strengths'),
             ('overall_performance', 'manager_assessment'),
         ):
