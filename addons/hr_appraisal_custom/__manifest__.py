@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Employee Appraisal Management',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.5.1',
     'category': 'Human Resources',
     'summary': 'Manage employee appraisals and performance reviews',
     'description': """
@@ -45,6 +45,12 @@ content: once a box is signed, the content and that box can no longer be
 changed until the people who signed remove their signature. A completed
 interview is closed; its manager or its evaluator can return it to the
 signature step (models/hr_appraisal_signature.py).
+
+An interview is read by the employee, the manager and the evaluator named on
+it, and by the manager of the employee ("My Appraisals" menu). The members of
+the HR manager group (Employees: Administrator) and of the Appraisal Manager
+group read and change every interview ("All Appraisals" menu). Record rules:
+security/hr_appraisal_custom_security.xml.
 
 French translation: i18n/fr.po.
 
