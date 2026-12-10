@@ -13,11 +13,21 @@
         </field>
     </record>
 
+    <!-- Action of the "My Appraisals" menu: the appraisals the user is named on, as the employee,
+         the manager or the evaluator, and those of the employees they manage. For most users the
+         record rules already limit the list to these; the members of the manager groups, who read
+         every appraisal, find all of them under "All Appraisals". -->
     <record id="hr_appraisal_custom_action_my" model="ir.actions.act_window">
         <field name="name">My Appraisals</field>
         <field name="res_model">hr.appraisal.custom</field>
         <field name="view_mode">list,form,kanban,calendar</field>
-        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="domain">[
+            '|', '|', '|',
+            ('employee_id.user_id', '=', uid),
+            ('manager_id.user_id', '=', uid),
+            ('evaluator_id.user_id', '=', uid),
+            ('employee_id.parent_id.user_id', '=', uid)
+        ]</field>
         <field name="context">{}</field>
     </record>
 
@@ -72,7 +82,7 @@
     <menuitem id="menu_hr_appraisal_my"
               name="My Appraisals"
               parent="menu_hr_appraisal_root"
-              action="hr_appraisal_custom_action"
+              action="hr_appraisal_custom_action_my"
               sequence="10"/>
 
     <menuitem id="menu_hr_appraisal_team"
@@ -82,11 +92,12 @@
               groups="hr.group_hr_user"
               sequence="20"/>
 
+    <!-- The members of both manager groups read every appraisal (security/hr_appraisal_custom_security.xml) -->
     <menuitem id="menu_hr_appraisal_all"
               name="All Appraisals"
               parent="menu_hr_appraisal_root"
               action="hr_appraisal_custom_action"
-              groups="hr.group_hr_manager"
+              groups="hr.group_hr_manager,group_hr_appraisal_manager"
               sequence="30"/>
 
     <menuitem id="menu_hr_appraisal_configuration"

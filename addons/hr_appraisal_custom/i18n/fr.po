@@ -236,7 +236,8 @@ msgstr ""
 "        "
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__above_expectations
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
 msgid "Above Expectations"
 msgstr "Supérieure aux attentes"
 
@@ -556,6 +557,16 @@ msgid "Aucun entretien d'équipe à examiner"
 msgstr "Aucun entretien d'équipe à examiner"
 
 #. module: hr_appraisal_custom
+#: model:ir.model.fields,help:hr_appraisal_custom.field_hr_appraisal_custom__overall_score
+msgid ""
+"Average of the ratings of the criteria (the manager's rating, otherwise the "
+"employee's), weighted by their weight. A criterion without a rating is not "
+"counted."
+msgstr ""
+"Moyenne des notes des critères (la note du responsable, à défaut celle du "
+"salarié), pondérée par leur poids. Un critère sans note n'est pas compté."
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__csr_awareness
 msgid "Aware of the CSR Policy"
 msgstr "Le salarié est-il au courant de la RSE ?"
@@ -564,6 +575,18 @@ msgstr "Le salarié est-il au courant de la RSE ?"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__values_awareness
 msgid "Aware of the Company Values"
 msgstr "Le salarié est-il au courant des valeurs de l'entreprise ?"
+
+#. module: hr_appraisal_custom
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
+msgid ""
+"Before its two overall ratings were merged, this interview also had the "
+"overall performance \"%(former)s\". It keeps the overall rating "
+"\"%(kept)s\"."
+msgstr ""
+"Avant la fusion de ses deux notes globales, cet entretien portait aussi "
+"l'appréciation de la performance globale « %(former)s ». Il garde la note "
+"globale « %(kept)s »."
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_competency__level__beginner
@@ -576,7 +599,8 @@ msgid "Being Acquired"
 msgstr "En cours d'acquisition"
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__below_expectations
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
 msgid "Below Expectations"
 msgstr "Inférieure aux attentes"
 
@@ -756,6 +780,11 @@ msgid "Criteria"
 msgstr "Critères"
 
 #. module: hr_appraisal_custom
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__overall_score
+msgid "Criteria Average"
+msgstr "Moyenne des critères"
+
+#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__name
 msgid "Criteria Name"
 msgstr "Critère"
@@ -807,6 +836,7 @@ msgstr "Notes sur l'emploi souhaité"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_line_lock__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__display_name
@@ -814,6 +844,7 @@ msgstr "Notes sur l'emploi souhaité"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__display_name
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_ir_attachment__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -1021,7 +1052,8 @@ msgid "Exceeds Expectations"
 msgstr "Supérieure aux attentes"
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__exceptional
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__5
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__5
 msgid "Exceptional"
@@ -1062,19 +1094,9 @@ msgid "Future Objectives"
 msgstr "Objectifs de l'année à venir"
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance
-msgid "Global Performance"
-msgstr "Appréciation de la performance globale"
-
-#. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance_comment
 msgid "Global Performance Comment"
 msgstr "Commentaire sur la performance globale"
-
-#. module: hr_appraisal_custom
-#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__global_performance_notes
-msgid "Global Performance Notes"
-msgstr "Notes sur la performance globale"
 
 #. module: hr_appraisal_custom
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__name
@@ -1099,6 +1121,7 @@ msgstr "A un message"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_criteria_line__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_goal__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_line_lock__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_objective__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_request_wizard__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template__id
@@ -1106,6 +1129,7 @@ msgstr "A un message"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_template_criteria__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_training_need__id
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_employee__id
+#: model:ir.model.fields,field_description:hr_appraisal_custom.field_ir_attachment__id
 msgid "ID"
 msgstr "ID"
 
@@ -1306,7 +1330,8 @@ msgid "Meeting Date"
 msgstr "Date de la réunion"
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__meets_expectations
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__3
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__3
 msgid "Meets Expectations"
@@ -1535,11 +1560,6 @@ msgstr "Performance globale"
 #: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__overall_rating
 msgid "Overall Rating"
 msgstr "Note globale"
-
-#. module: hr_appraisal_custom
-#: model:ir.model.fields,field_description:hr_appraisal_custom.field_hr_appraisal_custom__overall_score
-msgid "Overall Score"
-msgstr "Score global"
 
 #. module: mail
 # Choice of a list inherited from mail.activity.mixin: the export of this
@@ -2073,7 +2093,8 @@ msgid "Type of the exception activity on record."
 msgstr "Type de l'activité d'exception enregistrée."
 
 #. module: hr_appraisal_custom
-#: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__global_performance__unsatisfactory
+#. odoo-python
+#: code:addons/hr_appraisal_custom/migrations/19.0.1.6.0/post-merge-overall-performance.py:0
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_appraisal_custom__overall_rating__1
 #: model:ir.model.fields.selection,name:hr_appraisal_custom.selection__hr_employee__last_appraisal_rating__1
 msgid "Unsatisfactory"

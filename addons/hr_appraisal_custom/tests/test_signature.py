@@ -420,7 +420,7 @@ class TestAppraisalSignature(TransactionCase):
         }
 
         for name in ('strengths', 'employee_id', 'objective_future_ids', 'criteria_ids', 'attachment_ids', 'notes',
-                     'desired_job', 'training_need_ids', 'global_performance'):
+                     'desired_job', 'training_need_ids', 'overall_rating'):
             self.assertIn(name, content)
             self.assertIn(name, fields_of_the_form)
         for name in ('state', 'date_close', 'employee_signature', 'employee_comment', 'employee_signed_on',

@@ -38,7 +38,6 @@ class HrAppraisalCustom(models.Model):
 
         add("Poste", self.job_id.name)
         add("Année", self.appraisal_year)
-        add("Performance globale", self._label_of(self, 'global_performance'))
         add("Commentaire sur la performance globale", self.global_performance_comment)
         add("Note globale", self._label_of(self, 'overall_rating'))
         add("Auto-évaluation", self.self_assessment)

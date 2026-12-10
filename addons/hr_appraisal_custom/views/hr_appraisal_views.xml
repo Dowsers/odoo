@@ -21,7 +21,7 @@
                 <field name="manager_id"/>
                 <field name="evaluator_id"/>
                 <field name="interview_date"/>
-                <field name="global_performance"/>
+                <field name="overall_rating"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state in ('in_progress', 'manager_assessment', 'pending_signature')" decoration-info="state == 'draft'" decoration-danger="state == 'cancel'"/>
             </list>
         </field>
