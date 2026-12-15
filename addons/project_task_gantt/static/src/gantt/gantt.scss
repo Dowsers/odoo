@@ -1,0 +1,639 @@
+// Gantt chart of the tasks.
+// One scrolling box holds the time axis (sticky at the top), the list of the
+// tasks (sticky on the left) and the chart: they scroll together natively.
+
+$tg-bar-height: 22px;
+$tg-cell-height: 26px;
+$tg-bar-default: mix($primary, $white, 78%);
+$tg-milestone: #e08e00;
+
+.o_task_gantt_view .o_content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.o_tg_renderer {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    background: $o-view-background-color;
+
+    &.o_tg_busy {
+        user-select: none;
+    }
+}
+
+.o_tg_toolbar {
+    flex: none;
+
+    .o_tg_help {
+        cursor: help;
+    }
+}
+
+.o_tg_scroller {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.o_tg_canvas {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Time axis
+// ---------------------------------------------------------------------------
+
+.o_tg_header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex: none;
+    height: var(--tg-header);
+    background: $o-view-background-color;
+    box-shadow: 0 1px 0 $border-color;
+}
+
+.o_tg_corner {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex: 0 0 var(--tg-left);
+    align-items: center;
+    width: var(--tg-left);
+    padding: 0 12px;
+    background: $gray-100;
+    border-right: 1px solid $border-color;
+    font-weight: 600;
+
+    .o_tg_corner_count {
+        font-weight: normal;
+    }
+}
+
+.o_tg_axis {
+    position: relative;
+    flex: none;
+    height: 100%;
+}
+
+.o_tg_cell {
+    position: absolute;
+    height: $tg-cell-height;
+    border-left: 1px solid $border-color;
+    font-size: 12px;
+    line-height: $tg-cell-height;
+    white-space: nowrap;
+}
+
+.o_tg_cell_top {
+    top: 0;
+    font-weight: 600;
+
+    // The name of the month or of the year stays visible while its cell is.
+    .o_tg_cell_label {
+        position: sticky;
+        left: calc(var(--tg-left) + 1px);
+        display: inline-block;
+        max-width: 100%;
+        padding: 0 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: top;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+}
+
+.o_tg_cell_bottom {
+    top: $tg-cell-height;
+    overflow: hidden;
+    border-top: 1px solid $border-color;
+    color: $gray-700;
+    text-align: center;
+
+    &::first-letter {
+        text-transform: uppercase;
+    }
+
+    &.o_tg_off {
+        background: $gray-200;
+        color: $gray-600;
+    }
+
+    &.o_tg_today {
+        background: rgba($danger, 0.12);
+        color: $danger;
+        font-weight: 700;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// List of the tasks
+// ---------------------------------------------------------------------------
+
+.o_tg_body {
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+}
+
+.o_tg_left {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    flex: 0 0 var(--tg-left);
+    width: var(--tg-left);
+    background: $o-view-background-color;
+    border-right: 1px solid $border-color;
+}
+
+.o_tg_left_row {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    height: var(--tg-row);
+    padding-right: 10px;
+    overflow: hidden;
+    border-bottom: 1px solid $gray-200;
+    white-space: nowrap;
+
+    &.o_tg_group_row {
+        background: $gray-100;
+        font-weight: 600;
+    }
+
+    &:hover .o_tg_row_actions {
+        visibility: visible;
+    }
+
+    .o_tg_caret {
+        flex: 0 0 20px;
+        width: 20px;
+        color: $gray-600;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .o_tg_group_label {
+        cursor: pointer;
+    }
+
+    .o_tg_count {
+        flex: none;
+        padding: 0 7px;
+        background: $gray-200;
+        border-radius: 10px;
+        color: $gray-700;
+        font-size: 11px;
+        font-weight: normal;
+    }
+
+    .o_tg_row_actions {
+        flex: none;
+        visibility: hidden;
+    }
+
+    .o_tg_task_name {
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &.o_tg_task_closed {
+            color: $gray-600;
+        }
+    }
+
+    .o_tg_avatars {
+        display: flex;
+        flex: none;
+        align-items: center;
+        padding-left: 10px;
+    }
+
+    .o_tg_avatar {
+        width: 20px;
+        height: 20px;
+        margin-left: -5px;
+        border: 1px solid $o-view-background-color;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .o_tg_avatar_more {
+        margin-left: 3px;
+        color: $gray-600;
+        font-size: 10px;
+    }
+}
+
+.o_tg_splitter {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    z-index: 3;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+
+    &:hover {
+        background: rgba($primary, 0.25);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Chart
+// ---------------------------------------------------------------------------
+
+.o_tg_grid {
+    position: relative;
+    flex: none;
+}
+
+.o_tg_row {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: var(--tg-row);
+    border-bottom: 1px solid $gray-200;
+
+    &.o_tg_group_row {
+        background: rgba($gray-300, 0.35);
+    }
+
+    &.o_tg_unplanned {
+        cursor: crosshair;
+
+        &:hover {
+            background: rgba($primary, 0.05);
+
+            .o_tg_plan_hint {
+                display: inline-block;
+            }
+        }
+    }
+}
+
+.o_tg_plan_hint {
+    position: sticky;
+    left: calc(var(--tg-left) + 16px);
+    display: none;
+    color: $gray-600;
+    font-size: 12px;
+    line-height: var(--tg-row);
+    pointer-events: none;
+}
+
+.o_tg_shade,
+.o_tg_line,
+.o_tg_today_line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.o_tg_shade {
+    z-index: 1;
+    background: rgba($gray-500, 0.14);
+}
+
+.o_tg_line {
+    z-index: 1;
+    width: 0;
+    border-left: 1px solid rgba($gray-500, 0.2);
+
+    &.o_tg_line_strong {
+        border-left-color: rgba($gray-500, 0.5);
+    }
+}
+
+.o_tg_today_line {
+    z-index: 3;
+    width: 0;
+    border-left: 2px solid rgba($danger, 0.75);
+}
+
+// Bar of a group: from its first task to its last one.
+.o_tg_summary {
+    position: absolute;
+    z-index: 2;
+    height: 6px;
+    margin-top: 25px;
+    overflow: hidden;
+    background: $gray-400;
+    border-radius: 3px;
+    pointer-events: none;
+
+    .o_tg_summary_progress {
+        height: 100%;
+        background: $gray-700;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Bars of the tasks
+// ---------------------------------------------------------------------------
+
+.o_tg_bar {
+    --tg-bar-color: #{$tg-bar-default};
+    --tg-bar-text: #{color-contrast($tg-bar-default)};
+
+    position: absolute;
+    z-index: 5;
+    min-width: 3px;
+    height: $tg-bar-height;
+    border-radius: 4px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    @for $index from 2 through length($o-colors) {
+        &.o_tg_color_#{$index - 1} {
+            --tg-bar-color: #{nth($o-colors, $index)};
+            --tg-bar-text: #{color-contrast(nth($o-colors, $index))};
+        }
+    }
+
+    &.o_tg_done {
+        --tg-bar-color: #{mix($success, $white, 75%)};
+        --tg-bar-text: #{color-contrast(mix($success, $white, 75%))};
+    }
+
+    &.o_tg_canceled {
+        --tg-bar-color: #{$gray-400};
+        --tg-bar-text: #{$gray-700};
+
+        .o_tg_bar_label,
+        .o_tg_bar_label_after {
+            text-decoration: line-through;
+        }
+    }
+
+    &.o_tg_overdue {
+        outline: 2px solid rgba($danger, 0.85);
+        outline-offset: 1px;
+    }
+
+    // A single date: the task is not fully planned yet.
+    &.o_tg_no_start .o_tg_bar_fill,
+    &.o_tg_no_end .o_tg_bar_fill {
+        background: repeating-linear-gradient(
+            135deg,
+            var(--tg-bar-color) 0 4px,
+            color-mix(in srgb, var(--tg-bar-color) 50%, #{$o-view-background-color}) 4px 8px
+        );
+    }
+
+    &.o_tg_dragged {
+        z-index: 12;
+        box-shadow: 0 3px 10px rgba($black, 0.3);
+        cursor: grabbing;
+    }
+
+    &:hover .o_tg_link_handle {
+        opacity: 1;
+    }
+
+    .o_tg_bar_fill {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: var(--tg-bar-color);
+        border-radius: inherit;
+        color: var(--tg-bar-text);
+    }
+
+    .o_tg_bar_progress {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba($black, 0.22);
+    }
+
+    .o_tg_bar_label {
+        position: relative;
+        padding: 0 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .o_tg_bar_label_after {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        margin-left: 22px;
+        color: $gray-700;
+        font-size: 12px;
+        line-height: $tg-bar-height;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+
+    .o_tg_resize_start,
+    .o_tg_resize_end {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        // libsass cannot compare the two units: the comparison is left to the browser.
+        width: unquote("min(7px, 25%)");
+        cursor: ew-resize;
+    }
+
+    .o_tg_resize_start {
+        left: 0;
+    }
+
+    .o_tg_resize_end {
+        right: 0;
+    }
+
+    // Start of a dependency: dragged to the task that has to wait.
+    .o_tg_link_handle {
+        position: absolute;
+        top: 50%;
+        left: 100%;
+        width: 13px;
+        height: 13px;
+        margin: -6.5px 0 0 4px;
+        background: $o-view-background-color;
+        border: 3px solid var(--tg-bar-color);
+        border-radius: 50%;
+        cursor: crosshair;
+        opacity: 0;
+        transition: opacity 0.1s;
+    }
+
+    .o_tg_drag_label {
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        margin-bottom: 5px;
+        padding: 1px 7px;
+        background: $gray-900;
+        border-radius: 3px;
+        color: $white;
+        font-size: 11px;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+}
+
+// Only the bar that is dragged reacts to the pointer, except when a
+// dependency is drawn: its target is the bar under the pointer.
+.o_tg_busy:not(.o_tg_linking) .o_tg_bar:not(.o_tg_dragged) {
+    pointer-events: none;
+}
+
+.o_tg_linking {
+    .o_tg_bar:hover {
+        outline: 2px solid $info;
+        outline-offset: 1px;
+    }
+
+    .o_tg_row[data-task-id]:hover,
+    .o_tg_left_row[data-task-id]:hover {
+        background: rgba($info, 0.12);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Dependencies
+// ---------------------------------------------------------------------------
+
+.o_tg_arrow {
+    position: absolute;
+    z-index: 4;
+    overflow: visible;
+    pointer-events: none;
+
+    .o_tg_arrow_line {
+        fill: none;
+        stroke: $gray-600;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+    }
+
+    .o_tg_arrow_head {
+        fill: $gray-600;
+    }
+
+    .o_tg_arrow_hit {
+        cursor: pointer;
+        fill: none;
+        pointer-events: stroke;
+        stroke: transparent;
+        stroke-width: 12;
+
+        &:hover ~ .o_tg_arrow_line {
+            stroke-width: 3;
+        }
+    }
+
+    &.o_tg_arrow_conflict {
+        .o_tg_arrow_line {
+            stroke: $danger;
+        }
+
+        .o_tg_arrow_head {
+            fill: $danger;
+        }
+    }
+
+    &.o_tg_link_line {
+        z-index: 13;
+
+        .o_tg_arrow_line {
+            stroke: $info;
+            stroke-dasharray: 5 4;
+            stroke-width: 2;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Milestones
+// ---------------------------------------------------------------------------
+
+.o_tg_milestone_planned {
+    color: $tg-milestone;
+}
+
+.o_tg_milestone_reached {
+    color: $success;
+}
+
+.o_tg_milestone_late {
+    color: $danger;
+}
+
+.o_tg_milestone_line {
+    position: absolute;
+    z-index: 2;
+    width: 0;
+    border-left: 1px dashed currentColor;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.o_tg_milestone {
+    position: absolute;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    height: 26px;
+    // The diamond (16px with its margins) is centred on the day.
+    transform: translateX(-8px);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    white-space: nowrap;
+
+    .o_tg_diamond {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        margin: 0 2px;
+        background: currentColor;
+        border: 2px solid $o-view-background-color;
+        box-shadow: 0 0 0 1px currentColor;
+        transform: rotate(45deg);
+    }
+
+    .o_tg_milestone_label {
+        margin-left: 5px;
+        padding: 0 4px;
+        background: rgba($o-view-background-color, 0.85);
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+}
+
+.o_tg_tooltip {
+    max-width: 380px;
+    font-size: 12px;
+
+    .o_tg_tooltip_overdue {
+        color: lighten($danger, 22%);
+        font-weight: 700;
+    }
+}

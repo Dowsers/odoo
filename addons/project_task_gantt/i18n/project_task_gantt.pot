@@ -1,0 +1,395 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_task_gantt
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 09:51+0000\n"
+"PO-Revision-Date: 2026-12-15 09:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "\"%(successor)s\" will no longer wait for the end of \"%(predecessor)s\"."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "%(milestone)s: %(date)s"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "%(start)s → %(end)s (%(days)s days)"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid ": refine the search to see the others."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Add a milestone"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Add a task"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Blocked by:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Change its dates:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Click or drag on this row to plan the task"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Ctrl + mouse wheel."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Dates updated."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Dates updated. Dependent tasks moved forward: %s."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Days"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Deadline: %s (no start date)"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Drag to resize the list"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Drag to the task that must wait for this one"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Fold every group"
+msgstr ""
+
+#. module: project_task_gantt
+#: model:ir.model.fields.selection,name:project_task_gantt.selection__ir_actions_act_window_view__view_mode__task_gantt
+#: model:ir.model.fields.selection,name:project_task_gantt.selection__ir_ui_view__type__task_gantt
+#: model:ir.ui.menu,name:project_task_gantt.project_task_gantt_menu
+msgid "Gantt"
+msgstr ""
+
+#. module: project_task_gantt
+#: model:ir.actions.act_window,name:project_task_gantt.project_task_gantt_action
+msgid "Gantt Chart"
+msgstr ""
+
+#. module: project_task_gantt
+#: model_terms:ir.actions.act_window,help:project_task_gantt.project_task_gantt_action
+msgid ""
+"Give your tasks a start date and a deadline to see them on the Gantt chart."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "How to use the chart"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Make a task wait for another one:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Milestone"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Milestone:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Months"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Move a task:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_controller.xml:0
+msgid "New"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_controller.js:0
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "New Task"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_model.js:0
+msgid "No"
+msgstr ""
+
+#. module: project_task_gantt
+#: model_terms:ir.actions.act_window,help:project_task_gantt.project_task_gantt_action
+msgid "No tasks found. Let's create one!"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_model.js:0
+msgid "None"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Open a task:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Overdue"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Plan a task without dates:"
+msgstr ""
+
+#. module: project_task_gantt
+#: model:ir.model.fields,help:project_task_gantt.field_project_task__planned_date_begin
+msgid ""
+"Planned start of the task. With the deadline, it gives the bar of the task "
+"in the Gantt chart."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Progress:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Remove"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Remove a dependency:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Remove the dependency"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Shift dependent tasks"
+msgstr ""
+
+#. module: project_task_gantt
+#: model:ir.model.fields,field_description:project_task_gantt.field_project_task__planned_date_begin
+msgid "Start Date"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Start: %s (no deadline)"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Tasks"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-python
+#: code:addons/project_task_gantt/models/project_task.py:0
+msgid "The start date of the task \"%(task)s\" must be before its deadline."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "The task dependencies are not enabled on the project of this task."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Today"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Undo"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Unfold every group"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "W%(week)s · %(date)s"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Weeks"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "When a task ends later, the tasks that wait for it are moved forward"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.js:0
+msgid "Year"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_model.js:0
+msgid "Yes"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Zoom"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "Zoom:"
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "click on its arrow."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "click on its bar or on its name."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "click or drag on its row."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "drag its bar."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid ""
+"drag the circle at the end of the first bar to the task that must wait."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "drag the diamond to change its date, click to open it."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "drag the left or the right end of the bar."
+msgstr ""
+
+#. module: project_task_gantt
+#. odoo-javascript
+#: code:addons/project_task_gantt/static/src/gantt/gantt_renderer.xml:0
+msgid "tasks are shown out of"
+msgstr ""

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="project_task_gantt.Controller">
+        <div t-att-class="props.className" t-ref="root">
+            <Layout display="props.display">
+                <t t-set-slot="control-panel-create-button">
+                    <button type="button" class="btn btn-primary o_tg_button_new" t-on-click="onCreate">New</button>
+                </t>
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-set-slot="layout-actions">
+                    <SearchBar toggler="searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="searchBarToggler.component" t-props="searchBarToggler.props"/>
+                </t>
+                <t t-if="model.isReady">
+                    <ActionHelper t-if="!model.hasData()" noContentHelp="props.info.noContentHelp"/>
+                    <t t-else="" t-component="props.Renderer"
+                       model="model" ui="ui" viewState="viewState"
+                       context="props.context" savePreferences.bind="savePreferences"/>
+                </t>
+            </Layout>
+        </div>
+    </t>
+
+</templates>
