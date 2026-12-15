@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="project_requirement_map.Renderer">
+        <div class="o_rm_renderer"
+             t-att-class="{ o_rm_busy: (state.drag and state.drag.isActive) or state.link, o_rm_linking: state.link, o_rm_level_teams: !showProjects }">
+            <div class="o_rm_toolbar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom d-print-none">
+                <div class="btn-group" role="toolbar" aria-label="Level">
+                    <button t-foreach="levels" t-as="level" t-key="level.key" type="button"
+                            class="btn btn-secondary o_rm_button_level"
+                            t-att-class="{ active: ui.level === level.key }"
+                            t-att-data-level="level.key"
+                            t-on-click="() => this.setLevel(level.key)"
+                            t-esc="level.label"/>
+                </div>
+                <span class="text-muted ms-2">Bubble size:</span>
+                <div class="btn-group" role="toolbar" aria-label="Bubble size">
+                    <button t-foreach="sizes" t-as="size" t-key="size.key" type="button"
+                            class="btn btn-secondary o_rm_button_size"
+                            t-att-class="{ active: ui.size === size.key }"
+                            t-att-data-size="size.key"
+                            t-on-click="() => this.setSize(size.key)"
+                            t-esc="size.label"/>
+                </div>
+                <div class="form-check form-switch ms-2 mb-0 o_rm_done"
+                     data-tooltip="Also show the requirements that are satisfied">
+                    <input type="checkbox" class="form-check-input" id="o_rm_done_input"
+                           t-att-checked="ui.showDone" t-on-change="toggleDone"/>
+                    <label class="form-check-label" for="o_rm_done_input">Satisfied requirements</label>
+                </div>
+                <div class="btn-group ms-2" role="toolbar" aria-label="Zoom">
+                    <button type="button" class="btn btn-secondary o_rm_button_zoom_out"
+                            data-tooltip="Zoom out" aria-label="Zoom out" t-on-click="zoomOut">
+                        <i class="fa fa-search-minus"/>
+                    </button>
+                    <button type="button" class="btn btn-secondary o_rm_button_zoom_in"
+                            data-tooltip="Zoom in" aria-label="Zoom in" t-on-click="zoomIn">
+                        <i class="fa fa-search-plus"/>
+                    </button>
+                    <button type="button" class="btn btn-secondary o_rm_button_fit"
+                            data-tooltip="Show the whole map" aria-label="Show the whole map" t-on-click="resetView">
+                        <i class="fa fa-arrows-alt"/>
+                    </button>
+                </div>
+                <span class="o_rm_help ms-auto text-muted" data-tooltip-template="project_requirement_map.Help" data-tooltip-position="bottom">
+                    <i class="fa fa-question-circle-o me-1"/>How to use the map
+                </span>
+            </div>
+            <div t-if="data.truncated" class="o_rm_truncated alert alert-warning mb-0 rounded-0 border-0 py-1 px-3">
+                <i class="fa fa-exclamation-triangle me-1"/>
+                <t t-esc="data.projects.length"/> projects are shown out of <t t-esc="data.count"/>: refine the search to see the others.
+            </div>
+            <div class="o_rm_body">
+                <div class="o_rm_viewport" t-ref="viewport" t-on-pointerdown="onViewportPointerDown">
+                    <div class="o_rm_canvas" t-ref="canvas" t-att-style="canvasStyle">
+
+                        <!-- Teams -->
+                        <div t-foreach="map.teams" t-as="team" t-key="team.key"
+                             class="o_rm_team" t-attf-class="o_rm_color_{{team.color}}"
+                             t-att-class="{
+                                o_rm_no_team: !team.id,
+                                o_rm_empty: !team.count,
+                                o_rm_dimmed: isDimmed(team.key),
+                                o_rm_selected: selection and selection.team === team,
+                                o_rm_drop_target: dropTeamKey === team.key,
+                             }"
+                             t-att-style="team.style"
+                             t-att-data-team-key="team.key">
+                            <div t-if="showProjects" class="o_rm_team_label">
+                                <span class="o_rm_team_name" t-esc="team.name"/>
+                                <span class="o_rm_team_count" t-esc="team.count"/>
+                            </div>
+                            <div t-if="showProjects and !team.count and data.canEditProjects" class="o_rm_team_hint">Drop a project here</div>
+                            <div t-if="!showProjects" class="o_rm_team_summary">
+                                <div class="o_rm_team_name" t-esc="team.name"/>
+                                <div t-foreach="team.summary" t-as="line" t-key="line_index" class="o_rm_team_line" t-esc="line"/>
+                            </div>
+                        </div>
+
+                        <!-- Arrows: from the project that needs something to the project that must provide it -->
+                        <svg class="o_rm_arrows" t-att-width="map.width" t-att-height="map.height">
+                            <g t-foreach="map.arrows" t-as="arrow" t-key="arrow.key"
+                               class="o_rm_arrow" t-attf-class="o_rm_state_{{arrow.state}}"
+                               t-att-class="{ o_rm_dimmed: isDimmed(arrow.key) }"
+                               t-att-data-arrow-key="arrow.key">
+                                <path class="o_rm_arrow_line" t-att-d="arrow.path" t-att-stroke-width="arrow.width"/>
+                                <path class="o_rm_arrow_head" t-att-d="arrow.head"/>
+                                <path class="o_rm_arrow_hit" t-att-d="arrow.path"
+                                      t-on-pointerdown.stop="() => {}"
+                                      t-on-click="() => this.onArrowClick(arrow)"/>
+                            </g>
+                            <g t-if="linkLine" class="o_rm_link_line">
+                                <path class="o_rm_arrow_line" t-att-d="linkLine.path"/>
+                                <path class="o_rm_arrow_head" t-att-d="linkLine.head"/>
+                            </g>
+                        </svg>
+
+                        <!-- Projects -->
+                        <div t-foreach="map.bubbles" t-as="bubble" t-key="bubble.key"
+                             class="o_rm_project" t-attf-class="o_rm_color_{{bubble.team.color}}"
+                             t-att-class="{
+                                o_rm_small: bubble.r &lt; 44,
+                                o_rm_dimmed: isDimmed(bubble.key),
+                                o_rm_selected: selection and selection.bubble === bubble,
+                                o_rm_dragged: state.drag and state.drag.isActive and state.drag.projectId === bubble.id,
+                                o_rm_link_source: state.link and state.link.sourceId === bubble.id,
+                                o_rm_link_target: state.link and state.link.targetId === bubble.id,
+                             }"
+                             t-att-style="getBubbleStyle(bubble)"
+                             t-att-data-project-id="bubble.id"
+                             t-att-data-team-key="bubble.team.key"
+                             t-att-data-tooltip-template="state.drag or state.link ? undefined : 'project_requirement_map.ProjectTooltip'"
+                             t-att-data-tooltip-info="bubble.tooltip"
+                             data-tooltip-delay="600"
+                             t-on-pointerdown="(ev) => this.onBubblePointerDown(ev, bubble)">
+                            <div class="o_rm_project_name" t-esc="bubble.name"/>
+                            <div class="o_rm_project_value"><i class="fa fa-check-square-o me-1"/><t t-esc="bubble.value"/></div>
+                            <span t-if="data.canEditRequirements" class="o_rm_link_handle"
+                                  t-on-pointerdown="(ev) => this.onLinkPointerDown(ev, bubble)"/>
+                        </div>
+
+                        <!-- Labels of the arrows -->
+                        <div t-foreach="map.arrows" t-as="arrow" t-key="arrow.key"
+                             class="o_rm_arrow_label" t-attf-class="o_rm_state_{{arrow.state}}"
+                             t-att-class="{ o_rm_dimmed: isDimmed(arrow.key), o_rm_selected: selection and selection.arrow === arrow }"
+                             t-attf-style="left:{{arrow.x}}px;top:{{arrow.y}}px;"
+                             t-att-data-arrow-key="arrow.key"
+                             data-tooltip-template="project_requirement_map.ArrowTooltip"
+                             t-att-data-tooltip-info="arrow.tooltip"
+                             t-on-pointerdown.stop="() => {}"
+                             t-on-click="() => this.onArrowClick(arrow)"
+                             t-esc="arrow.label"/>
+                    </div>
+
+                    <div class="o_rm_legend d-print-none">
+                        <span class="o_rm_legend_item o_rm_state_todo"><span class="o_rm_legend_line"/>To Do</span>
+                        <span class="o_rm_legend_item o_rm_state_in_progress"><span class="o_rm_legend_line"/>In Progress</span>
+                        <span t-if="ui.showDone" class="o_rm_legend_item o_rm_state_done"><span class="o_rm_legend_line"/>Satisfied</span>
+                        <span class="o_rm_legend_item text-muted"><i class="fa fa-long-arrow-right me-1"/>points to the project that must answer</span>
+                    </div>
+                </div>
+
+                <!-- What is selected, and its requirements -->
+                <div t-if="panel" class="o_rm_panel border-start" t-att-data-panel-type="panel.type">
+                    <div class="o_rm_panel_header border-bottom">
+                        <div class="d-flex align-items-start gap-2">
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="o_rm_panel_title" t-esc="panel.title"/>
+                                <div class="o_rm_panel_subtitle text-muted" t-esc="panel.subtitle"/>
+                                <div t-if="panel.tasks" class="text-muted" t-esc="panel.tasks"/>
+                            </div>
+                            <button type="button" class="btn-close o_rm_panel_close" aria-label="Close"
+                                    t-on-click="() => this.select(null)"/>
+                        </div>
+                        <div t-if="panel.project" class="d-flex flex-wrap gap-2 mt-2">
+                            <button type="button" class="btn btn-secondary btn-sm o_rm_panel_tasks"
+                                    t-on-click="() => this.openTasks(panel.project)">Tasks</button>
+                            <button type="button" class="btn btn-secondary btn-sm o_rm_panel_project"
+                                    t-on-click="() => this.openProject(panel.project)">Project</button>
+                            <button t-if="data.canEditRequirements" type="button" class="btn btn-primary btn-sm o_rm_panel_new"
+                                    t-on-click="() => this.openRequirement(null, { default_project_id: panel.project.id })">New Requirement</button>
+                        </div>
+                    </div>
+                    <div class="o_rm_panel_body">
+                        <div t-foreach="panel.sections" t-as="section" t-key="section_index" class="o_rm_panel_section">
+                            <div class="o_rm_panel_section_title">
+                                <t t-esc="section.title"/>
+                                <span class="badge rounded-pill text-bg-light ms-1" t-esc="section.items.length"/>
+                            </div>
+                            <div t-if="!section.items.length" class="o_rm_panel_empty text-muted" t-esc="section.empty"/>
+                            <div t-foreach="section.items" t-as="item" t-key="item.id"
+                                 class="o_rm_panel_item" t-attf-class="o_rm_state_{{item.state}}"
+                                 t-att-data-requirement-id="item.id"
+                                 t-on-click="() => this.openRequirement(item)">
+                                <div class="o_rm_panel_item_name" t-esc="item.name"/>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="o_rm_panel_item_line text-muted flex-grow-1 text-truncate" t-esc="item.line"/>
+                                    <span t-if="item.tasks" class="text-muted text-nowrap" data-tooltip="Closed tasks">
+                                        <i class="fa fa-check me-1"/><t t-esc="item.tasks"/>
+                                    </span>
+                                    <span class="o_rm_state_badge text-nowrap" t-esc="item.stateLabel"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="project_requirement_map.Help">
+        <div class="o_rm_tooltip">
+            <div><b>Read the map:</b> an arrow goes from the project that needs something to the project that must provide it.</div>
+            <div><b>Add a requirement:</b> drag the dot on the edge of a project to another project.</div>
+            <div><b>Open a requirement:</b> click on its arrow or on its label.</div>
+            <div><b>Change the team of a project:</b> drag its bubble into another team.</div>
+            <div><b>See the requirements of a project or of a team:</b> click on it.</div>
+            <div><b>Move the map:</b> drag the background.</div>
+            <div><b>Zoom:</b> mouse wheel.</div>
+        </div>
+    </t>
+
+    <t t-name="project_requirement_map.ProjectTooltip">
+        <div class="o_rm_tooltip">
+            <div class="fw-bolder" t-esc="name"/>
+            <div t-if="team" class="opacity-75" t-esc="team"/>
+            <div class="mt-1"><i class="fa fa-fw fa-check-square-o me-1"/>Open tasks: <t t-esc="openTasks"/> out of <t t-esc="tasks"/></div>
+            <div t-if="manager"><i class="fa fa-fw fa-user-o me-1"/><t t-esc="manager"/></div>
+        </div>
+    </t>
+
+    <t t-name="project_requirement_map.ArrowTooltip">
+        <div class="o_rm_tooltip">
+            <div><b t-esc="from"/> needs from <b t-esc="to"/>:</div>
+            <div t-foreach="requirements" t-as="requirement" t-key="requirement_index">
+                • <t t-esc="requirement.name"/> <span class="opacity-75">(<t t-esc="requirement.state"/>)</span>
+            </div>
+        </div>
+    </t>
+
+</templates>

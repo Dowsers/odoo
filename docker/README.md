@@ -350,6 +350,33 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
     `docker compose exec odoo odoo module install project_task_gantt`, puis `scripts/run_prod.sh restart`.
   - Tests : `--test-tags /project_task_gantt`. Le parcours dans le navigateur (`tests/test_task_gantt_tour.py`)
     demande Chromium et `python3-websocket`, absents de l'image de production ; sans eux Odoo le saute sans erreur.
+- `project_requirement_map` 19.0.1.0.0 : carte des besoins entre projets et équipes, sans axe de temps. Menu
+  Projet > Besoins > Carte des besoins, et une icône de plus dans le sélecteur de vues de l'écran Projets. Une grande
+  bulle par équipe (un département), y compris les équipes vides, et une zone « Sans équipe » ; à l'intérieur, une
+  bulle par projet, dont la taille suit le nombre de tâches ouvertes (ou de toutes les tâches). Une flèche part du
+  projet qui exprime un besoin et pointe vers le projet qui doit y répondre ; plusieurs besoins entre les deux mêmes
+  projets donnent une seule flèche, plus épaisse, avec leur nombre. Une flèche se tire à la souris depuis la poignée
+  d'une bulle (la fiche du nouveau besoin s'ouvre, pré-remplie), un projet change d'équipe en glissant sa bulle (avec
+  un bouton « Annuler »), un clic sur une bulle, une équipe ou une flèche met ses besoins en valeur et les liste à
+  droite. Le niveau « Équipes » replie les projets et cumule les flèches d'équipe à équipe. Les bulles se rangent
+  toutes seules ; la molette zoome, glisser le fond déplace la carte.
+  - Nouveau champ des projets : « Équipe » (`department_id`, un département du module Employés), vide à
+    l'installation : tous les projets commencent dans « Sans équipe ». Le champ est aussi dans le formulaire, la liste
+    et la recherche des projets.
+  - Nouveau modèle `project.requirement`, la fiche « besoin » : intitulé, description, projet demandeur, projet
+    sollicité (différent du premier), état (À traiter, En cours, Satisfait) et tâches qui y répondent. Menu
+    Projet > Besoins > Tous les besoins (liste, kanban par état). Une tâche affiche les besoins auxquels elle répond.
+  - Droits : tout utilisateur du module Projet crée, modifie et supprime des besoins ; un besoin n'est visible que
+    si ses deux projets le sont. Changer l'équipe d'un projet revient à modifier le projet : Odoo le réserve aux
+    administrateurs du module Projet, les autres voient la carte sans pouvoir déplacer les bulles.
+  - Le module n'écrit rien dans les enregistrements du module `project` : la carte est rattachée aux actions par ses
+    propres lignes `ir.actions.act_window.view`. L'action de l'écran Projets n'en avait aucune : le module y pose
+    aussi une ligne kanban et une ligne liste, avant la sienne, pour que l'écran s'ouvre toujours sur le kanban.
+  - Désinstaller le module supprime le champ « Équipe » et toutes les fiches de besoins.
+  - Première installation, après `git pull` et `scripts/run_prod.sh` :
+    `docker compose exec odoo odoo module install project_requirement_map`, puis `scripts/run_prod.sh restart`.
+  - Tests : `--test-tags /project_requirement_map`. Le parcours dans le navigateur
+    (`tests/test_requirement_map_tour.py`) demande Chromium, comme celui du Gantt.
 - Une règle d'accès globale (sans groupe) s'applique à tous les utilisateurs, administrateurs et responsables
   compris ; Odoo n'y ajoute les règles des groupes de l'utilisateur que par un OU, qui ne peut pas l'élargir. Pour
   qu'un groupe voie plus que les autres, la restriction doit être une règle de groupe, rattachée à `base.group_user`,

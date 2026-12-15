@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_requirement_user,project.requirement.user,model_project_requirement,base.group_user,1,0,0,0
+access_project_requirement_project_user,project.requirement.project.user,model_project_requirement,project.group_project_user,1,1,1,1
+access_project_requirement_project_manager,project.requirement.project.manager,model_project_requirement,project.group_project_manager,1,1,1,1
