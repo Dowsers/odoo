@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The requirement map: a view of the projects -->
+    <record id="project_project_view_requirement_map" model="ir.ui.view">
+        <field name="name">project.project.view.requirement_map</field>
+        <field name="model">project.project</field>
+        <field name="type">requirement_map</field>
+        <field name="arch" type="xml">
+            <requirement_map/>
+        </field>
+    </record>
+
+    <!-- The team of the project, and its requirements -->
+    <record id="edit_project" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.requirement_map</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_requirements" icon="fa-share-alt"
+                        invisible="is_template">
+                    <field name="requirement_count" widget="statinfo" string="Requirements"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='user_id']" position="after">
+                <field name="department_id" options="{'no_create': True}" invisible="is_template"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project" model="ir.ui.view">
+        <field name="name">project.project.list.inherit.requirement_map</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="department_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_project_project_filter" model="ir.ui.view">
+        <field name="name">project.project.select.inherit.requirement_map</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="department_id"/>
+            </field>
+            <filter name="Manager" position="after">
+                <filter string="Team" name="groupby_department" context="{'group_by': 'department_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- The map in the view switcher of the projects. Records of this module:
+         nothing of the project module is rewritten.
+         The first action has no view line of its own, and the first line given
+         to an action becomes its first view: the kanban and the list get their
+         line too, unchanged, so that the map comes after them. -->
+    <record id="project_requirement_map_action_view_projects_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="10"/>
+        <field name="view_mode">kanban</field>
+        <field name="act_window_id" ref="project.open_view_project_all"/>
+        <field name="view_id" ref="project.view_project_kanban"/>
+    </record>
+
+    <record id="project_requirement_map_action_view_projects_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="20"/>
+        <field name="view_mode">list</field>
+        <field name="act_window_id" ref="project.open_view_project_all"/>
+    </record>
+
+    <record id="project_requirement_map_action_view_projects" model="ir.actions.act_window.view">
+        <field name="sequence" eval="50"/>
+        <field name="view_mode">requirement_map</field>
+        <field name="act_window_id" ref="project.open_view_project_all"/>
+        <field name="view_id" ref="project_project_view_requirement_map"/>
+    </record>
+
+    <record id="project_requirement_map_action_view_projects_group_stage" model="ir.actions.act_window.view">
+        <field name="sequence" eval="50"/>
+        <field name="view_mode">requirement_map</field>
+        <field name="act_window_id" ref="project.open_view_project_all_group_stage"/>
+        <field name="view_id" ref="project_project_view_requirement_map"/>
+    </record>
+
+    <!-- The map on its own -->
+    <record id="project_requirement_map_action" model="ir.actions.act_window">
+        <field name="name">Requirement Map</field>
+        <field name="res_model">project.project</field>
+        <field name="path">project-requirement-map</field>
+        <field name="view_mode">requirement_map,form</field>
+        <field name="domain">[('is_template', '=', False)]</field>
+        <field name="search_view_id" ref="project.view_project_project_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No projects found.
+            </p>
+            <p>
+                The requirement map shows what the projects and the teams need from each other.
+            </p>
+        </field>
+    </record>
+
+</odoo>

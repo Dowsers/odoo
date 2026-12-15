@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="project_requirement_menu_root" name="Requirements" parent="project.menu_main_pm" sequence="4">
+        <menuitem id="project_requirement_menu_map" name="Requirement Map" action="project_requirement_map_action" sequence="1"/>
+        <menuitem id="project_requirement_menu_all" name="All Requirements" action="project_requirement_action" sequence="2"/>
+    </menuitem>
+
+</odoo>
