@@ -11,6 +11,8 @@ export const TEAM_EMPTY_RADIUS = 58;
 export const TEAM_MIN_RADIUS = 64;
 export const TEAM_MAX_RADIUS = 130;
 export const TEAM_GAP = 60;
+// Least room between two teams that an administrator has placed by hand.
+export const TEAM_ARRANGED_GAP = 16;
 export const MAP_MARGIN = 40;
 // Screens are wider than high: the teams spread to the sides, as much as it
 // takes for the map to fill a screen of this width for a height of 1.
@@ -18,6 +20,8 @@ const TARGET_ASPECT = 2;
 const TEAM_STRETCHES = [1, 1.4, 1.8, 2.3, 2.9, 3.6];
 const SPIRAL_ANGLE = 0.2;
 const SPIRAL_PITCH = 3;
+// Teams placed by hand that overlap are moved apart all together, up to this many times their distances.
+const MAX_SPREAD = 3;
 
 function round(value) {
     return Math.round(value * 10) / 10;
@@ -101,10 +105,16 @@ export function enclose(circles) {
  *      the biggest teams go in the middle, those with `isLast` on the outside
  * @param {Object} options
  * @param {boolean} options.showProjects false: one bubble per team only
- * @returns {{ width: number, height: number }} size of the map; `x`, `y` and
- *      `r` are set on every team and project
+ * @param {Object} [options.positions] `{ team key: [x, y] }`: where an
+ *      administrator has put the teams. The teams that are not in it are
+ *      placed next to the others; without any, the map places every team.
+ * @param {boolean} [options.exact] the positions are taken as they are, even
+ *      if teams overlap (while they are being arranged)
+ * @returns {{ left: number, top: number, width: number, height: number }}
+ *      the rectangle the map takes; `x`, `y` and `r` are set on every team
+ *      and project
  */
-export function placeTeams(teams, { showProjects }) {
+export function placeTeams(teams, { showProjects, positions = null, exact = false }) {
     const projects = teams.flatMap((team) => team.projects);
     if (showProjects) {
         const maxValue = Math.max(1, ...projects.map((project) => project.value));
@@ -131,6 +141,20 @@ export function placeTeams(teams, { showProjects }) {
     const sorted = [...teams].sort(
         (a, b) => Boolean(a.isLast) - Boolean(b.isLast) || b.r - a.r || order.get(a) - order.get(b)
     );
+    const arranged = sorted.filter((team) => isPosition(positions && positions[team.key]));
+    if (arranged.length) {
+        for (const team of arranged) {
+            [team.x, team.y] = positions[team.key];
+        }
+        if (!exact) {
+            spreadCircles(arranged, TEAM_ARRANGED_GAP);
+        }
+        placeBeside(
+            arranged,
+            sorted.filter((team) => !arranged.includes(team))
+        );
+        return finishTeams(teams, boundingBox(teams));
+    }
     // The spiral is stretched in several ways: the one that fills the screen best is kept.
     let best = null;
     for (const stretch of TEAM_STRETCHES) {
@@ -146,11 +170,23 @@ export function placeTeams(teams, { showProjects }) {
         team.x = best.circles[index].x;
         team.y = best.circles[index].y;
     });
-    const { left, top, right, bottom } = best.box;
     // Every coordinate becomes positive, with a margin around the map.
     for (const team of teams) {
-        team.x = round(team.x - left + MAP_MARGIN);
-        team.y = round(team.y - top + MAP_MARGIN);
+        team.x += MAP_MARGIN - best.box.left;
+        team.y += MAP_MARGIN - best.box.top;
+    }
+    return finishTeams(teams, boundingBox(teams));
+}
+
+function isPosition(position) {
+    return Array.isArray(position) && position.length === 2 && position.every(Number.isFinite);
+}
+
+/** Rounds the teams, puts their projects around their centre, and gives the rectangle of the map. */
+function finishTeams(teams, box) {
+    for (const team of teams) {
+        team.x = round(team.x);
+        team.y = round(team.y);
         team.r = round(team.r);
         for (const project of team.projects) {
             project.x = round(project.x + team.x);
@@ -159,9 +195,120 @@ export function placeTeams(teams, { showProjects }) {
         }
     }
     return {
-        width: Math.ceil(right - left + 2 * MAP_MARGIN),
-        height: Math.ceil(bottom - top + 2 * MAP_MARGIN),
+        left: Math.round(box.left - MAP_MARGIN),
+        top: Math.round(box.top - MAP_MARGIN),
+        width: Math.ceil(box.right - box.left + 2 * MAP_MARGIN),
+        height: Math.ceil(box.bottom - box.top + 2 * MAP_MARGIN),
     };
+}
+
+/**
+ * Moves circles apart until no two of them are closer than `gap`. They first
+ * move all together, away from their middle: the picture they make keeps its
+ * shape. If that is not enough (two circles at the same place), the circles
+ * that still overlap push each other.
+ *
+ * @param {{x: number, y: number, r: number}[]} circles
+ * @param {number} gap
+ */
+export function spreadCircles(circles, gap) {
+    let scale = 1;
+    for (let i = 0; i < circles.length; i++) {
+        for (let j = i + 1; j < circles.length; j++) {
+            const distance = Math.hypot(circles[i].x - circles[j].x, circles[i].y - circles[j].y);
+            if (distance > 1) {
+                scale = Math.max(scale, (circles[i].r + circles[j].r + gap) / distance);
+            }
+        }
+    }
+    scale = Math.min(scale, MAX_SPREAD);
+    if (scale > 1) {
+        let x = 0;
+        let y = 0;
+        for (const circle of circles) {
+            x += circle.x / circles.length;
+            y += circle.y / circles.length;
+        }
+        for (const circle of circles) {
+            circle.x = x + (circle.x - x) * scale;
+            circle.y = y + (circle.y - y) * scale;
+        }
+    }
+    for (let iteration = 0; iteration < 80; iteration++) {
+        let hasMoved = false;
+        for (let i = 0; i < circles.length; i++) {
+            for (let j = i + 1; j < circles.length; j++) {
+                const a = circles[i];
+                const b = circles[j];
+                let dx = b.x - a.x;
+                let dy = b.y - a.y;
+                let distance = Math.hypot(dx, dy);
+                const missing = a.r + b.r + gap - distance;
+                if (missing <= 0.05) {
+                    continue;
+                }
+                if (distance < 0.01) {
+                    // Same place: the second one goes to the right.
+                    dx = 1;
+                    dy = 0;
+                    distance = 1;
+                }
+                a.x -= (dx / distance) * (missing / 2);
+                a.y -= (dy / distance) * (missing / 2);
+                b.x += (dx / distance) * (missing / 2);
+                b.y += (dy / distance) * (missing / 2);
+                hasMoved = true;
+            }
+        }
+        if (!hasMoved) {
+            break;
+        }
+    }
+}
+
+/**
+ * Moves one circle out of the others, as little as possible: what happens to
+ * a team that is dropped on another one.
+ */
+export function moveOut(circle, others, gap) {
+    for (let iteration = 0; iteration < 40; iteration++) {
+        let hasMoved = false;
+        for (const other of others) {
+            let dx = circle.x - other.x;
+            let dy = circle.y - other.y;
+            let distance = Math.hypot(dx, dy);
+            const needed = circle.r + other.r + gap;
+            if (distance >= needed - 0.05) {
+                continue;
+            }
+            if (distance < 0.01) {
+                dx = 1;
+                dy = 0;
+                distance = 1;
+            }
+            circle.x = other.x + (dx / distance) * needed;
+            circle.y = other.y + (dy / distance) * needed;
+            hasMoved = true;
+        }
+        if (!hasMoved) {
+            break;
+        }
+    }
+}
+
+/** The teams that have no place yet go in a column, to the right of the others. */
+function placeBeside(arranged, others) {
+    if (!others.length) {
+        return;
+    }
+    const box = boundingBox(arranged);
+    const x = box.right + TEAM_GAP + Math.max(...others.map((team) => team.r));
+    let y = box.top;
+    for (const team of others) {
+        team.x = x;
+        team.y = y + team.r;
+        y += 2 * team.r + TEAM_GAP / 2;
+    }
 }
 
 function boundingBox(circles) {
@@ -226,13 +373,17 @@ export function curvePoint({ start, control, end }, t) {
     return { x: a * start.x + b * control.x + c * end.x, y: a * start.y + b * control.y + c * end.y };
 }
 
-// Labels keep their size on screen when the map is zoomed out: sizes are taken a little large.
-const LABEL_HALF_HEIGHT = 13;
+// Half the height of a label or of the name of a team, on the screen. Both
+// keep their size on the screen when the map is zoomed out: on the map, they
+// are `scale` times bigger.
+const LABEL_HALF_HEIGHT = 10.5;
+const LABEL_SCALE = 1.25;
 const LABEL_CLEARANCE = 10;
 const LABEL_POSITIONS = [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78];
 const LABEL_OFFSETS = [0, 20, -20, 36, -36, 54, -54];
-// Labels are flat: stacking two of them takes less room than putting them side by side.
-const LABEL_SHIFTS = [0, 2 * LABEL_HALF_HEIGHT, -2 * LABEL_HALF_HEIGHT];
+// Labels are flat: stacking two of them takes less room than putting them side
+// by side. Shifts in heights of a label.
+const LABEL_SHIFTS = [0, 1, -1];
 
 /**
  * Chooses where the label of each arrow goes: on its arrow or right next to
@@ -242,12 +393,13 @@ const LABEL_SHIFTS = [0, 2 * LABEL_HALF_HEIGHT, -2 * LABEL_HALF_HEIGHT];
  * @param {{ curve: Object, label: string }[]} arrows
  * @param {{x: number, y: number, r: number}[]} bubbles
  */
-export function placeLabels(arrows, bubbles) {
+export function placeLabels(arrows, bubbles, scale = LABEL_SCALE) {
     const placed = [];
+    const halfHeight = LABEL_HALF_HEIGHT * scale;
     for (const arrow of arrows) {
-        const halfWidth = Math.min(6 + arrow.label.length * 3.8, 128);
+        const halfWidth = Math.min(5 + arrow.label.length * 3.05, 103) * scale;
         // A label is about as wide as three circles side by side.
-        const spots = [-halfWidth + LABEL_HALF_HEIGHT, 0, halfWidth - LABEL_HALF_HEIGHT];
+        const spots = [-halfWidth + halfHeight, 0, halfWidth - halfHeight];
         const { start, end } = arrow.curve;
         const length = Math.hypot(end.x - start.x, end.y - start.y) || 1;
         const normal = { x: -(end.y - start.y) / length, y: (end.x - start.x) / length };
@@ -257,23 +409,23 @@ export function placeLabels(arrows, bubbles) {
             for (const offset of LABEL_OFFSETS) {
                 for (const shift of LABEL_SHIFTS) {
                     const x = onCurve.x + normal.x * offset;
-                    const y = onCurve.y + normal.y * offset + shift;
+                    const y = onCurve.y + normal.y * offset + shift * 2 * halfHeight;
                     let room = Infinity;
                     for (const spot of spots) {
                         for (const bubble of bubbles) {
-                            room = Math.min(room, Math.hypot(bubble.x - (x + spot), bubble.y - y) - bubble.r - LABEL_HALF_HEIGHT);
+                            room = Math.min(room, Math.hypot(bubble.x - (x + spot), bubble.y - y) - bubble.r - halfHeight);
                         }
                     }
                     for (const other of placed) {
                         const overlapX = halfWidth + other.halfWidth - Math.abs(other.x - x);
-                        const overlapY = 2 * LABEL_HALF_HEIGHT - Math.abs(other.y - y);
+                        const overlapY = 2 * halfHeight - Math.abs(other.y - y);
                         if (overlapX > 0 && overlapY > 0) {
                             // Two labels on top of each other cannot be read: worse than the edge of a bubble.
                             room = Math.min(room, -3 * Math.min(overlapX, overlapY));
                         }
                     }
                     // Enough room is enough: then the nearest to the middle of the arrow wins.
-                    const distance = Math.abs(offset) + Math.abs(shift);
+                    const distance = Math.abs(offset) + Math.abs(shift) * 2 * halfHeight;
                     const score = Math.min(room, LABEL_CLEARANCE) - distance * 0.12 - Math.abs(position - 0.5) * 12;
                     if (!best || score > best.score) {
                         best = { score, x, y };
@@ -285,6 +437,28 @@ export function placeLabels(arrows, bubbles) {
         arrow.y = round(best.y);
         placed.push({ x: best.x, y: best.y, halfWidth });
     }
+}
+
+/**
+ * The names of the teams, written on top of their circle, as small circles:
+ * given to `placeLabels` with the bubbles, they keep the labels of the arrows
+ * away from the names.
+ */
+export function teamNameCircles(teams, scale = LABEL_SCALE) {
+    const circles = [];
+    const r = LABEL_HALF_HEIGHT * scale;
+    for (const team of teams) {
+        const halfWidth = Math.min(21 + team.name.length * 3.05, 114) * scale;
+        const count = Math.max(2, Math.ceil(halfWidth / r));
+        for (let index = 0; index < count; index++) {
+            circles.push({
+                x: team.x - halfWidth + r + (index * 2 * (halfWidth - r)) / (count - 1),
+                y: team.y - team.r,
+                r,
+            });
+        }
+    }
+    return circles;
 }
 
 /** A straight arrow from the edge of a bubble to a point (arrow being drawn). */

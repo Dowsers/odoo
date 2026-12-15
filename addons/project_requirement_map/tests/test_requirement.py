@@ -4,6 +4,7 @@ from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 from odoo.addons.project_requirement_map import uninstall_hook
+from odoo.addons.project_requirement_map.models.project_project import MAP_LAYOUT_PARAMETER
 
 
 @tagged('post_install', '-at_install')
@@ -192,6 +193,9 @@ class TestRequirement(TransactionCase):
         self.assertEqual(data['requirements'][1]['state'], 'in_progress')
         self.assertTrue(data['can_edit_requirements'])
         self.assertTrue(data['can_edit_projects'])
+        self.assertEqual(
+            set(data),
+            {'departments', 'requirements', 'layout', 'can_edit_requirements', 'can_edit_projects', 'can_edit_layout'})
 
         self.assertEqual(self.Project.requirement_map_get_data([])['requirements'], [])
 
@@ -213,6 +217,88 @@ class TestRequirement(TransactionCase):
         self.assertFalse(data['can_edit_requirements'])
         self.assertFalse(data['can_edit_projects'])
         self.assertEqual(len(data['requirements']), 1)
+
+    # ------------------------------------------------------------------
+    # Layout of the map: where an administrator has put the teams
+    # ------------------------------------------------------------------
+
+    def _layout(self, user=None):
+        Project = self.Project.with_user(user) if user else self.Project
+        return Project.requirement_map_get_data([])['layout']
+
+    def test_map_layout_is_empty_by_default(self):
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, False)
+        self.assertEqual(self._layout(), {})
+        self.assertEqual(self._layout(self.project_user), {})
+
+        data = self.Project.with_user(self.project_manager).requirement_map_get_data([])
+        self.assertTrue(data['can_edit_layout'])
+        for user in (self.project_user, self.internal_user):
+            self.assertFalse(self.Project.with_user(user).requirement_map_get_data([])['can_edit_layout'])
+
+    def test_map_layout_is_saved_for_every_user(self):
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, False)
+        key_1, key_2 = 'd%s' % self.team_1.id, 'd%s' % self.team_2.id
+        Project = self.Project.with_user(self.project_manager)
+
+        saved = Project.requirement_map_save_layout({key_1: [120.4, -35.6], 'none': [900, 40]})
+        self.assertEqual(saved, {key_1: [120, -36], 'none': [900, 40]})
+        # Every user gets it, whatever their rights.
+        for user in (self.project_manager, self.project_user, self.internal_user):
+            self.assertEqual(self._layout(user), saved)
+
+        # The teams that were not on the screen keep their place.
+        saved = Project.requirement_map_save_layout({key_2: [400, 300], 'none': [950, 60]})
+        self.assertEqual(saved, {key_1: [120, -36], key_2: [400, 300], 'none': [950, 60]})
+
+        # A team that no longer exists is forgotten at the next change.
+        self.project_b.department_id = False
+        self.team_2.unlink()
+        saved = Project.requirement_map_save_layout({key_1: [100, 0]})
+        self.assertEqual(saved, {key_1: [100, 0], 'none': [950, 60]})
+        self.assertEqual(self._layout(self.project_user), saved)
+
+        # Nothing: the map places the teams by itself again.
+        self.assertEqual(Project.requirement_map_save_layout(False), {})
+        self.assertEqual(self._layout(self.project_user), {})
+        self.assertFalse(self.env['ir.config_parameter'].get_param(MAP_LAYOUT_PARAMETER))
+
+    def test_map_layout_is_for_administrators(self):
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, False)
+        key = 'd%s' % self.team_1.id
+        for user in (self.project_user, self.internal_user):
+            with self.assertRaises(AccessError):
+                self.Project.with_user(user).requirement_map_save_layout({key: [10, 10]})
+            with self.assertRaises(AccessError):
+                self.Project.with_user(user).requirement_map_save_layout(False)
+        self.assertEqual(self._layout(), {})
+
+    def test_map_layout_must_be_valid(self):
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, False)
+        key = 'd%s' % self.team_1.id
+        Project = self.Project.with_user(self.project_manager)
+        Project.requirement_map_save_layout({key: [10, 20]})
+        for positions in (
+            [[10, 20]],
+            {'team': [10, 20]},
+            {'d0': [10, 20]},
+            {key: [10]},
+            {key: [10, 20, 30]},
+            {key: ['10', 20]},
+            {key: [True, 20]},
+            {key: [float('nan'), 20]},
+            {key: [10, 1e9]},
+            {key: {'x': 10, 'y': 20}},
+        ):
+            with self.assertRaises(ValidationError, msg=positions):
+                Project.requirement_map_save_layout(positions)
+        self.assertEqual(self._layout(), {key: [10, 20]})
+
+        # A stored value that is damaged is ignored, not an error for the users.
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, 'not json')
+        self.assertEqual(self._layout(self.project_user), {})
+        self.env['ir.config_parameter'].set_param(MAP_LAYOUT_PARAMETER, '{"%s": [1, 2], "x": [3, 4], "none": "no"}' % key)
+        self.assertEqual(self._layout(self.project_user), {key: [1, 2]})
 
     # ------------------------------------------------------------------
     # Access rights

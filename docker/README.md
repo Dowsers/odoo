@@ -350,7 +350,7 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
     `docker compose exec odoo odoo module install project_task_gantt`, puis `scripts/run_prod.sh restart`.
   - Tests : `--test-tags /project_task_gantt`. Le parcours dans le navigateur (`tests/test_task_gantt_tour.py`)
     demande Chromium et `python3-websocket`, absents de l'image de production ; sans eux Odoo le saute sans erreur.
-- `project_requirement_map` 19.0.1.0.0 : carte des besoins entre projets et équipes, sans axe de temps. Menu
+- `project_requirement_map` 19.0.1.1.0 : carte des besoins entre projets et équipes, sans axe de temps. Menu
   Projet > Besoins > Carte des besoins, et une icône de plus dans le sélecteur de vues de l'écran Projets. Une grande
   bulle par équipe (un département), y compris les équipes vides, et une zone « Sans équipe » ; à l'intérieur, une
   bulle par projet, dont la taille suit le nombre de tâches ouvertes (ou de toutes les tâches). Une flèche part du
@@ -369,12 +369,22 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
   - Droits : tout utilisateur du module Projet crée, modifie et supprime des besoins ; un besoin n'est visible que
     si ses deux projets le sont. Changer l'équipe d'un projet revient à modifier le projet : Odoo le réserve aux
     administrateurs du module Projet, les autres voient la carte sans pouvoir déplacer les bulles.
+  - Disposition des équipes (depuis la 19.0.1.1.0) : tant que personne n'y touche, la carte range les équipes toute
+    seule. Un administrateur du module Projet peut les placer lui-même avec le bouton « Organiser » : il glisse les
+    bulles des équipes, puis « Enregistrer » fait de cette disposition celle de tous les utilisateurs, aux deux
+    niveaux (Projets et Équipes) ; « Placement automatique » puis « Enregistrer » rend la main à la carte. Les
+    projets restent rangés automatiquement dans leur équipe. Une équipe créée ensuite, sans place, se met à
+    droite des autres ; si des équipes ont grossi au point de se toucher, la carte les écarte toutes ensemble sans
+    changer le dessin. La disposition est gardée dans le paramètre système `project_requirement_map.team_layout`
+    (`{"d<id du département>": [x, y], "none": [x, y]}`), écrit par `requirement_map_save_layout`, qui refuse tout
+    autre utilisateur ; supprimer ce paramètre revient au placement automatique.
   - Le module n'écrit rien dans les enregistrements du module `project` : la carte est rattachée aux actions par ses
     propres lignes `ir.actions.act_window.view`. L'action de l'écran Projets n'en avait aucune : le module y pose
     aussi une ligne kanban et une ligne liste, avant la sienne, pour que l'écran s'ouvre toujours sur le kanban.
   - Désinstaller le module supprime le champ « Équipe » et toutes les fiches de besoins.
   - Première installation, après `git pull` et `scripts/run_prod.sh` :
     `docker compose exec odoo odoo module install project_requirement_map`, puis `scripts/run_prod.sh restart`.
+    Les versions suivantes sont des mises à jour ordinaires : `git pull` puis `scripts/run_prod.sh` suffisent.
   - Tests : `--test-tags /project_requirement_map`. Le parcours dans le navigateur
     (`tests/test_requirement_map_tour.py`) demande Chromium, comme celui du Gantt.
 - Une règle d'accès globale (sans groupe) s'applique à tous les utilisateurs, administrateurs et responsables

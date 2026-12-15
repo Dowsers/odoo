@@ -130,5 +130,35 @@ registry.category("web_tour.tours").add("project_requirement_map_tour", {
         {
             trigger: label("Map Tour Library"),
         },
+        {
+            content: "An administrator places the teams, for every user",
+            trigger: ".o_rm_button_arrange",
+            run: "click",
+        },
+        {
+            content: "Nothing to save as long as no team has moved",
+            trigger: ".o_rm_arranging .o_rm_button_arrange_save:disabled",
+        },
+        {
+            content: "Drag the team 1 to the top left corner of the map",
+            trigger: team("Map Tour Team 1"),
+            async run(helpers) {
+                await helpers.drag_and_drop(".o_rm_viewport", {
+                    position: { top: 40, left: 40 },
+                    relative: true,
+                });
+            },
+        },
+        {
+            content: "Save: this is now the map of every user",
+            trigger: ".o_rm_button_arrange_save:enabled",
+            run: "click",
+        },
+        {
+            trigger: ".o_notification:contains(every user)",
+        },
+        {
+            trigger: ".o_rm_renderer:not(.o_rm_arranging) .o_rm_button_arrange",
+        },
     ],
 });

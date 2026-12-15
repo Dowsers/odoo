@@ -29,6 +29,8 @@ class TestRequirementMapTour(HttpCase):
             'target_project_id': project_a.id,
         })
 
+        self.env['ir.config_parameter'].set_param('project_requirement_map.team_layout', False)
+
         self.start_tour(
             '/odoo/action-project_requirement_map.project_requirement_map_action',
             'project_requirement_map_tour',
@@ -46,3 +48,10 @@ class TestRequirementMapTour(HttpCase):
         self.assertEqual((created.department_id, created.target_department_id), (team_1, team_2))
         # ... and the requirement that was there was opened from its arrow and satisfied.
         self.assertEqual(existing.state, 'done')
+        # Last, the team 1 was dragged to the top left corner of the map, and
+        # the place of the two teams of the map was saved for every user.
+        layout = self.env['project.project']._requirement_map_get_layout()
+        key_1, key_2 = 'd%s' % team_1.id, 'd%s' % team_2.id
+        self.assertEqual(set(layout), {key_1, key_2})
+        self.assertLess(layout[key_1][0], layout[key_2][0])
+        self.assertLess(layout[key_1][1], layout[key_2][1])

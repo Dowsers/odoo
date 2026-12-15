@@ -70,11 +70,25 @@ export class RequirementMapModel extends Model {
                 taskCount: values.task_count,
                 closedTaskCount: values.closed_task_count,
             })),
+            // Where an administrator has put the teams: { team key: [x, y] }, empty if nobody did.
+            layout: extra.layout || {},
             canEditRequirements: extra.can_edit_requirements,
             canEditProjects: extra.can_edit_projects,
+            canEditLayout: Boolean(extra.can_edit_layout),
             count: result.length,
             truncated: result.length > projects.length,
         };
+    }
+
+    /**
+     * Saves where the teams are on the map, for every user.
+     *
+     * @param {Object|false} positions `{ team key: [x, y] }`, or false to let
+     *      the map place the teams by itself again
+     */
+    async saveLayout(positions) {
+        await this.orm.call(this.meta.resModel, "requirement_map_save_layout", [positions]);
+        await this.reload();
     }
 
     /** Moves a project to a team (`false`: no team). */

@@ -3,8 +3,28 @@
 
     <t t-name="project_requirement_map.Renderer">
         <div class="o_rm_renderer"
-             t-att-class="{ o_rm_busy: (state.drag and state.drag.isActive) or state.link, o_rm_linking: state.link, o_rm_level_teams: !showProjects }">
-            <div class="o_rm_toolbar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom d-print-none">
+             t-att-class="{
+                o_rm_busy: (state.drag and state.drag.isActive) or state.link,
+                o_rm_linking: state.link,
+                o_rm_level_teams: !showProjects,
+                o_rm_arranging: state.arrange,
+                o_rm_team_moving: state.arrange and state.arrange.teamKey,
+             }">
+            <!-- An administrator places the teams: the map of every user -->
+            <div t-if="state.arrange" class="o_rm_toolbar o_rm_arrange_bar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom d-print-none">
+                <i class="fa fa-arrows text-primary"/>
+                <span class="o_rm_arrange_text me-2">Drag the teams to place them. Once saved, every user sees the map this way.</span>
+                <button type="button" class="btn btn-primary o_rm_button_arrange_save"
+                        t-att-disabled="!state.arrange.isDirty or state.arrange.isSaving"
+                        t-on-click="saveArrangement">Save</button>
+                <button type="button" class="btn btn-secondary o_rm_button_arrange_auto"
+                        data-tooltip="Let the map place the teams by itself"
+                        t-on-click="useAutomaticLayout">Automatic Layout</button>
+                <button type="button" class="btn btn-secondary o_rm_button_arrange_cancel"
+                        t-on-click="leaveArranging">Discard</button>
+                <t t-call="project_requirement_map.ZoomButtons"/>
+            </div>
+            <div t-else="" class="o_rm_toolbar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom d-print-none">
                 <div class="btn-group" role="toolbar" aria-label="Level">
                     <button t-foreach="levels" t-as="level" t-key="level.key" type="button"
                             class="btn btn-secondary o_rm_button_level"
@@ -28,20 +48,12 @@
                            t-att-checked="ui.showDone" t-on-change="toggleDone"/>
                     <label class="form-check-label" for="o_rm_done_input">Satisfied requirements</label>
                 </div>
-                <div class="btn-group ms-2" role="toolbar" aria-label="Zoom">
-                    <button type="button" class="btn btn-secondary o_rm_button_zoom_out"
-                            data-tooltip="Zoom out" aria-label="Zoom out" t-on-click="zoomOut">
-                        <i class="fa fa-search-minus"/>
-                    </button>
-                    <button type="button" class="btn btn-secondary o_rm_button_zoom_in"
-                            data-tooltip="Zoom in" aria-label="Zoom in" t-on-click="zoomIn">
-                        <i class="fa fa-search-plus"/>
-                    </button>
-                    <button type="button" class="btn btn-secondary o_rm_button_fit"
-                            data-tooltip="Show the whole map" aria-label="Show the whole map" t-on-click="resetView">
-                        <i class="fa fa-arrows-alt"/>
-                    </button>
-                </div>
+                <t t-call="project_requirement_map.ZoomButtons"/>
+                <button t-if="data.canEditLayout" type="button" class="btn btn-secondary ms-2 o_rm_button_arrange"
+                        data-tooltip="Choose where the teams are on the map of every user"
+                        t-on-click="startArranging">
+                    <i class="fa fa-arrows me-1"/>Arrange
+                </button>
                 <span class="o_rm_help ms-auto text-muted" data-tooltip-template="project_requirement_map.Help" data-tooltip-position="bottom">
                     <i class="fa fa-question-circle-o me-1"/>How to use the map
                 </span>
@@ -63,6 +75,7 @@
                                 o_rm_dimmed: isDimmed(team.key),
                                 o_rm_selected: selection and selection.team === team,
                                 o_rm_drop_target: dropTeamKey === team.key,
+                                o_rm_dragged: state.arrange and state.arrange.teamKey === team.key,
                              }"
                              t-att-style="team.style"
                              t-att-data-team-key="team.key">
@@ -70,7 +83,7 @@
                                 <span class="o_rm_team_name" t-esc="team.name"/>
                                 <span class="o_rm_team_count" t-esc="team.count"/>
                             </div>
-                            <div t-if="showProjects and !team.count and data.canEditProjects" class="o_rm_team_hint">Drop a project here</div>
+                            <div t-if="showProjects and !team.count and data.canEditProjects and !state.arrange" class="o_rm_team_hint">Drop a project here</div>
                             <div t-if="!showProjects" class="o_rm_team_summary">
                                 <div class="o_rm_team_name" t-esc="team.name"/>
                                 <div t-foreach="team.summary" t-as="line" t-key="line_index" class="o_rm_team_line" t-esc="line"/>
@@ -78,7 +91,7 @@
                         </div>
 
                         <!-- Arrows: from the project that needs something to the project that must provide it -->
-                        <svg class="o_rm_arrows" t-att-width="map.width" t-att-height="map.height">
+                        <svg class="o_rm_arrows" t-att-style="arrowsStyle" t-att-width="map.width" t-att-height="map.height" t-att-viewBox="arrowsViewBox">
                             <g t-foreach="map.arrows" t-as="arrow" t-key="arrow.key"
                                class="o_rm_arrow" t-attf-class="o_rm_state_{{arrow.state}}"
                                t-att-class="{ o_rm_dimmed: isDimmed(arrow.key) }"
@@ -109,13 +122,13 @@
                              t-att-style="getBubbleStyle(bubble)"
                              t-att-data-project-id="bubble.id"
                              t-att-data-team-key="bubble.team.key"
-                             t-att-data-tooltip-template="state.drag or state.link ? undefined : 'project_requirement_map.ProjectTooltip'"
+                             t-att-data-tooltip-template="state.drag or state.link or state.arrange ? undefined : 'project_requirement_map.ProjectTooltip'"
                              t-att-data-tooltip-info="bubble.tooltip"
                              data-tooltip-delay="600"
                              t-on-pointerdown="(ev) => this.onBubblePointerDown(ev, bubble)">
                             <div class="o_rm_project_name" t-esc="bubble.name"/>
                             <div class="o_rm_project_value"><i class="fa fa-check-square-o me-1"/><t t-esc="bubble.value"/></div>
-                            <span t-if="data.canEditRequirements" class="o_rm_link_handle"
+                            <span t-if="data.canEditRequirements and !state.arrange" class="o_rm_link_handle"
                                   t-on-pointerdown="(ev) => this.onLinkPointerDown(ev, bubble)"/>
                         </div>
 
@@ -188,6 +201,23 @@
         </div>
     </t>
 
+    <t t-name="project_requirement_map.ZoomButtons">
+        <div class="btn-group ms-2" role="toolbar" aria-label="Zoom">
+            <button type="button" class="btn btn-secondary o_rm_button_zoom_out"
+                    data-tooltip="Zoom out" aria-label="Zoom out" t-on-click="zoomOut">
+                <i class="fa fa-search-minus"/>
+            </button>
+            <button type="button" class="btn btn-secondary o_rm_button_zoom_in"
+                    data-tooltip="Zoom in" aria-label="Zoom in" t-on-click="zoomIn">
+                <i class="fa fa-search-plus"/>
+            </button>
+            <button type="button" class="btn btn-secondary o_rm_button_fit"
+                    data-tooltip="Show the whole map" aria-label="Show the whole map" t-on-click="resetView">
+                <i class="fa fa-arrows-alt"/>
+            </button>
+        </div>
+    </t>
+
     <t t-name="project_requirement_map.Help">
         <div class="o_rm_tooltip">
             <div><b>Read the map:</b> an arrow goes from the project that needs something to the project that must provide it.</div>
@@ -197,6 +227,7 @@
             <div><b>See the requirements of a project or of a team:</b> click on it.</div>
             <div><b>Move the map:</b> drag the background.</div>
             <div><b>Zoom:</b> mouse wheel.</div>
+            <div><b>Place the teams:</b> an administrator of Project does it for everyone with the Arrange button.</div>
         </div>
     </t>
 
