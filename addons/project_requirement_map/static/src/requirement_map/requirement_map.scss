@@ -1,0 +1,480 @@
+// Requirement map: bubbles for the teams and their projects, arrows for what
+// a project needs from another one. The canvas is moved and zoomed as a whole.
+
+$rm-todo: darken($warning, 12%);
+$rm-in-progress: $info;
+$rm-done: $success;
+$rm-neutral: $gray-600;
+
+.o_requirement_map_view .o_content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.o_rm_renderer {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    background: $o-view-background-color;
+}
+
+.o_rm_toolbar {
+    flex: none;
+
+    .o_rm_help {
+        cursor: help;
+    }
+}
+
+.o_rm_body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.o_rm_viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    background-color: $gray-100;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &.o_rm_panning {
+        cursor: grabbing;
+    }
+}
+
+.o_rm_canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+}
+
+// Colours ----------------------------------------------------------------
+
+.o_rm_team, .o_rm_project {
+    --rm-zone: #{mix($rm-neutral, $white, 8%)};
+    --rm-zone-border: #{mix($rm-neutral, $white, 45%)};
+    --rm-bubble: #{mix($rm-neutral, $white, 22%)};
+    --rm-bubble-border: #{mix($rm-neutral, $white, 70%)};
+    --rm-text: #{$gray-900};
+
+    @for $index from 2 through length($o-colors) {
+        &.o_rm_color_#{$index - 1} {
+            --rm-zone: #{mix(nth($o-colors, $index), $white, 11%)};
+            --rm-zone-border: #{mix(nth($o-colors, $index), $white, 55%)};
+            --rm-bubble: #{mix(nth($o-colors, $index), $white, 42%)};
+            --rm-bubble-border: #{mix(nth($o-colors, $index), $black, 82%)};
+            --rm-text: #{mix(nth($o-colors, $index), $black, 28%)};
+        }
+    }
+}
+
+.o_rm_state_todo {
+    --rm-state: #{$rm-todo};
+}
+
+.o_rm_state_in_progress {
+    --rm-state: #{$rm-in-progress};
+}
+
+.o_rm_state_done {
+    --rm-state: #{$rm-done};
+}
+
+// Teams ------------------------------------------------------------------
+
+.o_rm_team {
+    position: absolute;
+    border: 2px solid var(--rm-zone-border);
+    border-radius: 50%;
+    background-color: var(--rm-zone);
+    transition: opacity 0.15s, box-shadow 0.15s;
+
+    &.o_rm_no_team {
+        border-style: dashed;
+    }
+
+    &.o_rm_selected {
+        border-color: var(--rm-bubble-border);
+        box-shadow: 0 0 0 4px var(--rm-zone-border);
+    }
+
+    &.o_rm_drop_target {
+        border-color: $primary;
+        box-shadow: 0 0 0 5px rgba($primary, 0.25);
+    }
+}
+
+.o_rm_team_label {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 280px;
+    padding: 2px 10px;
+    border: 1px solid var(--rm-zone-border);
+    border-radius: 999px;
+    background-color: $white;
+    color: var(--rm-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(var(--rm-label-scale, 1));
+
+    .o_rm_team_name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_rm_team_count {
+        min-width: 18px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background-color: var(--rm-bubble);
+        font-size: 11px;
+        text-align: center;
+    }
+}
+
+.o_rm_team_hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70%;
+    color: $text-muted;
+    font-size: 12px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+// One bubble per team, without its projects
+.o_rm_level_teams .o_rm_team {
+    border-color: var(--rm-bubble-border);
+    background-color: var(--rm-bubble);
+    cursor: pointer;
+}
+
+.o_rm_team_summary {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 78%;
+    color: var(--rm-text);
+    text-align: center;
+    transform: translate(-50%, -50%);
+
+    .o_rm_team_name {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .o_rm_team_line {
+        font-size: 11.5px;
+        line-height: 1.35;
+        opacity: 0.85;
+    }
+}
+
+// Projects ---------------------------------------------------------------
+
+.o_rm_project {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 1.5px solid var(--rm-bubble-border);
+    border-radius: 50%;
+    background-color: var(--rm-bubble);
+    color: var(--rm-text);
+    cursor: pointer;
+    touch-action: none;
+    transition: opacity 0.15s, box-shadow 0.15s;
+
+    &:hover, &.o_rm_link_source {
+        box-shadow: 0 2px 8px rgba($black, 0.25);
+    }
+
+    &.o_rm_selected {
+        box-shadow: 0 0 0 4px rgba($primary, 0.35), 0 2px 8px rgba($black, 0.25);
+    }
+
+    &.o_rm_dragged {
+        z-index: 6;
+        box-shadow: 0 6px 16px rgba($black, 0.3);
+        cursor: grabbing;
+        pointer-events: none;
+        transition: none;
+    }
+
+    &.o_rm_link_target {
+        box-shadow: 0 0 0 5px rgba($primary, 0.45);
+    }
+}
+
+.o_rm_project_name {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.o_rm_project_value {
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.o_rm_project.o_rm_small {
+    padding: 4px;
+
+    .o_rm_project_name {
+        font-size: 11px;
+    }
+
+    .o_rm_project_value {
+        display: none;
+    }
+}
+
+// The dot a requirement is drawn from
+.o_rm_link_handle {
+    position: absolute;
+    top: 50%;
+    right: -7px;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 2px solid $white;
+    border-radius: 50%;
+    background-color: $primary;
+    box-shadow: 0 0 2px rgba($black, 0.4);
+    cursor: crosshair;
+    opacity: 0;
+    transition: opacity 0.1s;
+
+    // Easier to catch than the dot itself
+    &::after {
+        position: absolute;
+        inset: -7px;
+        content: "";
+    }
+}
+
+.o_rm_project:hover .o_rm_link_handle,
+.o_rm_project.o_rm_link_source .o_rm_link_handle {
+    opacity: 1;
+}
+
+.o_rm_busy .o_rm_project:not(.o_rm_link_source) .o_rm_link_handle {
+    display: none;
+}
+
+.o_rm_linking .o_rm_viewport {
+    cursor: crosshair;
+}
+
+// Arrows -----------------------------------------------------------------
+
+.o_rm_arrows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.o_rm_arrow {
+    transition: opacity 0.15s;
+}
+
+.o_rm_arrow_line {
+    fill: none;
+    stroke: var(--rm-state, #{$rm-neutral});
+    stroke-linecap: round;
+}
+
+.o_rm_arrow_head {
+    fill: var(--rm-state, #{$rm-neutral});
+}
+
+.o_rm_arrow_hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 16px;
+    cursor: pointer;
+    pointer-events: stroke;
+}
+
+.o_rm_link_line {
+    --rm-state: #{$primary};
+
+    .o_rm_arrow_line {
+        stroke-width: 2.5px;
+        stroke-dasharray: 6 5;
+    }
+}
+
+.o_rm_arrow_label {
+    position: absolute;
+    z-index: 3;
+    max-width: 220px;
+    padding: 1px 8px;
+    overflow: hidden;
+    border: 1px solid var(--rm-state);
+    border-radius: 999px;
+    background-color: $white;
+    color: $gray-900;
+    font-size: 11px;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translate(-50%, -50%) scale(var(--rm-label-scale, 1));
+    transition: opacity 0.15s;
+
+    &:hover, &.o_rm_selected {
+        z-index: 4;
+        background-color: var(--rm-state);
+        color: $white;
+    }
+}
+
+.o_rm_busy .o_rm_arrow_label {
+    pointer-events: none;
+}
+
+.o_rm_dimmed {
+    opacity: 0.25;
+}
+
+// Legend -----------------------------------------------------------------
+
+.o_rm_legend {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 3px 10px;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    background-color: rgba($white, 0.92);
+    font-size: 11.5px;
+    pointer-events: none;
+}
+
+.o_rm_legend_item {
+    display: inline-flex;
+    align-items: center;
+}
+
+.o_rm_legend_line {
+    display: inline-block;
+    width: 22px;
+    height: 3px;
+    margin-right: 5px;
+    border-radius: 2px;
+    background-color: var(--rm-state);
+}
+
+// Side panel -------------------------------------------------------------
+
+.o_rm_panel {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 340px;
+    max-width: 45%;
+    background-color: $o-view-background-color;
+}
+
+.o_rm_panel_header {
+    flex: none;
+    padding: 12px 14px;
+}
+
+.o_rm_panel_title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.o_rm_panel_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 14px 14px;
+    overflow-y: auto;
+}
+
+.o_rm_panel_section_title {
+    margin: 12px 0 6px;
+    color: $gray-700;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.o_rm_panel_empty {
+    font-size: 12.5px;
+}
+
+.o_rm_panel_item {
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    border: 1px solid $border-color;
+    border-left: 4px solid var(--rm-state);
+    border-radius: 4px;
+    font-size: 12.5px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $gray-100;
+    }
+}
+
+.o_rm_panel_item_name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.o_rm_state_badge {
+    padding: 0 7px;
+    border-radius: 999px;
+    background-color: var(--rm-state);
+    color: $white;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.o_rm_tooltip {
+    max-width: 380px;
+    font-size: 12px;
+}

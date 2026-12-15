@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="project_requirement_company_rule" model="ir.rule">
+        <field name="name">Project Requirement: multi-company</field>
+        <field name="model_id" ref="model_project_requirement"/>
+        <field name="domain_force">[
+            '|', ('project_id.company_id', 'in', company_ids), ('project_id.company_id', '=', False),
+            '|', ('target_project_id.company_id', 'in', company_ids), ('target_project_id.company_id', '=', False),
+        ]</field>
+    </record>
+
+    <!-- A requirement is seen by those who see its two projects (same
+         conditions as the milestones of a project). A rule of the internal
+         users, not a global one: the rule of the administrators widens it. -->
+    <record id="project_requirement_visibility_rule" model="ir.rule">
+        <field name="name">Project Requirement: both projects must be visible</field>
+        <field name="model_id" ref="model_project_requirement"/>
+        <field name="domain_force">[
+            '|',
+                ('project_id.privacy_visibility', 'in', ['employees', 'portal']),
+                '|',
+                    ('project_id.message_partner_ids', 'in', [user.partner_id.id]),
+                    ('project_id.user_id', '=', user.id),
+            '|',
+                ('target_project_id.privacy_visibility', 'in', ['employees', 'portal']),
+                '|',
+                    ('target_project_id.message_partner_ids', 'in', [user.partner_id.id]),
+                    ('target_project_id.user_id', '=', user.id),
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="project_requirement_manager_rule" model="ir.rule">
+        <field name="name">Project Requirement: project administrators see everything</field>
+        <field name="model_id" ref="model_project_requirement"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+    </record>
+
+</odoo>

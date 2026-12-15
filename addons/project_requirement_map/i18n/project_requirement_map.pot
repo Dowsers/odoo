@@ -1,0 +1,812 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_requirement_map
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 11:11+0000\n"
+"PO-Revision-Date: 2026-12-15 11:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "\"%(project)s\" is now a project of the team \"%(team)s\"."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "\"%(project)s\" no longer has a team."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "%(from)s needs from %(to)s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-python
+#: code:addons/project_requirement_map/models/project_project.py:0
+msgid "%(name)s's Requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "%s requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid ": refine the search to see the others."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_kanban
+msgid ""
+"<i class=\"fa fa-check me-1\" role=\"img\" aria-label=\"Closed tasks\" "
+"title=\"Closed tasks\"/>"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_kanban
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-1\" role=\"img\" aria-label=\"needs\" "
+"title=\"needs\"/>"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.actions.act_window,help:project_requirement_map.project_requirement_action
+msgid ""
+"A requirement says what a project needs from another project. Draw them on "
+"the requirement map, or create them here."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model,name:project_requirement_map.model_ir_actions_act_window_view
+msgid "Action Window View"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__active
+msgid "Active"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Add a requirement:"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.ui.menu,name:project_requirement_map.project_requirement_menu_all
+msgid "All Requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "All tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Also show the requirements that are satisfied"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Bubble size"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Bubble size:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Change the team of a project:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_list
+msgid "Closed Tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Closed tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__description
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "Description"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_actions_act_window_view__display_name
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_project__display_name
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__display_name
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_task__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Drop a project here"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Expected from this project"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Expected from this team"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "How to use the map"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_actions_act_window_view__id
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_project__id
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__id
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_task__id
+msgid "ID"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__message_has_error
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+#: model:ir.model.fields.selection,name:project_requirement_map.selection__project_requirement__state__in_progress
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "In Progress"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Inside the team"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Level"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Move the map:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_controller.js:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_controller.xml:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "New Requirement"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "No Team"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "No other project is waiting for something."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "No other team is waiting for something."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.actions.act_window,help:project_requirement_map.project_requirement_map_action
+msgid "No projects found."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.actions.act_window,help:project_requirement_map.project_requirement_action
+msgid "No requirements found. Let's create one!"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Nothing is asked to another project."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Nothing is asked to another team."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__closed_task_count
+msgid "Number of Closed Tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__task_count
+msgid "Number of Tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Open"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_project__requirement_count
+msgid "Open Requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Open a requirement:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Open tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Open tasks:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Open tasks: %(open)s out of %(total)s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Open tasks: %s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+#: model:ir.model,name:project_requirement_map.model_project_project
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Project"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model,name:project_requirement_map.model_project_requirement
+msgid "Project Requirement"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Projects"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Projects: %(projects)s. Open tasks: %(open)s out of %(total)s."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Projects: %s"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Read the map:"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__target_project_id
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Requested Project"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__target_department_id
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Requested Team"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__project_id
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Requesting Project"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__department_id
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Requesting Team"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__name
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "Requirement"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.actions.act_window,name:project_requirement_map.project_requirement_map_action
+#: model:ir.model.fields.selection,name:project_requirement_map.selection__ir_actions_act_window_view__view_mode__requirement_map
+#: model:ir.model.fields.selection,name:project_requirement_map.selection__ir_ui_view__type__requirement_map
+#: model:ir.ui.menu,name:project_requirement_map.project_requirement_menu_map
+msgid "Requirement Map"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+#: model:ir.actions.act_window,name:project_requirement_map.project_requirement_action
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_task__requirement_ids
+#: model:ir.ui.menu,name:project_requirement_map.project_requirement_menu_root
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.edit_project
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_list
+msgid "Requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Requirements inside the team: %s"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+#: model:ir.model.fields.selection,name:project_requirement_map.selection__project_requirement__state__done
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Satisfied"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Satisfied requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Search Requirements"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "See the requirements of a project or of a team:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Show the whole map"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__state
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "Status"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model,name:project_requirement_map.model_project_task
+msgid "Task"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__task_ids
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_list
+msgid "Tasks"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_project__department_id
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.view_project_project_filter
+msgid "Team"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Teams"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__target_project_id
+msgid "The project that must provide what is needed."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__project_id
+msgid "The project that needs something."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-python
+#: code:addons/project_requirement_map/models/project_requirement.py:0
+msgid ""
+"The requirement \"%(requirement)s\" must go from one project to another one:"
+" choose two different projects."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.actions.act_window,help:project_requirement_map.project_requirement_map_action
+msgid ""
+"The requirement map shows what the projects and the teams need from each "
+"other."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_task__requirement_ids
+msgid "The requirements between projects that this task answers."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__task_ids
+msgid ""
+"The tasks that answer the requirement, usually tasks of the requested "
+"project."
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_project__department_id
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__department_id
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__target_department_id
+msgid ""
+"The team (department) in charge of the project. The requirement map groups "
+"the projects by team."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "This project needs"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "This team needs"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+#: model:ir.model.fields.selection,name:project_requirement_map.selection__project_requirement__state__todo
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
+msgid "To Do"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "Undo"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model,name:project_requirement_map.model_ir_ui_view
+msgid "View"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_actions_act_window_view__view_mode
+#: model:ir.model.fields,field_description:project_requirement_map.field_ir_ui_view__type
+msgid "View Type"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: project_requirement_map
+#: model:ir.model.fields,help:project_requirement_map.field_project_requirement__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "What is needed, and why..."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "Who must provide it"
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "Who needs it"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Zoom"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Zoom in"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Zoom out"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Zoom:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid ""
+"an arrow goes from the project that needs something to the project that must"
+" provide it."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "click on it."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "click on its arrow or on its label."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "drag its bubble into another team."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "drag the background."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "drag the dot on the edge of a project to another project."
+msgstr ""
+
+#. module: project_requirement_map
+#: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_form
+msgid "e.g. Provide the calculation library"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "for %s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "from %s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "mouse wheel."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "needs from"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "out of"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "points to the project that must answer"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "projects are shown out of"
+msgstr ""

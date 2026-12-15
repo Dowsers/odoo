@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The requirements a task answers, when it has some -->
+    <record id="view_task_form2" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.requirement_map</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//field[@name='tag_ids']" position="after">
+                <field name="requirement_ids" widget="many2many_tags" options="{'no_create': True}"
+                       invisible="not requirement_ids"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
