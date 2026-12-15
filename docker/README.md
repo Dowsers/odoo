@@ -324,6 +324,32 @@ scripts/run_prod.sh       # reconstruit l'image, met à jour les modules, relanc
     termine sans erreur, avec les sept lignes « Deleting » attendues et rien d'autre de supprimé ; s'y ajoutent les
     changements de la 19.0.1.5.1 (six règles, un menu, une action) ; les responsables RH lisent tous les entretiens
     de la copie, et aucun autre utilisateur interne ne lit un entretien où il n'est pas nommé.
+- `project_task_gantt` 19.0.1.0.0 : diagramme de Gantt des tâches, pour l'édition Community (qui n'en a pas). Une vue
+  « Gantt » s'ajoute au sélecteur de vues des tâches (tâches d'un projet, Mes tâches, Toutes les tâches) et un menu
+  Projet > Gantt montre tous les projets sur un même diagramme. À gauche, la liste des tâches regroupées par projet
+  (ou selon le « Regrouper par » de la recherche), les sous-tâches sous leur tâche parente ; à droite, une barre par
+  tâche, de sa date de début à son échéance, avec son avancement. Les barres se déplacent et s'étirent à la souris,
+  une tâche sans dates se planifie en cliquant ou en glissant sur sa ligne, les dépendances se dessinent d'une barre
+  à l'autre et se suppriment d'un clic sur leur flèche, les jalons du projet sont des losanges déplaçables. Quatre
+  niveaux de zoom, week-ends et jours fériés grisés, repère sur aujourd'hui, bouton « Annuler » après chaque
+  changement de dates.
+  - Nouveau champ des tâches : « Date de début » (`planned_date_begin`), affiché dans le formulaire au-dessus de
+    l'échéance. Une date de début postérieure à l'échéance est refusée. Désinstaller le module supprime ce champ et
+    les dates saisies.
+  - À l'installation, le module active les dépendances entre tâches et les jalons sur tous les projets existants
+    (les deux cases de l'onglet Paramètres de chaque projet) : sans elles, pas de flèches ni de losanges.
+  - Option « Décaler les tâches dépendantes » (activée par défaut, mémorisée par navigateur) : quand une tâche finit
+    plus tard, les tâches qui l'attendent et commencent avant sa fin sont repoussées au jour ouvré suivant, avec
+    leur durée, et ainsi de suite le long de la chaîne. Une tâche n'est jamais avancée ; les tâches terminées,
+    annulées ou sans dates ne bougent pas.
+  - Le diagramme planifie au jour, dans le fuseau de l'utilisateur. Une date posée sur le diagramme garde l'heure
+    que le champ avait déjà ; un champ vide reçoit 8 h pour le début et 18 h pour l'échéance.
+  - Le module n'écrit rien dans les enregistrements du module `project` : la vue est rattachée aux actions par ses
+    propres lignes `ir.actions.act_window.view`, qui disparaissent avec lui.
+  - Première installation, après `git pull` et `scripts/run_prod.sh` (qui n'installent pas un nouveau module) :
+    `docker compose exec odoo odoo module install project_task_gantt`, puis `scripts/run_prod.sh restart`.
+  - Tests : `--test-tags /project_task_gantt`. Le parcours dans le navigateur (`tests/test_task_gantt_tour.py`)
+    demande Chromium et `python3-websocket`, absents de l'image de production ; sans eux Odoo le saute sans erreur.
 - Une règle d'accès globale (sans groupe) s'applique à tous les utilisateurs, administrateurs et responsables
   compris ; Odoo n'y ajoute les règles des groupes de l'utilisateur que par un OU, qui ne peut pas l'élargir. Pour
   qu'un groupe voie plus que les autres, la restriction doit être une règle de groupe, rattachée à `base.group_user`,

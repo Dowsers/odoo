@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="project_task_gantt.Renderer">
+        <div class="o_tg_renderer"
+             t-att-class="{ o_tg_busy: state.drag or state.link, o_tg_linking: state.link }"
+             t-attf-style="--tg-left: {{ui.leftWidth}}px; --tg-row: {{rowHeight}}px; --tg-header: {{headerHeight}}px;">
+            <div class="o_tg_toolbar d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom d-print-none">
+                <button type="button" class="btn btn-secondary o_tg_button_today"
+                        t-on-click="() => this.scrollToToday(true)">Today</button>
+                <div class="btn-group" role="toolbar" aria-label="Zoom">
+                    <button t-foreach="scales" t-as="scale" t-key="scale.key" type="button"
+                            class="btn btn-secondary o_tg_button_scale"
+                            t-att-class="{ active: ui.scale === scale.key }"
+                            t-att-data-scale="scale.key"
+                            t-on-click="() => this.setScale(scale.key)"
+                            t-esc="scale.label"/>
+                </div>
+                <div class="btn-group" role="toolbar">
+                    <button type="button" class="btn btn-secondary o_tg_button_collapse"
+                            data-tooltip="Fold every group" aria-label="Fold every group"
+                            t-on-click="() => this.setAllCollapsed(true)">
+                        <i class="fa fa-compress"/>
+                    </button>
+                    <button type="button" class="btn btn-secondary o_tg_button_expand"
+                            data-tooltip="Unfold every group" aria-label="Unfold every group"
+                            t-on-click="() => this.setAllCollapsed(false)">
+                        <i class="fa fa-expand"/>
+                    </button>
+                </div>
+                <div class="form-check form-switch ms-2 mb-0 o_tg_autoshift"
+                     data-tooltip="When a task ends later, the tasks that wait for it are moved forward">
+                    <input type="checkbox" class="form-check-input" id="o_tg_autoshift_input"
+                           t-att-checked="ui.autoShift" t-on-change="toggleAutoShift"/>
+                    <label class="form-check-label" for="o_tg_autoshift_input">Shift dependent tasks</label>
+                </div>
+                <span class="o_tg_help ms-auto text-muted" data-tooltip-template="project_task_gantt.Help" data-tooltip-position="bottom">
+                    <i class="fa fa-question-circle-o me-1"/>How to use the chart
+                </span>
+            </div>
+            <div t-if="data.truncated" class="o_tg_truncated alert alert-warning mb-0 rounded-0 border-0 py-1 px-3">
+                <i class="fa fa-exclamation-triangle me-1"/>
+                <t t-esc="data.tasks.length"/> tasks are shown out of <t t-esc="data.count"/>: refine the search to see the others.
+            </div>
+            <div class="o_tg_scroller" t-ref="scroller" t-on-scroll="onScroll">
+                <div class="o_tg_canvas" t-attf-style="width: {{ui.leftWidth + layout.totalWidth}}px;">
+
+                    <!-- Time axis -->
+                    <div class="o_tg_header">
+                        <div class="o_tg_corner">
+                            <span class="o_tg_corner_title">Tasks</span>
+                            <span class="o_tg_corner_count text-muted ms-2" t-esc="data.count"/>
+                            <div class="o_tg_splitter" data-tooltip="Drag to resize the list" t-on-pointerdown="onSplitterPointerDown"/>
+                        </div>
+                        <div class="o_tg_axis" t-attf-style="width: {{layout.totalWidth}}px;">
+                            <div t-foreach="layout.topCells" t-as="cell" t-key="cell.key"
+                                 class="o_tg_cell o_tg_cell_top"
+                                 t-attf-style="left: {{cell.x}}px; width: {{cell.width}}px;">
+                                <span class="o_tg_cell_label" t-esc="cell.label"/>
+                            </div>
+                            <div t-foreach="layout.bottomCells" t-as="cell" t-key="cell.key"
+                                 class="o_tg_cell o_tg_cell_bottom"
+                                 t-att-class="{ o_tg_today: cell.isToday, o_tg_off: cell.isOff }"
+                                 t-att-data-tooltip="cell.tooltip or false"
+                                 t-attf-style="left: {{cell.x}}px; width: {{cell.width}}px;"
+                                 t-esc="cell.label"/>
+                        </div>
+                    </div>
+
+                    <div class="o_tg_body" t-attf-style="height: {{layout.bodyHeight}}px;">
+
+                        <!-- List of the groups and of the tasks -->
+                        <div class="o_tg_left">
+                            <div t-foreach="layout.visibleRows" t-as="row" t-key="row.key"
+                                 class="o_tg_left_row"
+                                 t-att-class="{ o_tg_group_row: row.type === 'group', o_tg_top_row: row.level === 0 }"
+                                 t-att-data-task-id="row.type === 'task' ? row.task.id : false"
+                                 t-attf-style="top: {{row.index * rowHeight}}px; padding-left: {{6 + row.level * 18}}px;">
+                                <button t-if="row.hasChildren" type="button" class="o_tg_caret btn btn-link p-0"
+                                        t-on-click="() => this.toggleRow(row)">
+                                    <i class="fa fa-fw" t-att-class="row.isCollapsed ? 'fa-caret-right' : 'fa-caret-down'"/>
+                                </button>
+                                <span t-else="" class="o_tg_caret"/>
+                                <t t-if="row.type === 'group'">
+                                    <span class="o_tg_group_label text-truncate" t-esc="row.node.label"
+                                          t-on-click="() => this.toggleRow(row)"/>
+                                    <span class="o_tg_count ms-2" t-esc="row.node.count"/>
+                                    <span class="o_tg_row_actions ms-auto">
+                                        <button t-if="canAddMilestone(row)" type="button" class="o_tg_add_milestone btn btn-link p-0 px-1"
+                                                data-tooltip="Add a milestone"
+                                                t-on-click="() => this.openMilestone(false, row.node.projectId)">
+                                            <i class="fa fa-flag-o"/>
+                                        </button>
+                                        <button type="button" class="o_tg_add_task btn btn-link p-0 px-1"
+                                                data-tooltip="Add a task"
+                                                t-on-click="() => this.openTask(null, row.defaults)">
+                                            <i class="fa fa-plus"/>
+                                        </button>
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <i t-if="getStateIcon(row.task)" class="fa fa-fw me-1" t-att-class="getStateIcon(row.task)"/>
+                                    <span class="o_tg_task_name text-truncate"
+                                          t-att-class="{ o_tg_task_closed: row.task.isClosed }"
+                                          t-esc="row.task.name"
+                                          t-on-click="() => this.openTask(row.task)"/>
+                                    <i t-if="row.task.isOverdue" class="fa fa-clock-o text-danger ms-1" data-tooltip="Overdue"/>
+                                    <span class="o_tg_avatars ms-auto">
+                                        <img t-foreach="row.task.users.slice(0, 2)" t-as="user" t-key="user.id"
+                                             class="o_tg_avatar" alt=""
+                                             t-att-src="getAvatarUrl(user)"
+                                             t-att-data-tooltip="user.display_name"/>
+                                        <span t-if="row.task.users.length > 2" class="o_tg_avatar_more">+<t t-esc="row.task.users.length - 2"/></span>
+                                    </span>
+                                </t>
+                            </div>
+                            <div class="o_tg_splitter" t-on-pointerdown="onSplitterPointerDown"/>
+                        </div>
+
+                        <!-- Chart -->
+                        <div class="o_tg_grid" t-ref="grid" t-attf-style="width: {{layout.totalWidth}}px;">
+                            <div t-foreach="layout.visibleRows" t-as="row" t-key="row.key"
+                                 class="o_tg_row"
+                                 t-att-class="{
+                                     o_tg_group_row: row.type === 'group',
+                                     o_tg_top_row: row.level === 0,
+                                     o_tg_unplanned: row.type === 'task' and row.task.barStart === null,
+                                 }"
+                                 t-att-data-task-id="row.type === 'task' ? row.task.id : false"
+                                 t-attf-style="top: {{row.index * rowHeight}}px;"
+                                 t-on-pointerdown="(ev) => this.onRowPointerDown(ev, row)">
+                                <span t-if="row.type === 'task' and row.task.barStart === null" class="o_tg_plan_hint">
+                                    <i class="fa fa-pencil me-1"/>Click or drag on this row to plan the task
+                                </span>
+                            </div>
+
+                            <div t-foreach="layout.shades" t-as="shade" t-key="shade.key"
+                                 class="o_tg_shade"
+                                 t-attf-style="left: {{shade.x}}px; width: {{shade.width}}px;"/>
+                            <div t-foreach="layout.lines" t-as="line" t-key="line.key"
+                                 class="o_tg_line"
+                                 t-att-class="{ o_tg_line_strong: line.isStrong }"
+                                 t-attf-style="left: {{line.x}}px;"/>
+                            <div t-if="layout.todayX !== null" class="o_tg_today_line" t-attf-style="left: {{layout.todayX}}px;"/>
+
+                            <div t-foreach="layout.summaries" t-as="summary" t-key="summary.key"
+                                 class="o_tg_summary"
+                                 t-attf-style="left: {{summary.x}}px; top: {{summary.y}}px; width: {{summary.width}}px;">
+                                <div class="o_tg_summary_progress" t-attf-style="width: {{summary.progress}}%;"/>
+                            </div>
+
+                            <t t-foreach="layout.milestones" t-as="item" t-key="item.key">
+                                <div class="o_tg_milestone_line" t-att-class="item.className"
+                                     t-attf-style="left: {{item.x}}px; top: {{item.y}}px; height: {{item.lineHeight}}px;"/>
+                                <div class="o_tg_milestone" t-att-class="item.className"
+                                     t-att-data-milestone-id="item.milestone.id"
+                                     t-att-data-tooltip="item.tooltip"
+                                     t-attf-style="left: {{item.x}}px; top: {{item.y}}px;"
+                                     t-on-pointerdown="(ev) => this.onMilestonePointerDown(ev, item)">
+                                    <span class="o_tg_diamond"/>
+                                    <span class="o_tg_milestone_label" t-esc="item.milestone.name"/>
+                                </div>
+                            </t>
+
+                            <svg t-foreach="layout.arrows" t-as="arrow" t-key="arrow.key"
+                                 class="o_tg_arrow"
+                                 t-att-class="{ o_tg_arrow_conflict: arrow.isConflict }"
+                                 t-att-data-arrow="arrow.key"
+                                 t-att-width="arrow.width" t-att-height="arrow.height"
+                                 t-attf-style="left: {{arrow.left}}px; top: {{arrow.top}}px;">
+                                <path class="o_tg_arrow_hit" t-att-d="arrow.path" t-on-click="() => this.onArrowClick(arrow)"/>
+                                <path class="o_tg_arrow_line" t-att-d="arrow.path"/>
+                                <path class="o_tg_arrow_head" t-att-d="arrow.headPath"/>
+                            </svg>
+
+                            <div t-foreach="layout.bars" t-as="bar" t-key="bar.key"
+                                 class="o_tg_bar"
+                                 t-att-class="bar.classes"
+                                 t-att-data-task-id="bar.task.id"
+                                 t-att-data-tooltip-template="bar.tooltip and 'project_task_gantt.TaskTooltip'"
+                                 t-att-data-tooltip-info="bar.tooltip"
+                                 data-tooltip-delay="600"
+                                 t-attf-style="left: {{bar.x}}px; top: {{bar.y}}px; width: {{bar.width}}px;"
+                                 t-on-pointerdown="(ev) => this.onBarPointerDown(ev, bar)">
+                                <div class="o_tg_bar_fill">
+                                    <div class="o_tg_bar_progress" t-attf-style="width: {{bar.progress}}%;"/>
+                                    <span t-if="bar.isLabelInside" class="o_tg_bar_label" t-esc="bar.task.name"/>
+                                </div>
+                                <span t-if="!bar.isLabelInside" class="o_tg_bar_label_after" t-esc="bar.task.name"/>
+                                <span class="o_tg_resize_start"/>
+                                <span class="o_tg_resize_end"/>
+                                <span t-if="bar.task.allowDependencies" class="o_tg_link_handle"
+                                      data-tooltip="Drag to the task that must wait for this one"/>
+                                <span t-if="bar.dragLabel" class="o_tg_drag_label" t-esc="bar.dragLabel"/>
+                            </div>
+
+                            <svg t-if="layout.linkLine" class="o_tg_arrow o_tg_link_line"
+                                 t-att-width="layout.linkLine.width" t-att-height="layout.linkLine.height"
+                                 t-attf-style="left: {{layout.linkLine.left}}px; top: {{layout.linkLine.top}}px;">
+                                <path class="o_tg_arrow_line" t-att-d="layout.linkLine.path"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="project_task_gantt.Help">
+        <div class="o_tg_tooltip">
+            <div><b>Move a task:</b> drag its bar.</div>
+            <div><b>Change its dates:</b> drag the left or the right end of the bar.</div>
+            <div><b>Plan a task without dates:</b> click or drag on its row.</div>
+            <div><b>Open a task:</b> click on its bar or on its name.</div>
+            <div><b>Make a task wait for another one:</b> drag the circle at the end of the first bar to the task that must wait.</div>
+            <div><b>Remove a dependency:</b> click on its arrow.</div>
+            <div><b>Milestone:</b> drag the diamond to change its date, click to open it.</div>
+            <div><b>Zoom:</b> Ctrl + mouse wheel.</div>
+        </div>
+    </t>
+
+    <t t-name="project_task_gantt.TaskTooltip">
+        <div class="o_tg_tooltip">
+            <div class="fw-bolder" t-esc="name"/>
+            <div t-if="project" class="opacity-75" t-esc="project"/>
+            <div class="mt-1">
+                <i class="fa fa-fw fa-calendar-o me-1"/><t t-esc="dates"/>
+                <span t-if="isOverdue" class="o_tg_tooltip_overdue ms-1">Overdue</span>
+            </div>
+            <div t-if="stage"><i class="fa fa-fw fa-columns me-1"/><t t-esc="stage"/></div>
+            <div t-if="users"><i class="fa fa-fw fa-user-o me-1"/><t t-esc="users"/></div>
+            <div t-if="milestone"><i class="fa fa-fw fa-flag-o me-1"/><t t-esc="milestone"/></div>
+            <div t-if="progress"><i class="fa fa-fw fa-tasks me-1"/>Progress: <t t-esc="progress"/></div>
+            <div t-if="blockedBy"><i class="fa fa-fw fa-lock me-1"/>Blocked by: <t t-esc="blockedBy"/></div>
+        </div>
+    </t>
+
+</templates>
