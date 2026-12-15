@@ -1,8 +1,18 @@
-import { Component, onMounted, onWillRender, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillRender, onWillUnmount, useRef, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
-import { circleAt, makeArrow, makeLinkLine, placeLabels, placeTeams } from "./requirement_map_layout";
+import {
+    TEAM_ARRANGED_GAP,
+    circleAt,
+    makeArrow,
+    makeLinkLine,
+    moveOut,
+    placeLabels,
+    placeTeams,
+    spreadCircles,
+    teamNameCircles,
+} from "./requirement_map_layout";
 
 const DRAG_THRESHOLD = 4;
 const MIN_ZOOM = 0.2;
@@ -45,12 +55,15 @@ export class RequirementMapRenderer extends Component {
             selection: this.props.viewState.selection || null,
             drag: null,
             link: null,
+            // Set while an administrator places the teams: { positions, version, isDirty, ... }
+            arrange: null,
         });
         // Position and zoom of the map. Not reactive: moving the map only
         // changes the transform of the canvas, nothing is drawn again.
         this.view = { x: 0, y: 0, k: 1, ...this.props.viewState.view };
         // The map fills the screen until the user zooms or moves it.
         this.autoFit = this.props.viewState.autoFit ?? true;
+        this.fitOnce = false;
         this.map = null;
         this.pointer = null;
 
@@ -70,17 +83,26 @@ export class RequirementMapRenderer extends Component {
 
         this.onWheel = this.onWheel.bind(this);
         onWillRender(() => {
-            const key = [this.data.stamp, this.ui.level, this.ui.size, this.ui.showDone].join("|");
+            const arrange = this.state.arrange;
+            const key = [
+                this.data.stamp,
+                this.ui.level,
+                this.ui.size,
+                this.ui.showDone,
+                arrange ? `arrange${arrange.version}` : "",
+            ].join("|");
             if (!this.map || this.map.key !== key) {
                 const previous = this.map;
                 this.map = this.buildMap(key);
-                if (this.autoFit) {
+                if (this.fitOnce || (this.autoFit && !arrange)) {
+                    this.fitOnce = false;
                     this.fit();
-                } else if (previous) {
+                } else if (previous && !arrange) {
                     // The middle of the map stays where it was on the screen.
-                    this.view.x += ((previous.width - this.map.width) / 2) * this.view.k;
-                    this.view.y += ((previous.height - this.map.height) / 2) * this.view.k;
+                    this.view.x += (previous.left + previous.width / 2 - this.map.left - this.map.width / 2) * this.view.k;
+                    this.view.y += (previous.top + previous.height / 2 - this.map.top - this.map.height / 2) * this.view.k;
                 }
+                // While the teams are being arranged, they stay where the administrator puts them.
             }
             this.decorate();
         });
@@ -88,7 +110,7 @@ export class RequirementMapRenderer extends Component {
             const viewport = this.viewportRef.el;
             viewport.addEventListener("wheel", this.onWheel, { passive: false });
             this.resizeObserver = new ResizeObserver(() => {
-                if (this.autoFit) {
+                if (this.autoFit && !this.state.arrange) {
                     this.fit();
                     this.applyView();
                 }
@@ -99,6 +121,8 @@ export class RequirementMapRenderer extends Component {
             }
             this.applyView();
         });
+        // The canvas is also moved without drawing: what is drawn must agree with it.
+        onPatched(() => this.applyView());
         onWillUnmount(() => {
             this.viewportRef.el?.removeEventListener("wheel", this.onWheel);
             this.resizeObserver?.disconnect();
@@ -180,7 +204,12 @@ export class RequirementMapRenderer extends Component {
         }
         // Teams without projects are only useful to drop a project in them.
         const shownTeams = teams.filter((team) => team.count || (showProjects && team.id));
-        const { width, height } = placeTeams(shownTeams, { showProjects });
+        const arrange = this.state.arrange;
+        const { left, top, width, height } = placeTeams(shownTeams, {
+            showProjects,
+            positions: arrange ? arrange.positions : this.data.layout,
+            exact: Boolean(arrange),
+        });
 
         // One arrow per pair of bubbles, whatever the number of requirements.
         const shown = requirements.filter(
@@ -224,7 +253,13 @@ export class RequirementMapRenderer extends Component {
                 })),
             });
         }
-        placeLabels(arrows, showProjects ? bubbles : shownTeams);
+        // The labels keep their size on the screen: on the map, they take more room when it is shown small.
+        const labelScale = clamp(1 / this.getFitZoom(width, height), 1, MAX_LABEL_SCALE);
+        placeLabels(
+            arrows,
+            showProjects ? [...bubbles, ...teamNameCircles(shownTeams, labelScale)] : shownTeams,
+            labelScale
+        );
 
         for (const team of shownTeams) {
             team.style = `left:${team.x - team.r}px;top:${team.y - team.r}px;width:${2 * team.r}px;height:${2 * team.r}px;`;
@@ -245,6 +280,8 @@ export class RequirementMapRenderer extends Component {
         }
         return {
             key,
+            left,
+            top,
             width,
             height,
             teams: shownTeams,
@@ -344,6 +381,16 @@ export class RequirementMapRenderer extends Component {
 
     get canvasStyle() {
         return `width:${this.map.width}px;height:${this.map.height}px;transform:${this.transform};--rm-label-scale:${this.labelScale};`;
+    }
+
+    /** The layer of the arrows covers the map, wherever the teams have been put. */
+    get arrowsStyle() {
+        return `left:${this.map.left}px;top:${this.map.top}px;`;
+    }
+
+    get arrowsViewBox() {
+        const { left, top, width, height } = this.map;
+        return `${left} ${top} ${width} ${height}`;
     }
 
     /** The labels keep a readable size when the map is zoomed out. */
@@ -493,6 +540,14 @@ export class RequirementMapRenderer extends Component {
     // Zoom and position
     // ------------------------------------------------------------------
 
+    /** Zoom that shows a whole map of this size; before the map is on the screen, about that. */
+    getFitZoom(width, height) {
+        const viewport = this.viewportRef.el;
+        const clientWidth = (viewport && viewport.clientWidth) || window.innerWidth;
+        const clientHeight = (viewport && viewport.clientHeight) || Math.max(window.innerHeight - 190, 200);
+        return clamp(Math.min(clientWidth / width, clientHeight / height), MIN_ZOOM, FIT_MAX_ZOOM);
+    }
+
     /** Zoom and position that show the whole map. */
     fit() {
         const viewport = this.viewportRef.el;
@@ -500,10 +555,10 @@ export class RequirementMapRenderer extends Component {
             return;
         }
         const { clientWidth, clientHeight } = viewport;
-        const k = clamp(Math.min(clientWidth / this.map.width, clientHeight / this.map.height), MIN_ZOOM, FIT_MAX_ZOOM);
+        const k = this.getFitZoom(this.map.width, this.map.height);
         this.view.k = k;
-        this.view.x = (clientWidth - this.map.width * k) / 2;
-        this.view.y = (clientHeight - this.map.height * k) / 2;
+        this.view.x = (clientWidth - this.map.width * k) / 2 - this.map.left * k;
+        this.view.y = (clientHeight - this.map.height * k) / 2 - this.map.top * k;
     }
 
     applyView() {
@@ -579,6 +634,9 @@ export class RequirementMapRenderer extends Component {
                 this.stopPointer();
                 this.state.drag = null;
                 this.state.link = null;
+                if (this.state.arrange) {
+                    this.state.arrange.teamKey = null;
+                }
             },
         };
         window.addEventListener("pointermove", pointer.onMove);
@@ -615,6 +673,15 @@ export class RequirementMapRenderer extends Component {
         ev.preventDefault();
         const start = { clientX: ev.clientX, clientY: ev.clientY, x: this.view.x, y: this.view.y };
         const team = circleAt(this.map.teams, this.toMap(ev.clientX, ev.clientY));
+        if (this.state.arrange) {
+            // The label of a team sticks out of its circle.
+            const el = ev.target.closest?.(".o_rm_team");
+            const moved = (el && this.map.teams.find((other) => other.key === el.dataset.teamKey)) || team;
+            if (moved) {
+                this.startTeamDrag(ev, moved);
+                return;
+            }
+        }
         let hasMoved = false;
         this.startPointer(
             (moveEv) => {
@@ -633,7 +700,7 @@ export class RequirementMapRenderer extends Component {
                 this.applyView();
             },
             () => {
-                if (!hasMoved) {
+                if (!hasMoved && !this.state.arrange) {
                     this.select(team ? { type: "team", key: team.key } : null);
                 }
             }
@@ -647,6 +714,11 @@ export class RequirementMapRenderer extends Component {
         }
         ev.preventDefault();
         ev.stopPropagation();
+        if (this.state.arrange) {
+            // While the teams are arranged, a project moves with its team.
+            this.startTeamDrag(ev, bubble.team);
+            return;
+        }
         const start = { clientX: ev.clientX, clientY: ev.clientY };
         this.state.drag = { projectId: bubble.id, dx: 0, dy: 0, teamKey: null, isActive: false };
         this.startPointer(
@@ -712,7 +784,7 @@ export class RequirementMapRenderer extends Component {
 
     /** Handle of a project: drag to the project that must answer the requirement. */
     onLinkPointerDown(ev, bubble) {
-        if (ev.button !== 0) {
+        if (ev.button !== 0 || this.state.arrange) {
             return;
         }
         ev.preventDefault();
@@ -741,11 +813,132 @@ export class RequirementMapRenderer extends Component {
     }
 
     onArrowClick(arrow) {
+        if (this.state.arrange) {
+            return;
+        }
         if (arrow.count === 1) {
             this.openRequirement(arrow.requirements[0]);
         } else {
             this.select({ type: "pair", key: arrow.key });
         }
+    }
+
+    // ------------------------------------------------------------------
+    // Arranging the teams: the map every user sees (Project administrators)
+    // ------------------------------------------------------------------
+
+    /** Where the teams are now, as it is saved. */
+    getTeamPositions() {
+        return Object.fromEntries(
+            this.map.teams.map((team) => [team.key, [Math.round(team.x), Math.round(team.y)]])
+        );
+    }
+
+    startArranging() {
+        this.select(null);
+        this.state.arrange = {
+            positions: this.getTeamPositions(),
+            // Changes with every move: the map is drawn again.
+            version: 0,
+            isDirty: false,
+            // The administrator gave the placement back to the map.
+            isAutomatic: false,
+            // Team that is being moved.
+            teamKey: null,
+            isSaving: false,
+        };
+    }
+
+    leaveArranging() {
+        this.stopPointer();
+        this.state.arrange = null;
+        this.autoFit = true;
+    }
+
+    /** The map places the teams by itself again (for every user once it is saved). */
+    useAutomaticLayout() {
+        Object.assign(this.state.arrange, { positions: {}, isAutomatic: true, isDirty: true });
+        this.state.arrange.version++;
+        this.fitOnce = true;
+    }
+
+    async saveArrangement() {
+        const arrange = this.state.arrange;
+        if (!arrange || !arrange.isDirty || arrange.isSaving) {
+            return;
+        }
+        const isAutomatic = arrange.isAutomatic;
+        arrange.isSaving = true;
+        try {
+            await this.props.model.saveLayout(isAutomatic ? false : this.getTeamPositions());
+        } finally {
+            arrange.isSaving = false;
+        }
+        this.leaveArranging();
+        this.notification.add(
+            isAutomatic
+                ? _t("The map places the teams by itself again, for every user.")
+                : _t("The teams are now placed this way on the map of every user."),
+            { type: "success" }
+        );
+    }
+
+    /** Arranging: drag a team where it must be. Its projects and its arrows follow. */
+    startTeamDrag(ev, team) {
+        ev.preventDefault();
+        const arrange = this.state.arrange;
+        const start = { clientX: ev.clientX, clientY: ev.clientY, x: team.x, y: team.y };
+        let hasMoved = false;
+        this.startPointer(
+            (moveEv) => {
+                const dx = moveEv.clientX - start.clientX;
+                const dy = moveEv.clientY - start.clientY;
+                if (!hasMoved && Math.hypot(dx, dy) < DRAG_THRESHOLD) {
+                    return;
+                }
+                if (!hasMoved) {
+                    hasMoved = true;
+                    // From now on every team stays where it is on the screen.
+                    Object.assign(arrange, {
+                        positions: this.getTeamPositions(),
+                        isAutomatic: false,
+                        isDirty: true,
+                        teamKey: team.key,
+                    });
+                }
+                arrange.positions[team.key] = [
+                    Math.round(start.x + dx / this.view.k),
+                    Math.round(start.y + dy / this.view.k),
+                ];
+                arrange.version++;
+            },
+            () => {
+                if (!hasMoved) {
+                    return;
+                }
+                // A team dropped on another one moves out of it. One more pixel than the
+                // least gap: the positions are saved as whole numbers.
+                const gap = TEAM_ARRANGED_GAP + 1;
+                const circles = this.map.teams.map((other) => {
+                    const [x, y] = arrange.positions[other.key] || [other.x, other.y];
+                    return { key: other.key, x, y, r: other.r };
+                });
+                const dropped = circles.find((circle) => circle.key === team.key);
+                if (dropped) {
+                    moveOut(
+                        dropped,
+                        circles.filter((circle) => circle !== dropped),
+                        gap
+                    );
+                }
+                spreadCircles(circles, gap);
+                arrange.positions = Object.fromEntries(
+                    circles.map((circle) => [circle.key, [Math.round(circle.x), Math.round(circle.y)]])
+                );
+                arrange.teamKey = null;
+                arrange.version++;
+            }
+        );
     }
 
     // ------------------------------------------------------------------

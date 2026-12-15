@@ -296,6 +296,38 @@ $rm-neutral: $gray-600;
     cursor: crosshair;
 }
 
+// Arranging the teams ------------------------------------------------------
+
+.o_rm_arrange_bar {
+    background-color: mix($primary, $white, 9%);
+}
+
+.o_rm_arranging {
+    .o_rm_team, .o_rm_project {
+        cursor: grab;
+    }
+
+    .o_rm_team {
+        border-style: dashed;
+        box-shadow: 0 0 0 3px rgba($primary, 0.12);
+
+        &.o_rm_dragged {
+            border-color: $primary;
+            box-shadow: 0 0 0 5px rgba($primary, 0.3);
+        }
+    }
+
+    .o_rm_arrow_label, .o_rm_arrow_hit {
+        pointer-events: none;
+    }
+
+    &.o_rm_team_moving {
+        .o_rm_viewport, .o_rm_team, .o_rm_project {
+            cursor: grabbing;
+        }
+    }
+}
+
 // Arrows -----------------------------------------------------------------
 
 .o_rm_arrows {

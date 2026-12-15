@@ -1,7 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Project - Requirement Map',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'category': 'Services/Project',
     'summary': 'Map what the projects and the teams need from each other',
     'description': """
@@ -22,7 +22,9 @@ application:
 * a click on a project or on a team highlights its arrows and lists what it
   needs and what is expected from it;
 * a second level shows the teams only, with the requirements added up from
-  team to team.
+  team to team;
+* the map places the teams by itself, until an administrator of Project
+  arranges them by hand: that layout is then the one of every user.
 
 Nothing has a date on this map: it shows who needs what from whom, and how the
 work is spread between the teams.
