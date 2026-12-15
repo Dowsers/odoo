@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:11+0000\n"
-"PO-Revision-Date: 2026-12-15 11:11+0000\n"
+"POT-Creation-Date: 2026-12-15 14:27+0000\n"
+"PO-Revision-Date: 2026-12-15 14:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -117,8 +117,20 @@ msgid "Archived"
 msgstr ""
 
 #. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Arrange"
+msgstr ""
+
+#. module: project_requirement_map
 #: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Automatic Layout"
 msgstr ""
 
 #. module: project_requirement_map
@@ -137,6 +149,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
 msgid "Change the team of a project:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Choose where the teams are on the map of every user"
 msgstr ""
 
 #. module: project_requirement_map
@@ -173,12 +191,25 @@ msgid "Description"
 msgstr ""
 
 #. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Discard"
+msgstr ""
+
+#. module: project_requirement_map
 #: model:ir.model.fields,field_description:project_requirement_map.field_ir_actions_act_window_view__display_name
 #: model:ir.model.fields,field_description:project_requirement_map.field_ir_ui_view__display_name
 #: model:ir.model.fields,field_description:project_requirement_map.field_project_project__display_name
 #: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__display_name
 #: model:ir.model.fields,field_description:project_requirement_map.field_project_task__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid ""
+"Drag the teams to place them. Once saved, every user sees the map this way."
 msgstr ""
 
 #. module: project_requirement_map
@@ -268,6 +299,12 @@ msgstr ""
 #. module: project_requirement_map
 #: model:ir.model.fields,field_description:project_requirement_map.field_project_requirement__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Let the map place the teams by itself"
 msgstr ""
 
 #. module: project_requirement_map
@@ -372,6 +409,14 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: project_requirement_map
+#. odoo-python
+#: code:addons/project_requirement_map/models/project_project.py:0
+msgid ""
+"Only the administrators of the Project application can change the layout of "
+"the requirement map."
+msgstr ""
+
+#. module: project_requirement_map
 #: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
 msgid "Open"
 msgstr ""
@@ -409,6 +454,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
 msgid "Open tasks: %s"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Place the teams:"
 msgstr ""
 
 #. module: project_requirement_map
@@ -529,6 +580,12 @@ msgid "Satisfied requirements"
 msgstr ""
 
 #. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: project_requirement_map
 #: model_terms:ir.ui.view,arch_db:project_requirement_map.project_requirement_view_search
 msgid "Search Requirements"
 msgstr ""
@@ -579,6 +636,18 @@ msgid "Teams"
 msgstr ""
 
 #. module: project_requirement_map
+#. odoo-python
+#: code:addons/project_requirement_map/models/project_project.py:0
+msgid "The layout of the requirement map is not valid."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "The map places the teams by itself again, for every user."
+msgstr ""
+
+#. module: project_requirement_map
 #: model:ir.model.fields,help:project_requirement_map.field_project_requirement__target_project_id
 msgid "The project that must provide what is needed."
 msgstr ""
@@ -622,6 +691,12 @@ msgstr ""
 msgid ""
 "The team (department) in charge of the project. The requirement map groups "
 "the projects by team."
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.js:0
+msgid "The teams are now placed this way on the map of every user."
 msgstr ""
 
 #. module: project_requirement_map
@@ -724,6 +799,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
 msgid "Zoom:"
+msgstr ""
+
+#. module: project_requirement_map
+#. odoo-javascript
+#: code:addons/project_requirement_map/static/src/requirement_map/requirement_map_renderer.xml:0
+msgid ""
+"an administrator of Project does it for everyone with the Arrange button."
 msgstr ""
 
 #. module: project_requirement_map
